@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecossistema Aberto BR — Hub para Desenvolvedores, CLI &amp; Servidores MCP | vstiago</title>
+    <meta
+      name="description"
+      content="Hub técnico do Ecossistema Aberto BR (vstiago): pacotes Python/PyPI, CLIs, WebAssembly/GeoParquet e servidores MCP (Model Context Protocol) offline-first e Zero-PII para o Brasil."
+    />
+    <meta
+      property="og:title"
+      content="Ecossistema Aberto BR — Hub para Desenvolvedores &amp; Servidores MCP"
+    />
+    <meta
+      property="og:description"
+      content="Conecte servidores MCP (direitos-br, mei-br, estudante-br, atlas-risco-br e vice) no Claude Desktop, VS Code e Cursor com execução local via uvx."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vstiago.github.io/dev/" />
+    <meta name="theme-color" content="#146341" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="canonical" href="https://vstiago.github.io/dev/" />
+    <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Guide" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146341'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23faf8f3' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "Ecossistema Aberto BR — Hub para Desenvolvedores & Servidores MCP",
+            "url": "https://vstiago.github.io/dev/",
+            "inLanguage": "pt-BR",
+            "description": "Catálogo técnico de pacotes PyPI, CLIs e servidores MCP offline-first e Zero-PII do Ecossistema Aberto BR.",
+            "author": {
+              "@type": "Person",
+              "name": "Tiago Vieira da Silva",
+              "alternateName": "vstiago",
+              "url": "https://github.com/vstiago"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "direitos-br",
+            "url": "https://vstiago.github.io/direitos-br/",
+            "codeRepository": "https://github.com/vstiago/direitos-br",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "mei-br",
+            "url": "https://vstiago.github.io/mei-br/",
+            "codeRepository": "https://github.com/vstiago/mei-br",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "atlas-risco-br",
+            "url": "https://vstiago.github.io/atlas-risco-br/",
+            "codeRepository": "https://github.com/vstiago/atlas-risco-br",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "estudante-br",
+            "url": "https://vstiago.github.io/estudante-br/",
+            "codeRepository": "https://github.com/vstiago/estudante-br",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        --bg-canvas: #faf8f3;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f3efe6;
+        --bg-code: #141c24;
+        --ink-primary: #182430;
+        --ink-secondary: #3d4c5c;
+        --ink-muted: #556474;
+        --border-hairline: #e2dacb;
+        --border-strong: #c9beab;
+
+        --civic-green: #146341;
+        --civic-green-hover: #0e4a30;
+        --civic-green-btn: #146341;
+        --civic-green-btn-hover: #0e4a30;
+        --civic-green-soft: #eaf5ef;
+        --civic-green-ink: #103e29;
+        --civic-green-border: #c6e2d2;
+
+        --civic-amber: #965200;
+        --civic-amber-soft: #fef4e2;
+        --civic-amber-border: #f0d39d;
+
+        --civic-blue: #184e8c;
+        --civic-blue-soft: #eaf1fa;
+        --civic-blue-border: #bfd4ee;
+
+        --shadow-sheet: 0 1px 2px rgba(24, 36, 48, 0.04), 0 8px 24px rgba(24, 36, 48, 0.05);
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+
+        --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+        --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg-canvas: #0f1620;
+          --bg-surface: #16202d;
+          --bg-subtle: #1e2a3a;
+          --bg-code: #0a1017;
+          --ink-primary: #edf2f7;
+          --ink-secondary: #c2cfdd;
+          --ink-muted: #97a8bc;
+          --border-hairline: #2a384a;
+          --border-strong: #5c718c;
+
+          --civic-green: #56d6a0;
+          --civic-green-hover: #7be3b5;
+          --civic-green-btn: #16734a;
+          --civic-green-btn-hover: #1b8052;
+          --civic-green-soft: #122e24;
+          --civic-green-ink: #c9f5e0;
+          --civic-green-border: #255743;
+
+          --civic-amber: #f3b354;
+          --civic-amber-soft: #302412;
+          --civic-amber-border: #6b4b1e;
+
+          --civic-blue: #6aa9f0;
+          --civic-blue-soft: #15273d;
+          --civic-blue-border: #284c75;
+
+          --shadow-sheet: 0 2px 12px rgba(0, 0, 0, 0.32);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg-canvas: #0f1620;
+        --bg-surface: #16202d;
+        --bg-subtle: #1e2a3a;
+        --bg-code: #0a1017;
+        --ink-primary: #edf2f7;
+        --ink-secondary: #c2cfdd;
+        --ink-muted: #97a8bc;
+        --border-hairline: #2a384a;
+        --border-strong: #5c718c;
+
+        --civic-green: #56d6a0;
+        --civic-green-hover: #7be3b5;
+        --civic-green-btn: #16734a;
+        --civic-green-btn-hover: #1b8052;
+        --civic-green-soft: #122e24;
+        --civic-green-ink: #c9f5e0;
+        --civic-green-border: #255743;
+
+        --civic-amber: #f3b354;
+        --civic-amber-soft: #302412;
+        --civic-amber-border: #6b4b1e;
+
+        --civic-blue: #6aa9f0;
+        --civic-blue-soft: #15273d;
+        --civic-blue-border: #284c75;
+
+        --shadow-sheet: 0 2px 12px rgba(0, 0, 0, 0.32);
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--civic-green);
+      }
+
+      a:hover {
+        color: var(--civic-green-hover);
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 100;
+        padding: 0.5rem 0.85rem;
+        background: var(--civic-green-btn);
+        color: #ffffff;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      input:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--civic-green);
+        outline-offset: 2px;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.15rem;
+      }
+
+      /* Header */
+      .site-header {
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 1.5rem 0 1.35rem;
+      }
+
+      .header-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .brand-kicker {
+        margin: 0 0 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--civic-green);
+      }
+
+      .brand-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.6rem, 3vw, 2.15rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--ink-primary);
+      }
+
+      .brand-sub {
+        margin: 0.45rem 0 0;
+        max-width: 64ch;
+        color: var(--ink-secondary);
+        font-size: 0.97rem;
+      }
+
+      .header-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .audience-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.34rem 0.72rem;
+        min-height: 33px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--civic-green);
+        background: var(--civic-green-soft);
+        color: var(--civic-green-ink);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.5rem 0.9rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        cursor: pointer;
+        text-decoration: none;
+        min-height: 38px;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+
+      .btn:hover {
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .btn-primary {
+        background: var(--civic-green-btn);
+        border-color: var(--civic-green-btn);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--civic-green-btn-hover);
+        border-color: var(--civic-green-btn-hover);
+        color: #ffffff;
+      }
+
+      .btn-sm {
+        font-size: 0.8rem;
+        padding: 0.34rem 0.7rem;
+        min-height: 33px;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--border-hairline);
+      }
+
+      .btn.is-copied {
+        background: var(--civic-green-soft);
+        border-color: var(--civic-green-border);
+        color: var(--civic-green-ink);
+      }
+
+      /* Thesis & Specs strip */
+      .spec-strip {
+        margin-top: 1.25rem;
+        padding-top: 1.05rem;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.9rem 1.5rem;
+      }
+
+      .spec-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem 1.35rem;
+        font-size: 0.86rem;
+        color: var(--ink-secondary);
+      }
+
+      .spec-list strong {
+        color: var(--ink-primary);
+        font-family: var(--font-mono);
+        font-weight: 600;
+      }
+
+      .badges-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.3;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--ink-secondary);
+      }
+
+      .badge-green {
+        background: var(--civic-green-soft);
+        color: var(--civic-green-ink);
+        border-color: var(--civic-green-border);
+      }
+
+      .badge-blue {
+        background: var(--civic-blue-soft);
+        color: var(--civic-blue);
+        border-color: var(--civic-blue-border);
+      }
+
+      .badge-mono {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+
+      /* Sections */
+      main {
+        padding: 1.85rem 0 3rem;
+      }
+
+      .section {
+        margin-bottom: 2.5rem;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.2rem, 2vw, 1.45rem);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .section-note {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      /* Filter toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.42rem;
+      }
+
+      .filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.42rem 0.78rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 35px;
+        transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      }
+
+      .filter-chip:hover {
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .filter-chip[aria-pressed="true"] {
+        background: var(--civic-green-soft);
+        border-color: var(--civic-green);
+        color: var(--civic-green-ink);
+      }
+
+      .filter-count {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        opacity: 0.85;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex: 1 1 240px;
+        max-width: 340px;
+      }
+
+      .search-box input[type="search"] {
+        width: 100%;
+        min-width: 0;
+        min-height: 36px;
+        padding: 0.4rem 0.7rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+      }
+
+      /* Project Cards */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.9rem;
+        min-width: 0;
+        max-width: 100%;
+        padding: 1.2rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sheet);
+        transition: border-color 0.14s ease, transform 0.14s ease;
+      }
+
+      .card > div {
+        min-width: 0;
+      }
+
+      .card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .card[hidden] {
+        display: none;
+      }
+
+      .card-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+      }
+
+      .card-top > div {
+        min-width: 0;
+      }
+
+      .card-top > .badge {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .card-cat {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .card-title {
+        margin: 0.2rem 0 0;
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .card-summary {
+        margin: 0.5rem 0 0;
+        font-size: 0.93rem;
+        color: var(--ink-primary);
+      }
+
+      .card-meta {
+        margin: 0.55rem 0 0;
+        font-size: 0.82rem;
+        color: var(--ink-secondary);
+      }
+
+      .card-cmd {
+        margin-top: 0.65rem;
+        padding: 0.45rem 0.65rem;
+        border-radius: var(--radius-sm);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-primary);
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .card-link-repo {
+        margin-left: auto;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .card-link-repo:hover {
+        text-decoration: underline;
+      }
+
+      .empty-state {
+        padding: 1.5rem;
+        text-align: center;
+        background: var(--bg-surface);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        color: var(--ink-secondary);
+      }
+
+      /* MCP Setup Panel */
+      .panel {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sheet);
+        padding: 1.25rem;
+      }
+
+      .tabs-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .tab-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .tab-btn {
+        padding: 0.4rem 0.75rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--ink-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 34px;
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: var(--civic-green-soft);
+        border-color: var(--civic-green);
+        color: var(--civic-green-ink);
+      }
+
+      .code-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .code-header code {
+        font-family: var(--font-mono);
+        color: var(--ink-primary);
+      }
+
+      pre.code-block {
+        margin: 0;
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-code);
+        color: #edf2f7;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        overflow-x: auto;
+      }
+
+      .mcp-notes {
+        margin: 0.9rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+      }
+
+      .mcp-notes li + li {
+        margin-top: 0.3rem;
+      }
+
+      .mcp-notes code {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        padding: 0.08rem 0.3rem;
+        border-radius: 4px;
+        background: var(--bg-subtle);
+      }
+
+      /* Guarantees grid */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .pillar {
+        padding: 1.05rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+      }
+
+      .pillar h3 {
+        margin: 0 0 0.35rem;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .pillar p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Contributions */
+      .contrib-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .contrib-item {
+        padding: 0.9rem 1rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        font-size: 0.86rem;
+      }
+
+      .contrib-item strong {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+      }
+
+      .contrib-item p {
+        margin: 0.3rem 0 0;
+        color: var(--ink-secondary);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background: var(--bg-surface);
+        padding: 1.5rem 0 2rem;
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
+      }
+
+      .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+      }
+
+      .footer-disclaimer {
+        max-width: 72ch;
+        margin: 0;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        font-weight: 600;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 600px) {
+        .cards-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card-actions {
+          gap: 0.45rem;
+        }
+        .card-link-repo {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <div class="header-top">
+          <div>
+            <p class="brand-kicker">vstiago · Hub Técnico &amp; MCP (MIT)</p>
+            <h1 class="brand-title">Ecossistema Aberto BR — Devs &amp; IA</h1>
+            <p class="brand-sub">
+              Pacotes Python, CLIs, motores offline em <code>Decimal</code>/<code>BigInt</code>,
+              dados GeoParquet e servidores <strong>MCP</strong> somente-leitura e Zero-PII para
+              assistentes de IA e pesquisadores.
+            </p>
+          </div>
+          <nav class="header-nav" aria-label="Navegação principal">
+            <a class="btn btn-sm" href="../">← Área do Cidadão</a>
+            <span class="audience-pill" aria-current="page">Para Devs &amp; IA</span>
+            <a class="btn btn-sm" href="#mcp-setup">Configurar MCP</a>
+            <a class="btn btn-sm" href="../llms.txt">llms.txt</a>
+            <a
+              class="btn btn-sm"
+              href="https://github.com/vstiago"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub ↗</a
+            >
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              id="theme-toggle"
+              aria-label="Alternar tema claro ou escuro"
+            >
+              Tema: Auto
+            </button>
+          </nav>
+        </div>
+
+        <div class="spec-strip">
+          <ul class="spec-list">
+            <li><strong>4</strong> web apps Civic Tech ativos</li>
+            <li><strong>4</strong> servidores MCP no PyPI</li>
+            <li><strong>2</strong> ferramentas Dev &amp; Arquivo</li>
+            <li><strong>0</strong> cookies ou trackers</li>
+          </ul>
+          <div class="badges-row" aria-label="Garantias compartilhadas">
+            <span class="badge badge-green">Zero-PII (LGPD by design)</span>
+            <span class="badge badge-blue">Decimal / BigInt exato</span>
+            <span class="badge">Offline / Local-first</span>
+            <span class="badge badge-mono">MIT</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+      <section id="catalog" class="section" aria-labelledby="catalog-heading">
+        <div class="section-head">
+          <h2 id="catalog-heading" class="section-title">Catálogo Técnico &amp; Repositórios</h2>
+          <p class="section-note" id="results-status" aria-live="polite">
+            Exibindo 6 projetos do ecossistema
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
+              Todos <span class="filter-count" data-count-for="all">6</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="cidadao" aria-pressed="false">
+              Cidadão &amp; CLT <span class="filter-count" data-count-for="cidadao">2</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="mei" aria-pressed="false">
+              MEI &amp; Negócios <span class="filter-count" data-count-for="mei">1</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="dados" aria-pressed="false">
+              Dados &amp; Clima <span class="filter-count" data-count-for="dados">1</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="mcp" aria-pressed="false">
+              IA / MCP <span class="filter-count" data-count-for="mcp">5</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="dev" aria-pressed="false">
+              Dev &amp; Arquivo <span class="filter-count" data-count-for="dev">2</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <label for="project-search" class="sr-only">Buscar projeto ou tema</label>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Filtrar (ex.: CLT, CNAE, CEMADEN, SISU, Clang)…"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-sm" id="clear-search" hidden>Limpar</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid">
+          <!-- direitos-br -->
+          <article
+            class="card"
+            data-categories="cidadao mcp"
+            data-keywords="direitos-br cidadao clt inss bolsa familia bpc loas seguro desemprego pis pasep mcmv pronaf sus anvisa cnes consumidor pix irpf reforma tributaria justica mcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Cidadão, Trabalho &amp; Renda</span>
+                  <h3 class="card-title">direitos-br</h3>
+                </div>
+                <span class="badge badge-green badge-mono">PyPI v0.24.0</span>
+              </div>
+              <p class="card-summary">
+                Motor de cálculo e elegibilidade para benefícios sociais, CLT/doméstico, INSS,
+                moradia, consumidor, SUS, bancos e acesso à justiça sem pedir CPF ou NIS.
+              </p>
+              <p class="card-meta">
+                46 módulos web (103 presets) · 55+2 tools MCP em 7 domínios · tabelas TOML
+                2026-01, 2026-10 e 2027-01
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto direitos-br">
+                <span class="badge badge-green">Offline-first</span>
+                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-blue">MCP Server</span>
+                <span class="badge">CLI + REST</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP direitos-br">uvx direitos-br serve</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/direitos-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir Ferramenta ↗</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="direitos-br"
+                data-mcp='{"mcpServers":{"direitos-br":{"command":"uvx","args":["direitos-br","serve"]}}}'
+              >
+                Copiar JSON MCP
+              </button>
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/direitos-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
+          <!-- mei-br -->
+          <article
+            class="card"
+            data-categories="mei mcp"
+            data-keywords="mei-br mei microempresa simples nacional cnae anexo xi das dasn irpf fator r reforma tributaria ibs cbs pncp compras publicas livro caixa ofx csv xlsx xml lc 238 2026 mcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Empreendedorismo &amp; Tributos</span>
+                  <h3 class="card-title">mei-br</h3>
+                </div>
+                <span class="badge badge-green badge-mono">PyPI v0.10.0</span>
+              </div>
+              <p class="card-summary">
+                Hub fiscal e operacional para MEI e transição para ME, com 471 ocupações Anexo XI,
+                Livro-Caixa .ofx/.csv, validador XML e Radar de editais PNCP.
+              </p>
+              <p class="card-meta">
+                26 ferramentas web · 26 tools MCP + 4 prompts + 4 resources · regras 2026–2028
+                (LC 238/2026 &amp; CGSN 196/198)
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto mei-br">
+                <span class="badge badge-green">Offline-first</span>
+                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-blue">MCP Server</span>
+                <span class="badge">CLI + REST</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP mei-br">uvx mei-br serve</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/mei-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir Ferramenta ↗</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="mei-br"
+                data-mcp='{"mcpServers":{"mei-br":{"command":"uvx","args":["mei-br","serve"]}}}'
+              >
+                Copiar JSON MCP
+              </button>
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/mei-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
+          <!-- atlas-risco-br -->
+          <article
+            class="card"
+            data-categories="dados mcp"
+            data-keywords="atlas-risco-br risco climatico desastres geoparquet duckdb pmtiles cemaden inmet sgb anm ana s2id dou adaptabrasil chuvas enchente deslizamento barragens municipios mcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Dados Públicos, Clima &amp; Risco</span>
+                  <h3 class="card-title">atlas-risco-br</h3>
+                </div>
+                <span class="badge badge-green badge-mono">PyPI v0.2.1</span>
+              </div>
+              <p class="card-summary">
+                Motor local-first de risco climático e de desastres (enchentes, deslizamentos,
+                barragens e secas) nos 5.573 municípios sem enviar sua localização.
+              </p>
+              <p class="card-meta">
+                GeoParquet 1.1 / PMTiles + DuckDB-Wasm · 6 tools MCP · snapshot
+                data-v2026.12.06 (27 UFs) + alertas a cada 3h
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto atlas-risco-br">
+                <span class="badge badge-green">Local-first</span>
+                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-blue">MCP Server</span>
+                <span class="badge">CLI + SDK</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP atlas-risco-br">uvx atlas-risco-br</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/atlas-risco-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir Ferramenta ↗</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="atlas-risco-br"
+                data-mcp='{"mcpServers":{"atlas-risco-br":{"command":"uvx","args":["atlas-risco-br"]}}}'
+              >
+                Copiar JSON MCP
+              </button>
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/atlas-risco-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
+          <!-- estudante-br -->
+          <article
+            class="card"
+            data-categories="cidadao mcp"
+            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Educação &amp; Estudantes</span>
+                  <h3 class="card-title">estudante-br</h3>
+                </div>
+                <span class="badge badge-green badge-mono">PyPI v0.1.0</span>
+              </div>
+              <p class="card-summary">
+                Plataforma offline para vestibulandos e universitários: SISU 2027 Multi-ENEM,
+                Cotas (Lei 14.723), FIES, PNAES, Estágio, Jovem Aprendiz e Meia-Entrada.
+              </p>
+              <p class="card-meta">
+                7 módulos PWA offline · catálogo SISU (6.863 ofertas, 26 UFs, 124 IES) · 7 tools
+                MCP + 2 resources · TOML 2026-12 e 2027-01
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto estudante-br">
+                <span class="badge badge-green">Offline-first</span>
+                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-blue">MCP Server</span>
+                <span class="badge">CLI + PWA</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP estudante-br">uvx estudante-br serve</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/estudante-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir Ferramenta ↗</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="estudante-br"
+                data-mcp='{"mcpServers":{"estudante-br":{"command":"uvx","args":["estudante-br","serve"]}}}'
+              >
+                Copiar JSON MCP
+              </button>
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/estudante-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
+          <!-- vice -->
+          <article
+            class="card"
+            data-categories="mcp dev"
+            data-keywords="vice vice-core compiler explorer vim neovim assembly clang gcc llvm ir mca wasm python bytecode sqlite rust zig go mcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Ferramentas de Dev / Compiladores</span>
+                  <h3 class="card-title">vice</h3>
+                </div>
+                <span class="badge badge-mono">Tag v0.3.0</span>
+              </div>
+              <p class="card-summary">
+                Compiler Explorer local-first dentro do Vim e Neovim (Linux/Windows), sem enviar
+                código para web APIs e sem dependências Python externas.
+              </p>
+              <p class="card-meta">
+                C/C++, LLVM IR/MCA, WebAssembly, Python bytecode/AST, SQLite VDBE, Java, Rust, Zig e
+                Go · 6 tools MCP locais
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto vice">
+                <span class="badge badge-green">Local-first</span>
+                <span class="badge">Stdlib Python 3.11+</span>
+                <span class="badge badge-blue">MCP Server</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP vice">python -m vice_core mcp</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://github.com/vstiago/vice"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver no GitHub ↗</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="vice"
+                data-mcp='{"mcpServers":{"vice":{"command":"python","args":["-m","vice_core","mcp"],"env":{"PYTHONPATH":"/path/to/vice/src"}}}}'
+              >
+                Copiar JSON MCP
+              </button>
+            </div>
+          </article>
+
+          <!-- cs-pokedex -->
+          <article
+            class="card"
+            data-categories="dev"
+            data-keywords="cs-pokedex carasoft pokedex pokemon advance delphi sourceforge 2009 html estatico arquivo"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Arquivo Histórico / Web</span>
+                  <h3 class="card-title">cs-pokedex</h3>
+                </div>
+                <span class="badge badge-mono">2002–2009</span>
+              </div>
+              <p class="card-summary">
+                Edição web 100% estática da CaracaSoft PokéDex (Geração Advance), preservando a
+                interface Delphi original publicada no SourceForge.
+              </p>
+              <p class="card-meta">
+                386 Pokémon · 355 golpes · 77 habilidades · 401 sprites convertidos dos arquivos
+                binários .tvs originais
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto cs-pokedex">
+                <span class="badge badge-green">Offline-first</span>
+                <span class="badge">Arquivo 2009</span>
+                <span class="badge">HTML Estático</span>
+              </div>
+              <div class="card-cmd" aria-label="Formato cs-pokedex">GitHub Pages estático</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/cs-pokedex/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir Ferramenta ↗</a
+              >
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/cs-pokedex"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Código-fonte ↗</a
+              >
+            </div>
+          </article>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>Nenhum projeto corresponde ao filtro e termo de busca selecionados.</p>
+          <button type="button" class="btn btn-sm" id="reset-filters">Mostrar todos</button>
+        </div>
+      </section>
+
+      <section id="mcp-setup" class="section" aria-labelledby="mcp-heading">
+        <div class="section-head">
+          <h2 id="mcp-heading" class="section-title">Conectar Servidores MCP em Assistentes de IA</h2>
+          <p class="section-note">
+            Execução local em modo somente-leitura (<code>stdio</code>), sem chaves de API.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tabs-bar">
+            <div class="tab-list" role="tablist" aria-label="Cliente MCP">
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-claude"
+                aria-selected="true"
+                aria-controls="panel-mcp"
+                data-client="claude"
+              >
+                Claude Desktop
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-vscode"
+                aria-selected="false"
+                aria-controls="panel-mcp"
+                data-client="vscode"
+              >
+                VS Code
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-cursor"
+                aria-selected="false"
+                aria-controls="panel-mcp"
+                data-client="cursor"
+              >
+                Cursor
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-claudecode"
+                aria-selected="false"
+                aria-controls="panel-mcp"
+                data-client="claudecode"
+              >
+                Claude Code (CLI)
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="copy-active-mcp">
+              Copiar configuração
+            </button>
+          </div>
+
+          <div id="panel-mcp" role="tabpanel" aria-labelledby="tab-claude">
+            <div class="code-header">
+              <span>Arquivo alvo: <code id="mcp-target-file">claude_desktop_config.json</code></span>
+              <span id="copy-feedback" aria-live="polite"></span>
+            </div>
+            <pre class="code-block"><code id="mcp-snippet-code"></code></pre>
+          </div>
+
+          <ul class="mcp-notes">
+            <li>
+              <strong>Escopo de domínios no <code>direitos-br</code>:</strong> para economizar
+              tokens em modelos menores, adicione <code>"--domains", "social,trabalho"</code> em
+              <code>"args"</code> (opções: <code>social</code>, <code>trabalho</code>,
+              <code>consumidor</code>, <code>saude</code>, <code>financeiro</code>,
+              <code>tributario</code>, <code>justica</code>).
+            </li>
+            <li>
+              <strong>Modo air-gapped no <code>atlas-risco-br</code>:</strong> baixe os pacotes
+              estaduais com <code>risco dados baixar --nacional --uf SC</code> e defina
+              <code>"ATLAS_RISCO_OFFLINE": "1"</code> em <code>"env"</code>.
+            </li>
+            <li>
+              <strong><code>vice</code> (Compiladores):</strong> ajuste <code>PYTHONPATH</code> no
+              snippet do card acima para o clone local do repositório (ou execute <code>vice mcp</code>
+              quando instalado).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="arquitetura" class="section" aria-labelledby="arch-heading">
+        <div class="section-head">
+          <h2 id="arch-heading" class="section-title">Garantias Arquiteturais Compartilhadas</h2>
+          <p class="section-note">Padrão comum aplicado aos projetos do Ecossistema Aberto BR.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <h3>Offline-First &amp; Client-Side</h3>
+            <p>
+              As aplicações web executam no navegador (Vanilla JS / PWA ou MapLibre + PMTiles +
+              DuckDB-Wasm), sem servidor obrigatório, sem cookies e sem rastreadores.
+            </p>
+          </article>
+          <article class="pillar">
+            <h3>Matemática Determinística</h3>
+            <p>
+              Motor Python em <code>Decimal</code> e motor JS em <code>BigInt</code> (centavos),
+              com testes automatizados de paridade centavo-a-centavo em CI.
+            </p>
+          </article>
+          <article class="pillar">
+            <h3>Privacidade Zero-PII</h3>
+            <p>
+              Modelos Pydantic com <code>extra="forbid"</code> recusam CPF, CNPJ, NIS, CNS e
+              chaves Pix. Extratos <code>.ofx</code>/<code>.csv</code> e XML são sanitizados na RAM.
+            </p>
+          </article>
+          <article class="pillar">
+            <h3>Fontes Oficiais &amp; Citação Legal</h3>
+            <p>
+              Parâmetros versionados em TOML e GeoParquet com hash SHA-256 e referência explícita à
+              norma (MDS, INSS, RFB/CGSN, BCB, MEC, IBGE, SGB, CEMADEN).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contribuicoes" class="section" aria-labelledby="contrib-heading">
+        <div class="section-head">
+          <h2 id="contrib-heading" class="section-title">Contribuições Open-Source</h2>
+          <p class="section-note">Pull requests e forks de trabalho no ecossistema de dados BR.</p>
+        </div>
+
+        <ul class="contrib-list">
+          <li class="contrib-item">
+            <a
+              href="https://github.com/ipea/geobr/pull/456"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><strong>ipea/geobr #456 ↗</strong></a
+            >
+            <p>
+              Aviso e documentação para municípios duplicados em <code>read_metro_area()</code> nos
+              conjuntos espaciais oficiais do IPEA.
+            </p>
+          </li>
+          <li class="contrib-item">
+            <a
+              href="https://github.com/ciro-maciel/awesome-mcp-brasil"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><strong>awesome-mcp-brasil ↗</strong></a
+            >
+            <p>
+              Inclusão de servidores MCP cívicos brasileiros no diretório curado de ferramentas para
+              dados públicos e governo.
+            </p>
+          </li>
+          <li class="contrib-item">
+            <a
+              href="https://github.com/vstiago?tab=repositories&amp;type=fork"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><strong>Forks de pesquisa &amp; PRs ↗</strong></a
+            >
+            <p>
+              Branches de correção e integração para <code>mcp-brasil</code>,
+              <code>querido-diario-data-processing</code> e <code>agrobr-mcp</code>.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <p class="footer-disclaimer">
+          <strong>Aviso informativo e de segurança:</strong> projetos licenciados sob a licença MIT
+          com caráter estritamente educacional e informativo. Os cálculos não substituem análise
+          oficial de órgãos gestores (CRAS, INSS, Receita Federal, MTE, MEC). Em emergências
+          climáticas ou de risco geológico, acione a <strong>Defesa Civil (199)</strong>, os
+          <strong>Bombeiros (193)</strong> ou o <strong>SAMU (192)</strong>.
+        </p>
+        <div class="footer-links">
+          <a href="../">← Área do Cidadão</a>
+          <a href="../llms.txt">llms.txt</a>
+          <a href="https://github.com/vstiago" target="_blank" rel="noopener noreferrer"
+            >github.com/vstiago ↗</a
+          >
+          <span>Zero cookies · Zero rastreadores</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var MCP_SNIPPETS = {
+          claude: {
+            file: "claude_desktop_config.json",
+            code: JSON.stringify(
+              {
+                mcpServers: {
+                  "direitos-br": {
+                    command: "uvx",
+                    args: ["direitos-br", "serve"]
+                  },
+                  "mei-br": {
+                    command: "uvx",
+                    args: ["mei-br", "serve"]
+                  },
+                  "atlas-risco-br": {
+                    command: "uvx",
+                    args: ["atlas-risco-br"]
+                  },
+                  "estudante-br": {
+                    command: "uvx",
+                    args: ["estudante-br", "serve"]
+                  }
+                }
+              },
+              null,
+              2
+            )
+          },
+          vscode: {
+            file: ".vscode/mcp.json",
+            code: JSON.stringify(
+              {
+                servers: {
+                  "direitos-br": {
+                    type: "stdio",
+                    command: "uvx",
+                    args: ["direitos-br", "serve"]
+                  },
+                  "mei-br": {
+                    type: "stdio",
+                    command: "uvx",
+                    args: ["mei-br", "serve"]
+                  },
+                  "atlas-risco-br": {
+                    type: "stdio",
+                    command: "uvx",
+                    args: ["atlas-risco-br"]
+                  },
+                  "estudante-br": {
+                    type: "stdio",
+                    command: "uvx",
+                    args: ["estudante-br", "serve"]
+                  }
+                }
+              },
+              null,
+              2
+            )
+          },
+          cursor: {
+            file: ".cursor/mcp.json (ou ~/.cursor/mcp.json)",
+            code: JSON.stringify(
+              {
+                mcpServers: {
+                  "direitos-br": {
+                    command: "uvx",
+                    args: ["direitos-br", "serve"]
+                  },
+                  "mei-br": {
+                    command: "uvx",
+                    args: ["mei-br", "serve"]
+                  },
+                  "atlas-risco-br": {
+                    command: "uvx",
+                    args: ["atlas-risco-br"]
+                  },
+                  "estudante-br": {
+                    command: "uvx",
+                    args: ["estudante-br", "serve"]
+                  }
+                }
+              },
+              null,
+              2
+            )
+          },
+          claudecode: {
+            file: "Terminal (Claude Code CLI)",
+            code: [
+              "claude mcp add direitos-br -- uvx direitos-br serve",
+              "claude mcp add mei-br -- uvx mei-br serve",
+              "claude mcp add atlas-risco-br -- uvx atlas-risco-br",
+              "claude mcp add estudante-br -- uvx estudante-br serve"
+            ].join("\n")
+          }
+        };
+
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("theme-toggle");
+        var themeModes = ["auto", "light", "dark"];
+        var themeLabels = {
+          auto: "Tema: Auto",
+          light: "Tema: Claro",
+          dark: "Tema: Escuro"
+        };
+        var currentThemeIndex = 0;
+
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
+            var mode = themeModes[currentThemeIndex];
+            if (mode === "auto") {
+              root.removeAttribute("data-theme");
+            } else {
+              root.setAttribute("data-theme", mode);
+            }
+            themeBtn.textContent = themeLabels[mode];
+          });
+        }
+
+        function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () {
+              return fallbackCopy(text);
+            });
+          }
+          return Promise.resolve(fallbackCopy(text));
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (_err) {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+          if (!ok) {
+            throw new Error("Copy failed");
+          }
+        }
+
+        function normalizeText(value) {
+          return value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        var cards = Array.prototype.slice.call(document.querySelectorAll("#cards-grid .card"));
+        var filterChips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip"));
+        var searchInput = document.getElementById("project-search");
+        var clearSearchBtn = document.getElementById("clear-search");
+        var resetFiltersBtn = document.getElementById("reset-filters");
+        var emptyState = document.getElementById("empty-state");
+        var resultsStatus = document.getElementById("results-status");
+        var activeCategory = "all";
+
+        filterChips.forEach(function (chip) {
+          var key = chip.getAttribute("data-filter");
+          var badge = chip.querySelector("[data-count-for]");
+          if (!badge) return;
+          if (key === "all") {
+            badge.textContent = String(cards.length);
+            return;
+          }
+          var total = cards.filter(function (card) {
+            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
+            return cats.indexOf(key) !== -1;
+          }).length;
+          badge.textContent = String(total);
+        });
+
+        function applyFilters() {
+          var query = normalizeText((searchInput && searchInput.value ? searchInput.value : "").trim());
+          if (clearSearchBtn) {
+            clearSearchBtn.hidden = query.length === 0;
+          }
+
+          var visibleCount = 0;
+          cards.forEach(function (card) {
+            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
+            var matchCategory = activeCategory === "all" || cats.indexOf(activeCategory) !== -1;
+            var haystack = normalizeText(
+              (card.getAttribute("data-keywords") || "") + " " + (card.textContent || "")
+            );
+            var matchSearch = query.length === 0 || haystack.indexOf(query) !== -1;
+            var show = matchCategory && matchSearch;
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+
+          if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+          }
+          if (resultsStatus) {
+            resultsStatus.textContent =
+              visibleCount === 1
+                ? "Exibindo 1 projeto do ecossistema"
+                : "Exibindo " + visibleCount + " projetos do ecossistema";
+          }
+        }
+
+        filterChips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            activeCategory = chip.getAttribute("data-filter") || "all";
+            filterChips.forEach(function (btn) {
+              btn.setAttribute("aria-pressed", btn === chip ? "true" : "false");
+            });
+            applyFilters();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener("input", applyFilters);
+        }
+
+        if (clearSearchBtn) {
+          clearSearchBtn.addEventListener("click", function () {
+            if (searchInput) {
+              searchInput.value = "";
+              searchInput.focus();
+            }
+            applyFilters();
+          });
+        }
+
+        if (resetFiltersBtn) {
+          resetFiltersBtn.addEventListener("click", function () {
+            activeCategory = "all";
+            if (searchInput) searchInput.value = "";
+            filterChips.forEach(function (btn) {
+              btn.setAttribute(
+                "aria-pressed",
+                btn.getAttribute("data-filter") === "all" ? "true" : "false"
+              );
+            });
+            applyFilters();
+          });
+        }
+
+        var copyMcpButtons = Array.prototype.slice.call(document.querySelectorAll(".copy-mcp-btn"));
+        copyMcpButtons.forEach(function (btn) {
+          var originalLabel = btn.textContent;
+          var timerId = null;
+          btn.addEventListener("click", function () {
+            var raw = btn.getAttribute("data-mcp") || "";
+            var formatted = raw;
+            try {
+              formatted = JSON.stringify(JSON.parse(raw), null, 2);
+            } catch (_err) {
+              formatted = raw;
+            }
+            copyText(formatted).then(
+              function () {
+                btn.textContent = "JSON MCP copiado!";
+                btn.classList.add("is-copied");
+                if (timerId) window.clearTimeout(timerId);
+                timerId = window.setTimeout(function () {
+                  btn.textContent = originalLabel;
+                  btn.classList.remove("is-copied");
+                }, 2000);
+              },
+              function () {
+                btn.textContent = "Erro ao copiar";
+              }
+            );
+          });
+        });
+
+        var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+        var targetFileEl = document.getElementById("mcp-target-file");
+        var snippetCodeEl = document.getElementById("mcp-snippet-code");
+        var panelEl = document.getElementById("panel-mcp");
+        var copyActiveBtn = document.getElementById("copy-active-mcp");
+        var copyFeedbackEl = document.getElementById("copy-feedback");
+        var activeClient = "claude";
+        var feedbackTimer = null;
+
+        function renderMcpTab(clientKey) {
+          var entry = MCP_SNIPPETS[clientKey] || MCP_SNIPPETS.claude;
+          activeClient = clientKey;
+          if (targetFileEl) targetFileEl.textContent = entry.file;
+          if (snippetCodeEl) snippetCodeEl.textContent = entry.code;
+          tabBtns.forEach(function (btn) {
+            var selected = btn.getAttribute("data-client") === clientKey;
+            btn.setAttribute("aria-selected", selected ? "true" : "false");
+            if (selected && panelEl) {
+              panelEl.setAttribute("aria-labelledby", btn.id);
+            }
+          });
+        }
+
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            renderMcpTab(btn.getAttribute("data-client") || "claude");
+          });
+        });
+
+        if (copyActiveBtn) {
+          copyActiveBtn.addEventListener("click", function () {
+            var entry = MCP_SNIPPETS[activeClient] || MCP_SNIPPETS.claude;
+            copyText(entry.code).then(
+              function () {
+                if (copyFeedbackEl) {
+                  copyFeedbackEl.textContent = "Copiado (" + entry.file + ")";
+                }
+                copyActiveBtn.textContent = "Copiado!";
+                if (feedbackTimer) window.clearTimeout(feedbackTimer);
+                feedbackTimer = window.setTimeout(function () {
+                  copyActiveBtn.textContent = "Copiar configuração";
+                  if (copyFeedbackEl) copyFeedbackEl.textContent = "";
+                }, 2200);
+              },
+              function () {
+                if (copyFeedbackEl) copyFeedbackEl.textContent = "Selecione e copie manualmente.";
+              }
+            );
+          });
+        }
+
+        renderMcpTab("claude");
+        applyFilters();
+      })();
+    </script>
+  </body>
+</html>

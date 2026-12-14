@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecossistema Aberto BR — Simuladores Gratuitos de Direitos, MEI, Estudos e Risco Climático</title>
+    <meta
+      name="description"
+      content="Calculadoras e mapas gratuitos para cidadãos brasileiros: Bolsa Família, salário CLT, rescisão, INSS, MEI, SISU/cotas e risco climático. Funciona direto no navegador, sem cadastro e sem pedir CPF ou CNPJ."
+    />
+    <meta
+      property="og:title"
+      content="Ecossistema Aberto BR — Simuladores Gratuitos e Sem Cadastro"
+    />
+    <meta
+      property="og:description"
+      content="Calcule benefícios sociais, salário CLT, impostos do MEI, nota do SISU e riscos climáticos no seu próprio aparelho, sem pedir CPF ou dados pessoais."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vstiago.github.io/" />
+    <meta name="theme-color" content="#146341" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="canonical" href="https://vstiago.github.io/" />
+    <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs Guide" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146341'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23faf8f3' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "Ecossistema Aberto BR — Simuladores Gratuitos para Cidadãos",
+            "url": "https://vstiago.github.io/",
+            "inLanguage": "pt-BR",
+            "description": "Simuladores gratuitos, sem cadastro e sem coleta de CPF ou CNPJ para direitos sociais, trabalho CLT, MEI, estudantes e risco climático no Brasil.",
+            "author": {
+              "@type": "Person",
+              "name": "Tiago Vieira da Silva",
+              "alternateName": "vstiago",
+              "url": "https://github.com/vstiago"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "direitos-br",
+            "url": "https://vstiago.github.io/direitos-br/",
+            "codeRepository": "https://github.com/vstiago/direitos-br",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "mei-br",
+            "url": "https://vstiago.github.io/mei-br/",
+            "codeRepository": "https://github.com/vstiago/mei-br",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "estudante-br",
+            "url": "https://vstiago.github.io/estudante-br/",
+            "codeRepository": "https://github.com/vstiago/estudante-br",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "atlas-risco-br",
+            "url": "https://vstiago.github.io/atlas-risco-br/",
+            "codeRepository": "https://github.com/vstiago/atlas-risco-br",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        --bg-canvas: #faf8f3;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f3efe6;
+        --ink-primary: #182430;
+        --ink-secondary: #3d4c5c;
+        --ink-muted: #556474;
+        --border-hairline: #e2dacb;
+        --border-strong: #c9beab;
+
+        --civic-green: #146341;
+        --civic-green-hover: #0e4a30;
+        --civic-green-btn: #146341;
+        --civic-green-btn-hover: #0e4a30;
+        --civic-green-soft: #eaf5ef;
+        --civic-green-ink: #103e29;
+        --civic-green-border: #c6e2d2;
+
+        --civic-amber: #965200;
+        --civic-amber-soft: #fef4e2;
+        --civic-amber-border: #f0d39d;
+
+        --civic-blue: #184e8c;
+        --civic-blue-soft: #eaf1fa;
+        --civic-blue-border: #bfd4ee;
+
+        --shadow-sheet: 0 1px 2px rgba(24, 36, 48, 0.04), 0 8px 24px rgba(24, 36, 48, 0.05);
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+
+        --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+        --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg-canvas: #0f1620;
+          --bg-surface: #16202d;
+          --bg-subtle: #1e2a3a;
+          --ink-primary: #edf2f7;
+          --ink-secondary: #c2cfdd;
+          --ink-muted: #97a8bc;
+          --border-hairline: #2a384a;
+          --border-strong: #5c718c;
+
+          --civic-green: #56d6a0;
+          --civic-green-hover: #7be3b5;
+          --civic-green-btn: #16734a;
+          --civic-green-btn-hover: #1b8052;
+          --civic-green-soft: #122e24;
+          --civic-green-ink: #c9f5e0;
+          --civic-green-border: #255743;
+
+          --civic-amber: #f3b354;
+          --civic-amber-soft: #302412;
+          --civic-amber-border: #6b4b1e;
+
+          --civic-blue: #6aa9f0;
+          --civic-blue-soft: #15273d;
+          --civic-blue-border: #284c75;
+
+          --shadow-sheet: 0 2px 12px rgba(0, 0, 0, 0.32);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg-canvas: #0f1620;
+        --bg-surface: #16202d;
+        --bg-subtle: #1e2a3a;
+        --ink-primary: #edf2f7;
+        --ink-secondary: #c2cfdd;
+        --ink-muted: #97a8bc;
+        --border-hairline: #2a384a;
+        --border-strong: #5c718c;
+
+        --civic-green: #56d6a0;
+        --civic-green-hover: #7be3b5;
+        --civic-green-btn: #16734a;
+        --civic-green-btn-hover: #1b8052;
+        --civic-green-soft: #122e24;
+        --civic-green-ink: #c9f5e0;
+        --civic-green-border: #255743;
+
+        --civic-amber: #f3b354;
+        --civic-amber-soft: #302412;
+        --civic-amber-border: #6b4b1e;
+
+        --civic-blue: #6aa9f0;
+        --civic-blue-soft: #15273d;
+        --civic-blue-border: #284c75;
+
+        --shadow-sheet: 0 2px 12px rgba(0, 0, 0, 0.32);
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--civic-green);
+      }
+
+      a:hover {
+        color: var(--civic-green-hover);
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 100;
+        padding: 0.5rem 0.85rem;
+        background: var(--civic-green-btn);
+        color: #ffffff;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      input:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--civic-green);
+        outline-offset: 2px;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.15rem;
+      }
+
+      /* Header */
+      .site-header {
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 1.6rem 0 1.45rem;
+      }
+
+      .header-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .header-copy {
+        flex: 1 1 540px;
+        min-width: 0;
+      }
+
+      .brand-kicker {
+        margin: 0 0 0.35rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--civic-green);
+      }
+
+      .brand-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.65rem, 3.1vw, 2.3rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.16;
+        color: var(--ink-primary);
+      }
+
+      .brand-sub {
+        margin: 0.6rem 0 0;
+        max-width: 65ch;
+        color: var(--ink-secondary);
+        font-size: 1rem;
+      }
+
+      .header-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .audience-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.34rem 0.72rem;
+        min-height: 33px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--civic-green);
+        background: var(--civic-green-soft);
+        color: var(--civic-green-ink);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .hero-promises {
+        margin-top: 1.2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+      }
+
+      .promise-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .hero-note {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      /* Buttons & Badges */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 0.56rem 1.05rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        cursor: pointer;
+        text-decoration: none;
+        min-height: 40px;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+
+      .btn:hover {
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .btn-primary {
+        background: var(--civic-green-btn);
+        border-color: var(--civic-green-btn);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--civic-green-btn-hover);
+        border-color: var(--civic-green-btn-hover);
+        color: #ffffff;
+      }
+
+      .btn-sm {
+        font-size: 0.8rem;
+        padding: 0.36rem 0.72rem;
+        min-height: 33px;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--border-hairline);
+      }
+
+      .badges-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.22rem 0.62rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.3;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--ink-secondary);
+      }
+
+      .badge-green {
+        background: var(--civic-green-soft);
+        color: var(--civic-green-ink);
+        border-color: var(--civic-green-border);
+      }
+
+      .badge-blue {
+        background: var(--civic-blue-soft);
+        color: var(--civic-blue);
+        border-color: var(--civic-blue-border);
+      }
+
+      /* Main layout */
+      main {
+        padding: 1.85rem 0 3rem;
+      }
+
+      .section {
+        margin-bottom: 2.5rem;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.4rem 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .section-note {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      /* Quick topic links */
+      .quick-band {
+        padding: 1.15rem 1.25rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .quick-title {
+        margin: 0 0 0.7rem;
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .quick-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.44rem 0.84rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .quick-link:hover {
+        border-color: var(--civic-green);
+        background: var(--civic-green-soft);
+        color: var(--civic-green-ink);
+      }
+
+      /* Filter toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.42rem;
+      }
+
+      .filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.44rem 0.82rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 36px;
+        transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      }
+
+      .filter-chip:hover {
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .filter-chip[aria-pressed="true"] {
+        background: var(--civic-green-soft);
+        border-color: var(--civic-green);
+        color: var(--civic-green-ink);
+      }
+
+      .filter-count {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        opacity: 0.85;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex: 1 1 250px;
+        max-width: 360px;
+      }
+
+      .search-box input[type="search"] {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 0.42rem 0.75rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+      }
+
+      /* Citizen 2x2 Cards */
+      .citizen-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+      }
+
+      .citizen-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        min-width: 0;
+        max-width: 100%;
+        padding: 1.35rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sheet);
+        transition: border-color 0.14s ease, transform 0.14s ease;
+      }
+
+      .citizen-card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-1px);
+      }
+
+      .citizen-card[hidden] {
+        display: none;
+      }
+
+      .citizen-card > div {
+        min-width: 0;
+      }
+
+      .card-kicker {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--civic-green);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .citizen-title {
+        margin: 0.25rem 0 0;
+        font-family: var(--font-serif);
+        font-size: 1.28rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--ink-primary);
+      }
+
+      .citizen-summary {
+        margin: 0.55rem 0 0;
+        font-size: 0.95rem;
+        color: var(--ink-secondary);
+      }
+
+      .citizen-bullets {
+        margin: 0.85rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.88rem;
+        color: var(--ink-primary);
+      }
+
+      .citizen-bullets li + li {
+        margin-top: 0.35rem;
+      }
+
+      .safety-callout {
+        margin: 0.85rem 0 0;
+        padding: 0.6rem 0.78rem;
+        border-radius: var(--radius-sm);
+        background: var(--civic-amber-soft);
+        border: 1px solid var(--civic-amber-border);
+        color: var(--civic-amber);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .citizen-card .badges-row {
+        margin-top: 0.9rem;
+      }
+
+      .citizen-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .citizen-subhint {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .empty-state {
+        padding: 1.5rem;
+        text-align: center;
+        background: var(--bg-surface);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        color: var(--ink-secondary);
+      }
+
+      /* Trust / Privacy blocks */
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+
+      .trust-card {
+        padding: 1.15rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .trust-card h3 {
+        margin: 0 0 0.4rem;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .trust-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Gentle handoff strip to developer hub */
+      .handoff-band {
+        padding: 1.15rem 1.25rem;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem 1.25rem;
+      }
+
+      .handoff-copy strong {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--ink-primary);
+      }
+
+      .handoff-copy span {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background: var(--bg-surface);
+        padding: 1.5rem 0 2rem;
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
+      }
+
+      .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+      }
+
+      .footer-disclaimer {
+        max-width: 72ch;
+        margin: 0;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        font-weight: 600;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 760px) {
+        .citizen-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <div class="header-top">
+          <div class="header-copy">
+            <p class="brand-kicker">Ecossistema Aberto BR · Código Aberto e Gratuito</p>
+            <h1 class="brand-title">
+              Simuladores gratuitos para seus direitos, MEI, estudos e segurança climática
+            </h1>
+            <p class="brand-sub">
+              Use direto no navegador, no celular ou no computador: sem cadastro, sem anúncios e
+              sem pedir seu CPF, CNPJ ou telefone. Os cálculos rodam no seu próprio aparelho com
+              base nas regras oficiais de 2026–2027.
+            </p>
+          </div>
+          <nav class="header-nav" aria-label="Navegação principal">
+            <span class="audience-pill" aria-current="page">Para Cidadãos</span>
+            <a class="btn btn-sm" href="./dev/">Para Devs &amp; IA (MCP) →</a>
+            <a class="btn btn-sm" href="#privacidade">Privacidade</a>
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              id="theme-toggle"
+              aria-label="Alternar tema claro ou escuro"
+            >
+              Tema: Auto
+            </button>
+          </nav>
+        </div>
+
+        <div class="hero-promises">
+          <div class="promise-pills" aria-label="Garantias para quem usa">
+            <span class="badge badge-green">100% Gratuito</span>
+            <span class="badge badge-green">Não pede CPF nem cadastro</span>
+            <span class="badge badge-blue">Funciona até sem internet</span>
+          </div>
+          <p class="hero-note">
+            Projeto aberto mantido por
+            <a href="https://github.com/vstiago" target="_blank" rel="noopener noreferrer"
+              >Tiago Vieira da Silva</a
+            >
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+      <!-- Quick topic links -->
+      <section class="section" aria-labelledby="quick-heading">
+        <div class="quick-band">
+          <h2 id="quick-heading" class="quick-title">Acesso rápido por assunto</h2>
+          <div class="quick-links">
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/direitos-br/bolsa-familia/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Bolsa Família ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/direitos-br/salario-liquido/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Salário Líquido CLT ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/direitos-br/rescisao/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Rescisão Trabalhista ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/direitos-br/inss/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Aposentadoria INSS ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/mei-br/raio-x/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Raio-X do MEI ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/mei-br/livro-caixa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Livro-Caixa MEI ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/estudante-br/sisu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Simulador SISU ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/estudante-br/cotas/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Cotas Universitárias ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/estudante-br/estagio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Direitos do Estágio ↗</a
+            >
+            <a
+              class="quick-link"
+              href="https://vstiago.github.io/atlas-risco-br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Mapa de Chuvas e Risco ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Main citizen tools -->
+      <section id="ferramentas" class="section" aria-labelledby="catalog-heading">
+        <div class="section-head">
+          <h2 id="catalog-heading" class="section-title">Escolha o portal para o que você precisa</h2>
+          <p class="section-note" id="results-status" aria-live="polite">
+            Exibindo 4 portais gratuitos
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filtrar por assunto">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
+              Todas <span class="filter-count" data-count-for="all">4</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="direitos" aria-pressed="false">
+              Direitos &amp; Trabalho <span class="filter-count" data-count-for="direitos">1</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="mei" aria-pressed="false">
+              MEI &amp; Negócios <span class="filter-count" data-count-for="mei">1</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="estudantes" aria-pressed="false">
+              Estudantes &amp; ENEM <span class="filter-count" data-count-for="estudantes">1</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="clima" aria-pressed="false">
+              Clima &amp; Risco <span class="filter-count" data-count-for="clima">1</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <label for="project-search" class="sr-only">Buscar assunto</label>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Buscar assunto (ex.: férias, DAS, SISU, enchente)…"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-sm" id="clear-search" hidden>Limpar</button>
+          </div>
+        </div>
+
+        <div class="citizen-grid" id="cards-grid">
+          <!-- direitos-br -->
+          <article
+            class="citizen-card"
+            data-categories="direitos"
+            data-keywords="direitos sociais bolsa familia bpc loas luz do povo gas do povo minha casa minha vida salario liquido clt ferias decimo terceiro rescisao seguro desemprego pis pasep inss aposentadoria farmacia popular sus pix bancos irpf consumidor justica"
+          >
+            <div>
+              <span class="card-kicker">Cidadão, Trabalho &amp; Família</span>
+              <h3 class="citizen-title">Direitos Sociais, Trabalho &amp; INSS</h3>
+              <p class="citizen-summary">
+                Descubra quais benefícios sua família pode receber e simule seus direitos
+                trabalhistas e previdenciários com 46 calculadoras gratuitas.
+              </p>
+              <ul class="citizen-bullets">
+                <li>
+                  <strong>Benefícios e Moradia:</strong> Bolsa Família, BPC/LOAS, Tarifa Social de
+                  Luz e Água, Gás do Povo e Minha Casa, Minha Vida.
+                </li>
+                <li>
+                  <strong>Trabalho CLT e INSS:</strong> salário líquido, férias, 13º, rescisão,
+                  Seguro-Desemprego, PIS/PASEP e aposentadoria.
+                </li>
+                <li>
+                  <strong>Saúde, Bancos e Consumidor:</strong> Farmácia Popular, golpes no Pix,
+                  renegociação de dívidas, passagens aéreas e Imposto de Renda.
+                </li>
+              </ul>
+              <div class="badges-row" aria-label="Garantias deste simulador">
+                <span class="badge badge-green">Sem CPF/NIS</span>
+                <span class="badge badge-green">Funciona offline</span>
+                <span class="badge">Regras 2026–2027</span>
+              </div>
+            </div>
+            <div class="citizen-actions">
+              <a
+                class="btn btn-primary"
+                href="https://vstiago.github.io/direitos-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir simulador gratuito ↗</a
+              >
+              <span class="citizen-subhint">46 calculadoras no navegador</span>
+            </div>
+          </article>
+
+          <!-- mei-br -->
+          <article
+            class="citizen-card"
+            data-categories="mei"
+            data-keywords="mei microempresa simples nacional cnae ocupacoes permitidas das dasn livro caixa extrato bancario nota fiscal nfse nfe faturamento limite irpf fator r vender governo editais pncp"
+          >
+            <div>
+              <span class="card-kicker">Empreendedorismo &amp; Pequenos Negócios</span>
+              <h3 class="citizen-title">Guia e Calculadoras do MEI &amp; ME</h3>
+              <p class="citizen-summary">
+                Organize seu MEI sem pagar mensalidade, evite cobranças abusivas e planeje quando
+                vale a pena crescer para Microempresa.
+              </p>
+              <ul class="citizen-bullets">
+                <li>
+                  <strong>Dia a dia sem sustos:</strong> lista de 471 ocupações permitidas, valor do
+                  DAS, limite anual e passo a passo oficial gratuito contra golpes.
+                </li>
+                <li>
+                  <strong>Gestão e Impostos:</strong> Livro-Caixa que lê seu extrato no próprio
+                  aparelho sem guardar seu CNPJ, cálculo de preço e IRPF do MEI.
+                </li>
+                <li>
+                  <strong>Crescimento e Governo:</strong> simulador de 1 ou 2 funcionários,
+                  parcelamento de dívidas e radar de compras públicas abertas.
+                </li>
+              </ul>
+              <div class="badges-row" aria-label="Garantias deste portal MEI">
+                <span class="badge badge-green">Sem CNPJ/CPF</span>
+                <span class="badge badge-green">Funciona offline</span>
+                <span class="badge">Regras 2026–2028</span>
+              </div>
+            </div>
+            <div class="citizen-actions">
+              <a
+                class="btn btn-primary"
+                href="https://vstiago.github.io/mei-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir ferramentas MEI ↗</a
+              >
+              <span class="citizen-subhint">26 ferramentas + Livro-Caixa</span>
+            </div>
+          </article>
+
+          <!-- estudante-br -->
+          <article
+            class="citizen-card"
+            data-categories="estudantes"
+            data-keywords="estudante enem sisu 2027 nota de corte cotas escola publica renda fies prouni pnaes bolsas estagio jovem aprendiz meia entrada cie dne passe livre"
+          >
+            <div>
+              <span class="card-kicker">Educação, Vestibular &amp; Primeiro Emprego</span>
+              <h3 class="citizen-title">Guia do Estudante: SISU, Cotas &amp; Estágio</h3>
+              <p class="citizen-summary">
+                Compare suas notas do ENEM, verifique direito a cotas, auxílios universitários,
+                meia-entrada e direitos no estágio ou Jovem Aprendiz.
+              </p>
+              <ul class="citizen-bullets">
+                <li>
+                  <strong>SISU Multi-ENEM e Cotas:</strong> compara notas de diferentes edições em
+                  6.863 cursos de 26 estados e checa as regras da Lei de Cotas.
+                </li>
+                <li>
+                  <strong>Permanência e Financiamento:</strong> FIES / FIES Social, bolsas PNAES e
+                  o que pode ou não acumular com estágio e iniciação científica.
+                </li>
+                <li>
+                  <strong>Estágio, Aprendiz e Meia-Entrada:</strong> férias proporcionais, redução de
+                  carga em dias de prova, Jovem Aprendiz e guia do Passe Livre.
+                </li>
+              </ul>
+              <div class="badges-row" aria-label="Garantias deste guia estudantil">
+                <span class="badge badge-green">Sem nº do ENEM/CPF</span>
+                <span class="badge badge-green">Funciona offline</span>
+                <span class="badge">Regras 2026–2027</span>
+              </div>
+            </div>
+            <div class="citizen-actions">
+              <a
+                class="btn btn-primary"
+                href="https://vstiago.github.io/estudante-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir guia do estudante ↗</a
+              >
+              <span class="citizen-subhint">7 simuladores + busca de cursos</span>
+            </div>
+          </article>
+
+          <!-- atlas-risco-br -->
+          <article
+            class="citizen-card"
+            data-categories="clima"
+            data-keywords="mapa chuvas risco climatico desastres enchente alagamento deslizamento barragem seca queimadas defesa civil cemaden inmet cep endereco municipio"
+          >
+            <div>
+              <span class="card-kicker">Segurança Climática &amp; Prevenção</span>
+              <h3 class="citizen-title">Mapa de Chuvas &amp; Risco Climático</h3>
+              <p class="citizen-summary">
+                Consulte áreas mapeadas de alagamento, deslizamento, barragens e alertas recentes
+                em qualquer um dos 5.573 municípios do Brasil.
+              </p>
+              <ul class="citizen-bullets">
+                <li>
+                  <strong>Consulta privada por CEP ou mapa:</strong> o cruzamento geográfico acontece
+                  no próprio navegador sem enviar seu endereço para fora.
+                </li>
+                <li>
+                  <strong>Alertas e chuvas atualizados:</strong> acompanha avisos do INMET e
+                  medições do CEMADEN atualizados a cada 3 horas.
+                </li>
+                <li>
+                  <strong>Histórico do município:</strong> decretos oficiais de emergência, escolas e
+                  postos de saúde próximos a áreas de risco e tendências futuras.
+                </li>
+              </ul>
+              <p class="safety-callout">
+                Em emergência, acione imediatamente a Defesa Civil (199), Bombeiros (193) ou SAMU
+                (192).
+              </p>
+              <div class="badges-row" aria-label="Garantias do mapa de risco">
+                <span class="badge badge-green">Localização privada</span>
+                <span class="badge badge-blue">5.573 municípios</span>
+                <span class="badge">Alertas a cada 3h</span>
+              </div>
+            </div>
+            <div class="citizen-actions">
+              <a
+                class="btn btn-primary"
+                href="https://vstiago.github.io/atlas-risco-br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir mapa de risco ↗</a
+              >
+              <span class="citizen-subhint">Mapa interativo em todo o Brasil</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>Nenhum portal encontrado para esse termo.</p>
+          <button type="button" class="btn btn-sm" id="reset-filters">Mostrar todos</button>
+        </div>
+      </section>
+
+      <!-- Citizen privacy & trust section -->
+      <section id="privacidade" class="section" aria-labelledby="trust-heading">
+        <div class="section-head">
+          <h2 id="trust-heading" class="section-title">Por que você pode usar sem medo</h2>
+          <p class="section-note">Privacidade prática pensada para o dia a dia.</p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3>Seus dados ficam só no seu aparelho</h3>
+            <p>
+              Tudo é calculado direto no navegador. Não há cadastro, login, cookies de
+              rastreamento ou venda de informações para terceiros.
+            </p>
+          </article>
+          <article class="trust-card">
+            <h3>Nunca pedimos CPF, CNPJ ou senha</h3>
+            <p>
+              As ferramentas usam apenas valores aproximados de renda, idade ou município para fazer
+              a conta — e alertam contra cobranças falsas de sites terceiros.
+            </p>
+          </article>
+          <article class="trust-card">
+            <h3>Baseado em leis e órgãos oficiais</h3>
+            <p>
+              As fórmulas seguem normas publicadas pelo Governo Federal, INSS, Receita Federal, MEC,
+              IBGE, CEMADEN e INMET, com código aberto para qualquer pessoa conferir.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Gentle link to dedicated developer hub -->
+      <section class="section" aria-label="Área técnica para desenvolvedores e IA">
+        <div class="handoff-band">
+          <div class="handoff-copy">
+            <strong>Você é desenvolvedor, pesquisador ou usa assistentes de IA?</strong>
+            <span>
+              Acesse a página técnica com pacotes Python, linha de comando, código-fonte aberto e
+              integração para Claude Desktop, VS Code e Cursor.
+            </span>
+          </div>
+          <a class="btn" href="./dev/">Acessar Hub Dev &amp; MCP →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <p class="footer-disclaimer">
+          <strong>Aviso informativo e de segurança:</strong> ferramentas gratuitas de caráter
+          educacional e informativo (licença MIT). Os resultados não substituem análise oficial de
+          órgãos gestores (CRAS, INSS, Receita Federal, MTE, MEC). Em emergências climáticas ou de
+          risco geológico, acione a <strong>Defesa Civil (199)</strong>, os
+          <strong>Bombeiros (193)</strong> ou o <strong>SAMU (192)</strong>.
+        </p>
+        <div class="footer-links">
+          <a href="./dev/">Área Dev &amp; MCP</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="https://github.com/vstiago" target="_blank" rel="noopener noreferrer"
+            >github.com/vstiago ↗</a
+          >
+          <span>Zero cookies · Zero rastreadores</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("theme-toggle");
+        var themeModes = ["auto", "light", "dark"];
+        var themeLabels = {
+          auto: "Tema: Auto",
+          light: "Tema: Claro",
+          dark: "Tema: Escuro"
+        };
+        var currentThemeIndex = 0;
+
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
+            var mode = themeModes[currentThemeIndex];
+            if (mode === "auto") {
+              root.removeAttribute("data-theme");
+            } else {
+              root.setAttribute("data-theme", mode);
+            }
+            themeBtn.textContent = themeLabels[mode];
+          });
+        }
+
+        function normalizeText(value) {
+          return value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        var cards = Array.prototype.slice.call(document.querySelectorAll("#cards-grid .citizen-card"));
+        var filterChips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip"));
+        var searchInput = document.getElementById("project-search");
+        var clearSearchBtn = document.getElementById("clear-search");
+        var resetFiltersBtn = document.getElementById("reset-filters");
+        var emptyState = document.getElementById("empty-state");
+        var resultsStatus = document.getElementById("results-status");
+        var activeCategory = "all";
+
+        filterChips.forEach(function (chip) {
+          var key = chip.getAttribute("data-filter");
+          var badge = chip.querySelector("[data-count-for]");
+          if (!badge) return;
+          if (key === "all") {
+            badge.textContent = String(cards.length);
+            return;
+          }
+          var total = cards.filter(function (card) {
+            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
+            return cats.indexOf(key) !== -1;
+          }).length;
+          badge.textContent = String(total);
+        });
+
+        function applyFilters() {
+          var query = normalizeText((searchInput && searchInput.value ? searchInput.value : "").trim());
+          if (clearSearchBtn) {
+            clearSearchBtn.hidden = query.length === 0;
+          }
+
+          var visibleCount = 0;
+          cards.forEach(function (card) {
+            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
+            var matchCategory = activeCategory === "all" || cats.indexOf(activeCategory) !== -1;
+            var haystack = normalizeText(
+              (card.getAttribute("data-keywords") || "") + " " + (card.textContent || "")
+            );
+            var matchSearch = query.length === 0 || haystack.indexOf(query) !== -1;
+            var show = matchCategory && matchSearch;
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+
+          if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+          }
+          if (resultsStatus) {
+            resultsStatus.textContent =
+              visibleCount === 1
+                ? "Exibindo 1 portal gratuito"
+                : "Exibindo " + visibleCount + " portais gratuitos";
+          }
+        }
+
+        filterChips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            activeCategory = chip.getAttribute("data-filter") || "all";
+            filterChips.forEach(function (btn) {
+              btn.setAttribute("aria-pressed", btn === chip ? "true" : "false");
+            });
+            applyFilters();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener("input", applyFilters);
+        }
+
+        if (clearSearchBtn) {
+          clearSearchBtn.addEventListener("click", function () {
+            if (searchInput) {
+              searchInput.value = "";
+              searchInput.focus();
+            }
+            applyFilters();
+          });
+        }
+
+        if (resetFiltersBtn) {
+          resetFiltersBtn.addEventListener("click", function () {
+            activeCategory = "all";
+            if (searchInput) searchInput.value = "";
+            filterChips.forEach(function (btn) {
+              btn.setAttribute(
+                "aria-pressed",
+                btn.getAttribute("data-filter") === "all" ? "true" : "false"
+              );
+            });
+            applyFilters();
+          });
+        }
+
+        applyFilters();
+      })();
+    </script>
+  </body>
+</html>
