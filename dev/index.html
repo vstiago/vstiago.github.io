@@ -8,6 +8,8 @@
       name="description"
       content="Hub técnico do Ecossistema Aberto BR (vstiago): pacotes Python/PyPI, CLIs, WebAssembly/GeoParquet e servidores MCP (Model Context Protocol) offline-first e Zero-PII para o Brasil."
     />
+    <meta property="og:site_name" content="Ecossistema Aberto BR" />
+    <meta property="og:locale" content="pt_BR" />
     <meta
       property="og:title"
       content="Ecossistema Aberto BR — Hub para Desenvolvedores &amp; Servidores MCP"
@@ -18,6 +20,27 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vstiago.github.io/dev/" />
+    <meta property="og:image" content="https://vstiago.github.io/dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Ecossistema Aberto BR — Hub para Desenvolvedores com servidores MCP via uvx, pacotes PyPI, CLI e arquitetura determinística offline-first."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Ecossistema Aberto BR — Hub para Desenvolvedores &amp; Servidores MCP"
+    />
+    <meta
+      name="twitter:description"
+      content="Conecte servidores MCP (direitos-br, mei-br, estudante-br, atlas-risco-br e vice) no Claude Desktop, VS Code e Cursor com execução local via uvx."
+    />
+    <meta name="twitter:image" content="https://vstiago.github.io/dev/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Ecossistema Aberto BR — Hub para Desenvolvedores com servidores MCP via uvx, pacotes PyPI, CLI e arquitetura determinística offline-first."
+    />
     <meta name="theme-color" content="#146341" />
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -26,11 +49,11 @@
     />
     <link rel="canonical" href="https://vstiago.github.io/dev/" />
     <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Guide" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146341'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23faf8f3' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1137,7 +1160,7 @@
           <article
             class="card"
             data-categories="cidadao mcp"
-            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp"
+            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas tecnico cnct etec if eja encceja frequencia basica aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp webmcp"
           >
             <div>
               <div class="card-top">
@@ -1145,15 +1168,16 @@
                   <span class="card-cat">Educação &amp; Estudantes</span>
                   <h3 class="card-title">estudante-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.1.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.5.0</span>
               </div>
               <p class="card-summary">
-                Plataforma offline para vestibulandos e universitários: SISU 2027 Multi-ENEM,
-                Cotas (Lei 14.723), FIES, PNAES, Estágio, Jovem Aprendiz e Meia-Entrada.
+                Plataforma offline para educação no Brasil: SISU 2027 Multi-ENEM, Cotas (Lei
+                14.723), FIES, PNAES, Ensino Técnico/CNCT, EJA, Educação Básica (IDEB/AEE),
+                Material Escolar, Estágio, Aprendiz e Meia-Entrada.
               </p>
               <p class="card-meta">
-                7 módulos PWA offline · catálogo SISU (6.863 ofertas, 26 UFs, 124 IES) · 7 tools
-                MCP + 2 resources · TOML 2026-12 e 2027-01
+                14 módulos PWA offline · 22 tools MCP + 4 resources + WebMCP · SISU, CNCT (17.461
+                ofertas) e 181.065 escolas IDEB · TOML 2026-12 e 2027-01
               </p>
               <div class="badges-row" aria-label="Atributos do projeto estudante-br">
                 <span class="badge badge-green">Offline-first</span>
