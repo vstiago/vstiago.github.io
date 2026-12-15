@@ -2,7 +2,7 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://vstiago.github.io/sitemap-portal.xml</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://vstiago.github.io/direitos-br/sitemap.xml</loc>
@@ -11,6 +11,10 @@
   <sitemap>
     <loc>https://vstiago.github.io/mei-br/sitemap.xml</loc>
     <lastmod>2026-12-14</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://vstiago.github.io/atlas-risco-br/sitemap.xml</loc>
+    <lastmod>2026-12-15</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://vstiago.github.io/estudante-br/sitemap.xml</loc>
