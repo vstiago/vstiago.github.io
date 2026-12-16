@@ -47,6 +47,16 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
     />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("ecobr:theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (_err) {}
+      })();
+    </script>
     <link rel="canonical" href="https://vstiago.github.io/" />
     <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs Guide" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -829,7 +839,7 @@
               type="button"
               class="btn btn-sm btn-ghost"
               id="theme-toggle"
-              aria-label="Alternar tema claro ou escuro"
+              title="Alternar tema claro ou escuro"
             >
               Tema: Auto
             </button>
@@ -1067,7 +1077,7 @@
           <article
             class="citizen-card"
             data-categories="estudantes"
-            data-keywords="estudante enem sisu 2027 emec nota de corte cotas escola publica renda fies prouni pnaes bolsas tecnico instituto federal etec vestibulinho partiu if cnct eja encceja frequencia pe de meia basica inclusao aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre"
+            data-keywords="estudante enem sisu 2027 emec nota de corte cotas escola publica renda fies prouni pnaes bolsas redacao simulados flashcards sm2 estudo tecnico instituto federal etec vestibulinho partiu if cnct eja encceja frequencia pe de meia basica inclusao aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre"
           >
             <div>
               <span class="card-kicker">Educação, Vestibular &amp; Primeiro Emprego</span>
@@ -1078,8 +1088,9 @@
               </p>
               <ul class="citizen-bullets">
                 <li>
-                  <strong>Vestibular, Cotas, FIES e Bolsas:</strong> SISU Multi-ENEM, Lei de Cotas,
-                  FIES / FIES Social e acúmulo de auxílios (PNAES, Pé-de-Meia, estágio e PIBIC).
+                  <strong>Vestibular, Redação ENEM e Simulados:</strong> SISU Multi-ENEM, Lei de Cotas,
+                  Redação ENEM (grade INEP), Simulados/SM-2, FIES / FIES Social e bolsas (PNAES,
+                  Pé-de-Meia, estágio e PIBIC).
                 </li>
                 <li>
                   <strong>Ensino Técnico, EJA e Educação Básica:</strong> Institutos Federais e
@@ -1105,7 +1116,7 @@
                 rel="noopener noreferrer"
                 >Abrir guia do estudante ↗</a
               >
-              <span class="citizen-subhint">14 simuladores + busca de escolas</span>
+              <span class="citizen-subhint">16 simuladores + busca de escolas e cursos técnicos</span>
             </div>
           </article>
 
@@ -1244,20 +1255,64 @@
           light: "Tema: Claro",
           dark: "Tema: Escuro"
         };
-        var currentThemeIndex = 0;
+        var themeStorageKey = "ecobr:theme";
+
+        function readStoredThemeMode() {
+          try {
+            var val = window.localStorage.getItem(themeStorageKey);
+            return val === "light" || val === "dark" ? val : "auto";
+          } catch (_err) {
+            return "auto";
+          }
+        }
+
+        var currentThemeIndex = themeModes.indexOf(readStoredThemeMode());
+
+        function applyThemeMode(mode, persist) {
+          if (mode === "auto") {
+            root.removeAttribute("data-theme");
+          } else {
+            root.setAttribute("data-theme", mode);
+          }
+          if (themeBtn) {
+            themeBtn.textContent = themeLabels[mode];
+            themeBtn.setAttribute("aria-label", themeLabels[mode] + " — clique para alternar");
+          }
+          if (persist) {
+            try {
+              if (mode === "auto") {
+                window.localStorage.removeItem(themeStorageKey);
+              } else {
+                window.localStorage.setItem(themeStorageKey, mode);
+              }
+            } catch (_err) {
+              // Storage pode estar indisponível em modo restrito.
+            }
+          }
+        }
+
+        function syncThemeFromStorage() {
+          var mode = readStoredThemeMode();
+          currentThemeIndex = themeModes.indexOf(mode);
+          applyThemeMode(mode, false);
+        }
+
+        syncThemeFromStorage();
 
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
             currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
-            var mode = themeModes[currentThemeIndex];
-            if (mode === "auto") {
-              root.removeAttribute("data-theme");
-            } else {
-              root.setAttribute("data-theme", mode);
-            }
-            themeBtn.textContent = themeLabels[mode];
+            applyThemeMode(themeModes[currentThemeIndex], true);
           });
         }
+
+        window.addEventListener("storage", function (e) {
+          if (e.key === themeStorageKey || e.key === null) {
+            syncThemeFromStorage();
+          }
+        });
+
+        window.addEventListener("pageshow", syncThemeFromStorage);
 
         function normalizeText(value) {
           return value

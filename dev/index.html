@@ -47,6 +47,16 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
     />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("ecobr:theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (_err) {}
+      })();
+    </script>
     <link rel="canonical" href="https://vstiago.github.io/dev/" />
     <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Guide" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -920,7 +930,7 @@
               type="button"
               class="btn btn-sm btn-ghost"
               id="theme-toggle"
-              aria-label="Alternar tema claro ou escuro"
+              title="Alternar tema claro ou escuro"
             >
               Tema: Auto
             </button>
@@ -1000,7 +1010,7 @@
                   <span class="card-cat">Cidadão, Trabalho &amp; Renda</span>
                   <h3 class="card-title">direitos-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.24.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.25.0</span>
               </div>
               <p class="card-summary">
                 Motor de cálculo e elegibilidade para benefícios sociais, CLT/doméstico, INSS,
@@ -1056,7 +1066,7 @@
                   <span class="card-cat">Empreendedorismo &amp; Tributos</span>
                   <h3 class="card-title">mei-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.10.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.11.0</span>
               </div>
               <p class="card-summary">
                 Hub fiscal e operacional para MEI e transição para ME, com 471 ocupações Anexo XI,
@@ -1160,7 +1170,7 @@
           <article
             class="card"
             data-categories="cidadao mcp"
-            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas tecnico cnct etec if eja encceja frequencia basica aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp webmcp"
+            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas redacao simulados flashcards sm2 estudo tecnico cnct etec if eja encceja frequencia basica aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp webmcp"
           >
             <div>
               <div class="card-top">
@@ -1168,16 +1178,16 @@
                   <span class="card-cat">Educação &amp; Estudantes</span>
                   <h3 class="card-title">estudante-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.5.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.7.1</span>
               </div>
               <p class="card-summary">
                 Plataforma offline para educação no Brasil: SISU 2027 Multi-ENEM, Cotas (Lei
-                14.723), FIES, PNAES, Ensino Técnico/CNCT, EJA, Educação Básica (IDEB/AEE),
-                Material Escolar, Estágio, Aprendiz e Meia-Entrada.
+                14.723), FIES, PNAES, Ensino Técnico/CNCT, Redação ENEM, Simulados/SM-2, EJA,
+                Educação Básica (IDEB/AEE), Material Escolar, Estágio, Aprendiz e Meia-Entrada.
               </p>
               <p class="card-meta">
-                14 módulos PWA offline · 22 tools MCP + 4 resources + WebMCP · SISU, CNCT (17.461
-                ofertas) e 181.065 escolas IDEB · TOML 2026-12 e 2027-01
+                16 módulos PWA offline · 24 tools MCP + 5 resources + 7 prompts + WebMCP · SISU,
+                CNCT (17.461 ofertas) e 181.065 escolas IDEB · TOML 2026-12 e 2027-01
               </p>
               <div class="badges-row" aria-label="Atributos do projeto estudante-br">
                 <span class="badge badge-green">Offline-first</span>
@@ -1620,20 +1630,64 @@
           light: "Tema: Claro",
           dark: "Tema: Escuro"
         };
-        var currentThemeIndex = 0;
+        var themeStorageKey = "ecobr:theme";
+
+        function readStoredThemeMode() {
+          try {
+            var val = window.localStorage.getItem(themeStorageKey);
+            return val === "light" || val === "dark" ? val : "auto";
+          } catch (_err) {
+            return "auto";
+          }
+        }
+
+        var currentThemeIndex = themeModes.indexOf(readStoredThemeMode());
+
+        function applyThemeMode(mode, persist) {
+          if (mode === "auto") {
+            root.removeAttribute("data-theme");
+          } else {
+            root.setAttribute("data-theme", mode);
+          }
+          if (themeBtn) {
+            themeBtn.textContent = themeLabels[mode];
+            themeBtn.setAttribute("aria-label", themeLabels[mode] + " — clique para alternar");
+          }
+          if (persist) {
+            try {
+              if (mode === "auto") {
+                window.localStorage.removeItem(themeStorageKey);
+              } else {
+                window.localStorage.setItem(themeStorageKey, mode);
+              }
+            } catch (_err) {
+              // Storage pode estar indisponível em modo restrito.
+            }
+          }
+        }
+
+        function syncThemeFromStorage() {
+          var mode = readStoredThemeMode();
+          currentThemeIndex = themeModes.indexOf(mode);
+          applyThemeMode(mode, false);
+        }
+
+        syncThemeFromStorage();
 
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
             currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
-            var mode = themeModes[currentThemeIndex];
-            if (mode === "auto") {
-              root.removeAttribute("data-theme");
-            } else {
-              root.setAttribute("data-theme", mode);
-            }
-            themeBtn.textContent = themeLabels[mode];
+            applyThemeMode(themeModes[currentThemeIndex], true);
           });
         }
+
+        window.addEventListener("storage", function (e) {
+          if (e.key === themeStorageKey || e.key === null) {
+            syncThemeFromStorage();
+          }
+        });
+
+        window.addEventListener("pageshow", syncThemeFromStorage);
 
         function copyText(text) {
           if (navigator.clipboard && window.isSecureContext) {
