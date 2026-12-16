@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#146341"/><path d="M18 33l9 9 19-20" fill="none" stroke="#faf8f3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ecossistema Aberto BR">
+  <rect width="512" height="512" rx="108" fill="#146341" />
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#faf8f3" stroke-opacity="0.22" stroke-width="8" />
+  <!-- 4 módulos integrados representando os portais do ecossistema -->
+  <rect x="104" y="104" width="132" height="132" rx="28" fill="#faf8f3" />
+  <rect x="276" y="104" width="132" height="132" rx="28" fill="#a7e9df" />
+  <rect x="104" y="276" width="132" height="132" rx="28" fill="#c2d7ff" />
+  <rect x="276" y="276" width="132" height="132" rx="28" fill="#f3b354" />
+  <!-- Nó central de integração -->
+  <circle cx="256" cy="256" r="46" fill="#146341" />
+  <circle cx="256" cy="256" r="24" fill="#faf8f3" />
+</svg>

@@ -2,10 +2,10 @@ import { createCommandPalette, normalizeSearchText, renderEcoMicroBar } from "./
 import { initEcoPrefs } from "./vendor/ecobr/prefs.js";
 
 const PORTAL_LABELS = {
-  direitos: "Direitos & INSS",
-  mei: "MEI & Negócios",
-  estudante: "Estudantes",
-  atlas: "Mapa de Risco",
+  direitos: "Direitos",
+  mei: "MEI & ME",
+  estudante: "Estudante",
+  atlas: "Atlas Risco",
 };
 
 const UNIFIED_TOPICS = [
@@ -124,7 +124,7 @@ createCommandPalette({
     url: t.url,
   })),
   triggerEl: document.getElementById("btn-cmd-palette"),
-  placeholder: "Buscar calculadora ou assunto em todo o Ecossistema BR...",
+  placeholder: "Buscar ferramenta ou assunto em todo o Ecossistema BR...",
 });
 
 async function hydrateFromEcosystemRegistry() {
@@ -138,8 +138,7 @@ async function hydrateFromEcosystemRegistry() {
     renderEcoMicroBar(hostEl, {
       currentSiteId: "portal",
       registry,
-      includeDevLink: true,
-      devUrl: "./dev/",
+      includeDevLink: false,
       utilsEl,
     });
     const footerNav = document.getElementById("eco-footer-sites");

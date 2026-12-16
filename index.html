@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-eco-site="portal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ecossistema Aberto BR — Simuladores Gratuitos de Direitos, MEI, Estudos e Risco Climático</title>
+    <title>Ecossistema Aberto BR — Ferramentas Gratuitas de Direitos, MEI, Estudos e Risco Climático</title>
     <meta
       name="description"
-      content="Calculadoras e mapas gratuitos para cidadãos brasileiros: Bolsa Família, salário CLT, rescisão, INSS, MEI, SISU/cotas e risco climático. Funciona direto no navegador, sem cadastro e sem pedir CPF ou CNPJ."
+      content="Ferramentas e mapas gratuitos para cidadãos brasileiros: Bolsa Família, salário CLT, rescisão, INSS, MEI, SISU/cotas e risco climático. Funciona direto no navegador, sem cadastro e sem pedir CPF ou CNPJ."
     />
     <meta property="og:site_name" content="Ecossistema Aberto BR" />
     <meta property="og:locale" content="pt_BR" />
     <meta
       property="og:title"
-      content="Ecossistema Aberto BR — Simuladores Gratuitos e Sem Cadastro"
+      content="Ecossistema Aberto BR — Ferramentas Gratuitas e Sem Cadastro"
     />
     <meta
       property="og:description"
@@ -25,12 +25,12 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Ecossistema Aberto BR — Portal do Cidadão com simuladores gratuitos de Direitos CLT e Sociais, MEI, Guia do Estudante e Risco Climático, offline e sem cadastro."
+      content="Ecossistema Aberto BR — Portal do Cidadão com ferramentas gratuitas de Direitos CLT e Sociais, MEI, Guia do Estudante e Risco Climático, offline e sem cadastro."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Ecossistema Aberto BR — Simuladores Gratuitos e Sem Cadastro"
+      content="Ecossistema Aberto BR — Ferramentas Gratuitas e Sem Cadastro"
     />
     <meta
       name="twitter:description"
@@ -39,9 +39,10 @@
     <meta name="twitter:image" content="https://vstiago.github.io/og-image.png" />
     <meta
       name="twitter:image:alt"
-      content="Ecossistema Aberto BR — Portal do Cidadão com simuladores gratuitos de Direitos CLT e Sociais, MEI, Guia do Estudante e Risco Climático, offline e sem cadastro."
+      content="Ecossistema Aberto BR — Portal do Cidadão com ferramentas gratuitas de Direitos CLT e Sociais, MEI, Guia do Estudante e Risco Climático, offline e sem cadastro."
     />
-    <meta name="theme-color" content="#146341" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#146341" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1620" />
     <meta name="color-scheme" content="light dark" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -130,15 +131,13 @@
       <div id="eco-microbar-host" class="eco-microbar no-print">
         <div class="eco-microbar-inner">
           <nav class="eco-microbar-nav" aria-label="Portais do Ecossistema Aberto BR">
-            <a class="eco-pill" href="https://vstiago.github.io/" aria-current="page">Início (Hub)</a>
-            <a class="eco-pill" href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
-            <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
-            <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudantes</a>
-            <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
-            <a class="eco-pill" href="./dev/">Dev &amp; MCP</a>
+            <a class="eco-pill" href="https://vstiago.github.io/" aria-current="page">Início</a>
+            <a class="eco-pill" href="https://vstiago.github.io/direitos-br/">Direitos</a>
+            <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; ME</a>
+            <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudante</a>
+            <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
           </nav>
           <div id="eco-microbar-utils" class="eco-microbar-utils">
-            <button type="button" class="eco-util-btn" id="btn-cmd-palette" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">Buscar</button>
             <button type="button" class="eco-util-btn" id="btn-font-dec" aria-label="Diminuir tamanho da letra" title="Diminuir fonte">A−</button>
             <button type="button" class="eco-util-btn" id="btn-font-reset" aria-label="Tamanho padrão da letra" title="Fonte padrão">A</button>
             <button type="button" class="eco-util-btn" id="btn-font-inc" aria-label="Aumentar tamanho da letra" title="Aumentar fonte">A+</button>
@@ -466,11 +465,11 @@
           <span>Zero cookies · Zero rastreadores</span>
         </div>
         <nav id="eco-footer-sites" class="footer-sites" aria-label="Portais do Ecossistema Aberto BR no rodapé">
-          <a href="https://vstiago.github.io/" aria-current="page">Início (Hub)</a>
-          <a href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
-          <a href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
-          <a href="https://vstiago.github.io/estudante-br/">Estudantes</a>
-          <a href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
+          <a href="https://vstiago.github.io/" aria-current="page">Início</a>
+          <a href="https://vstiago.github.io/direitos-br/">Direitos</a>
+          <a href="https://vstiago.github.io/mei-br/">MEI &amp; ME</a>
+          <a href="https://vstiago.github.io/estudante-br/">Estudante</a>
+          <a href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
         </nav>
       </div>
     </footer>

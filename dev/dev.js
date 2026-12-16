@@ -117,8 +117,7 @@ async function hydrateEcosystemMicrobar() {
     renderEcoMicroBar(hostEl, {
       currentSiteId: "dev",
       registry,
-      includeDevLink: true,
-      devUrl: "./",
+      includeDevLink: false,
       utilsEl,
     });
     const footerNav = document.getElementById("eco-footer-sites");
