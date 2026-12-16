@@ -6,7 +6,7 @@
     <title>Ecossistema Aberto BR — Hub para Desenvolvedores, CLI &amp; Servidores MCP | vstiago</title>
     <meta
       name="description"
-      content="Hub técnico do Ecossistema Aberto BR (vstiago): pacotes Python/PyPI, CLIs, WebAssembly/GeoParquet e servidores MCP (Model Context Protocol) offline-first e Zero-PII para o Brasil."
+      content="Hub técnico do Ecossistema Aberto BR (vstiago): pacotes Python/PyPI, CLIs, WebAssembly/GeoParquet, ecobr-kit compartilhado e servidores MCP somente-leitura sem dados pessoais para o Brasil."
     />
     <meta property="og:site_name" content="Ecossistema Aberto BR" />
     <meta property="og:locale" content="pt_BR" />
@@ -45,22 +45,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
     />
-    <script>
-      (function () {
-        try {
-          var saved = window.localStorage.getItem("ecobr:theme");
-          if (saved === "light" || saved === "dark") {
-            document.documentElement.setAttribute("data-theme", saved);
-          }
-          var savedFont = window.localStorage.getItem("ecobr:font");
-          if (savedFont === "sm" || savedFont === "md" || savedFont === "lg" || savedFont === "xl") {
-            document.documentElement.dataset.fontScale = savedFont;
-          }
-        } catch (_err) {}
-      })();
-    </script>
+    <script src="../vendor/ecobr/theme-init.js"></script>
     <link rel="canonical" href="https://vstiago.github.io/dev/" />
     <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Guide" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -68,6 +55,9 @@
     <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+    <link rel="stylesheet" href="../vendor/ecobr/tokens.css" />
+    <link rel="stylesheet" href="../vendor/ecobr/components.css" />
+    <link rel="stylesheet" href="./styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -77,7 +67,7 @@
             "name": "Ecossistema Aberto BR — Hub para Desenvolvedores & Servidores MCP",
             "url": "https://vstiago.github.io/dev/",
             "inLanguage": "pt-BR",
-            "description": "Catálogo técnico de pacotes PyPI, CLIs e servidores MCP offline-first e Zero-PII do Ecossistema Aberto BR.",
+            "description": "Catálogo técnico de pacotes PyPI, CLIs, ecobr-kit compartilhado e servidores MCP offline-first e sem coleta de dados pessoais do Ecossistema Aberto BR.",
             "author": {
               "@type": "Person",
               "name": "Tiago Vieira da Silva",
@@ -128,801 +118,42 @@
             "inLanguage": "pt-BR",
             "isAccessibleForFree": true,
             "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "ecobr-kit",
+            "url": "https://github.com/vstiago/ecobr-kit",
+            "codeRepository": "https://github.com/vstiago/ecobr-kit",
+            "programmingLanguage": ["Python", "JavaScript", "CSS"],
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
     </script>
-    <style>
-      :root {
-        color-scheme: light dark;
-
-        --bg-canvas: #faf8f3;
-        --bg-surface: #ffffff;
-        --bg-subtle: #f3efe6;
-        --bg-code: #141c24;
-        --ink-primary: #182430;
-        --ink-secondary: #3d4c5c;
-        --ink-muted: #556474;
-        --border-hairline: #e2dacb;
-        --border-strong: #c9beab;
-
-        --civic-green: #146341;
-        --civic-green-hover: #0e4a30;
-        --civic-green-btn: #146341;
-        --civic-green-btn-hover: #0e4a30;
-        --civic-green-soft: #eaf5ef;
-        --civic-green-ink: #103e29;
-        --civic-green-border: #c6e2d2;
-
-        --civic-amber: #965200;
-        --civic-amber-soft: #fef4e2;
-        --civic-amber-border: #f0d39d;
-
-        --civic-blue: #184e8c;
-        --civic-blue-soft: #eaf1fa;
-        --civic-blue-border: #bfd4ee;
-
-        --shadow-sheet: 0 1px 2px rgba(24, 36, 48, 0.04), 0 8px 24px rgba(24, 36, 48, 0.05);
-        --radius-sm: 6px;
-        --radius-md: 10px;
-        --radius-lg: 14px;
-
-        --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-        --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg-canvas: #0f1620;
-          --bg-surface: #16202d;
-          --bg-subtle: #1e2a3a;
-          --bg-code: #0a1017;
-          --ink-primary: #edf2f7;
-          --ink-secondary: #c2cfdd;
-          --ink-muted: #97a8bc;
-          --border-hairline: #2a384a;
-          --border-strong: #5c718c;
-
-          --civic-green: #56d6a0;
-          --civic-green-hover: #7be3b5;
-          --civic-green-btn: #16734a;
-          --civic-green-btn-hover: #1b8052;
-          --civic-green-soft: #122e24;
-          --civic-green-ink: #c9f5e0;
-          --civic-green-border: #255743;
-
-          --civic-amber: #f3b354;
-          --civic-amber-soft: #302412;
-          --civic-amber-border: #6b4b1e;
-
-          --civic-blue: #6aa9f0;
-          --civic-blue-soft: #15273d;
-          --civic-blue-border: #284c75;
-
-          --shadow-sheet: 0 2px 12px rgba(0, 0, 0, 0.32);
-        }
-      }
-
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --bg-canvas: #0f1620;
-        --bg-surface: #16202d;
-        --bg-subtle: #1e2a3a;
-        --bg-code: #0a1017;
-        --ink-primary: #edf2f7;
-        --ink-secondary: #c2cfdd;
-        --ink-muted: #97a8bc;
-        --border-hairline: #2a384a;
-        --border-strong: #5c718c;
-
-        --civic-green: #56d6a0;
-        --civic-green-hover: #7be3b5;
-        --civic-green-btn: #16734a;
-        --civic-green-btn-hover: #1b8052;
-        --civic-green-soft: #122e24;
-        --civic-green-ink: #c9f5e0;
-        --civic-green-border: #255743;
-
-        --civic-amber: #f3b354;
-        --civic-amber-soft: #302412;
-        --civic-amber-border: #6b4b1e;
-
-        --civic-blue: #6aa9f0;
-        --civic-blue-soft: #15273d;
-        --civic-blue-border: #284c75;
-
-        --shadow-sheet: 0 2px 12px rgba(0, 0, 0, 0.32);
-      }
-
-      :root[data-theme="light"] {
-        color-scheme: light;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        font-size: 16px;
-      }
-
-      html[data-font-scale="sm"] {
-        font-size: 15px;
-      }
-
-      html[data-font-scale="md"] {
-        font-size: 16px;
-      }
-
-      html[data-font-scale="lg"] {
-        font-size: 18px;
-      }
-
-      html[data-font-scale="xl"] {
-        font-size: 20px;
-      }
-
-      body {
-        margin: 0;
-        font-family: var(--font-sans);
-        background: var(--bg-canvas);
-        color: var(--ink-primary);
-        line-height: 1.55;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a {
-        color: var(--civic-green);
-      }
-
-      a:hover {
-        color: var(--civic-green-hover);
-      }
-
-      .skip-link {
-        position: absolute;
-        left: -9999px;
-      }
-      .skip-link:focus {
-        position: fixed;
-        top: 0.75rem;
-        left: 0.75rem;
-        z-index: 100;
-        padding: 0.5rem 0.85rem;
-        background: var(--civic-green-btn);
-        color: #ffffff;
-        border-radius: var(--radius-sm);
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      input:focus-visible,
-      button:focus-visible,
-      a:focus-visible {
-        outline: 2px solid var(--civic-green);
-        outline-offset: 2px;
-      }
-
-      .wrap {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 0 1.15rem;
-      }
-
-      /* Header */
-      .site-header {
-        background: var(--bg-surface);
-        border-bottom: 1px solid var(--border-hairline);
-        padding: 1.5rem 0 1.35rem;
-      }
-
-      .header-top {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1.25rem;
-      }
-
-      .brand-kicker {
-        margin: 0 0 0.25rem;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--civic-green);
-      }
-
-      .brand-title {
-        margin: 0;
-        font-family: var(--font-serif);
-        font-size: clamp(1.6rem, 3vw, 2.15rem);
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-        color: var(--ink-primary);
-      }
-
-      .brand-sub {
-        margin: 0.45rem 0 0;
-        max-width: 64ch;
-        color: var(--ink-secondary);
-        font-size: 0.97rem;
-      }
-
-      .header-nav {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.45rem;
-      }
-
-      .audience-pill {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.34rem 0.72rem;
-        min-height: 33px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--civic-green);
-        background: var(--civic-green-soft);
-        color: var(--civic-green-ink);
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      /* Buttons */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        font-family: var(--font-sans);
-        font-size: 0.875rem;
-        font-weight: 600;
-        padding: 0.5rem 0.9rem;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-        color: var(--ink-primary);
-        cursor: pointer;
-        text-decoration: none;
-        min-height: 38px;
-        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-      }
-
-      .btn:hover {
-        background: var(--bg-subtle);
-        color: var(--ink-primary);
-      }
-
-      .btn-primary {
-        background: var(--civic-green-btn);
-        border-color: var(--civic-green-btn);
-        color: #ffffff;
-      }
-
-      .btn-primary:hover {
-        background: var(--civic-green-btn-hover);
-        border-color: var(--civic-green-btn-hover);
-        color: #ffffff;
-      }
-
-      .btn-sm {
-        font-size: 0.8rem;
-        padding: 0.34rem 0.7rem;
-        min-height: 33px;
-      }
-
-      .btn-ghost {
-        background: transparent;
-        border-color: var(--border-hairline);
-      }
-
-      .btn.is-copied {
-        background: var(--civic-green-soft);
-        border-color: var(--civic-green-border);
-        color: var(--civic-green-ink);
-      }
-
-      /* Thesis & Specs strip */
-      .spec-strip {
-        margin-top: 1.25rem;
-        padding-top: 1.05rem;
-        border-top: 1px solid var(--border-hairline);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.9rem 1.5rem;
-      }
-
-      .spec-list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.55rem 1.35rem;
-        font-size: 0.86rem;
-        color: var(--ink-secondary);
-      }
-
-      .spec-list strong {
-        color: var(--ink-primary);
-        font-family: var(--font-mono);
-        font-weight: 600;
-      }
-
-      .badges-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        padding: 0.18rem 0.55rem;
-        border-radius: 999px;
-        font-size: 0.74rem;
-        font-weight: 600;
-        line-height: 1.3;
-        border: 1px solid var(--border-hairline);
-        background: var(--bg-subtle);
-        color: var(--ink-secondary);
-      }
-
-      .badge-green {
-        background: var(--civic-green-soft);
-        color: var(--civic-green-ink);
-        border-color: var(--civic-green-border);
-      }
-
-      .badge-blue {
-        background: var(--civic-blue-soft);
-        color: var(--civic-blue);
-        border-color: var(--civic-blue-border);
-      }
-
-      .badge-mono {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-      }
-
-      /* Sections */
-      main {
-        padding: 1.85rem 0 3rem;
-      }
-
-      .section {
-        margin-bottom: 2.5rem;
-      }
-
-      .section-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.5rem 1rem;
-        margin-bottom: 1rem;
-      }
-
-      .section-title {
-        margin: 0;
-        font-family: var(--font-serif);
-        font-size: clamp(1.2rem, 2vw, 1.45rem);
-        font-weight: 700;
-        letter-spacing: -0.015em;
-      }
-
-      .section-note {
-        margin: 0;
-        font-size: 0.86rem;
-        color: var(--ink-muted);
-      }
-
-      /* Filter toolbar */
-      .toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem 1rem;
-        margin-bottom: 1.15rem;
-      }
-
-      .filter-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.42rem;
-      }
-
-      .filter-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.42rem 0.78rem;
-        border-radius: 999px;
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-        color: var(--ink-secondary);
-        font-family: var(--font-sans);
-        font-size: 0.83rem;
-        font-weight: 600;
-        cursor: pointer;
-        min-height: 35px;
-        transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-      }
-
-      .filter-chip:hover {
-        background: var(--bg-subtle);
-        color: var(--ink-primary);
-      }
-
-      .filter-chip[aria-pressed="true"] {
-        background: var(--civic-green-soft);
-        border-color: var(--civic-green);
-        color: var(--civic-green-ink);
-      }
-
-      .filter-count {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        opacity: 0.85;
-      }
-
-      .search-box {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        flex: 1 1 240px;
-        max-width: 340px;
-      }
-
-      .search-box input[type="search"] {
-        width: 100%;
-        min-width: 0;
-        min-height: 36px;
-        padding: 0.4rem 0.7rem;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-        color: var(--ink-primary);
-        font-family: var(--font-sans);
-        font-size: 0.88rem;
-      }
-
-      /* Project Cards */
-      .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-        gap: 1rem;
-      }
-
-      .card {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 0.9rem;
-        min-width: 0;
-        max-width: 100%;
-        padding: 1.2rem;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-sheet);
-        transition: border-color 0.14s ease, transform 0.14s ease;
-      }
-
-      .card > div {
-        min-width: 0;
-      }
-
-      .card:hover {
-        border-color: var(--border-strong);
-        transform: translateY(-1px);
-      }
-
-      .card[hidden] {
-        display: none;
-      }
-
-      .card-top {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.5rem 0.75rem;
-      }
-
-      .card-top > div {
-        min-width: 0;
-      }
-
-      .card-top > .badge {
-        flex-shrink: 0;
-        white-space: nowrap;
-      }
-
-      .card-cat {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-
-      .card-title {
-        margin: 0.2rem 0 0;
-        font-family: var(--font-mono);
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: var(--ink-primary);
-      }
-
-      .card-summary {
-        margin: 0.5rem 0 0;
-        font-size: 0.93rem;
-        color: var(--ink-primary);
-      }
-
-      .card-meta {
-        margin: 0.55rem 0 0;
-        font-size: 0.82rem;
-        color: var(--ink-secondary);
-      }
-
-      .card-cmd {
-        margin-top: 0.65rem;
-        padding: 0.45rem 0.65rem;
-        border-radius: var(--radius-sm);
-        background: var(--bg-subtle);
-        border: 1px solid var(--border-hairline);
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--ink-primary);
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-
-      .card-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.45rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--border-hairline);
-      }
-
-      .card-link-repo {
-        margin-left: auto;
-        font-size: 0.82rem;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      .card-link-repo:hover {
-        text-decoration: underline;
-      }
-
-      .empty-state {
-        padding: 1.5rem;
-        text-align: center;
-        background: var(--bg-surface);
-        border: 1px dashed var(--border-strong);
-        border-radius: var(--radius-md);
-        color: var(--ink-secondary);
-      }
-
-      /* MCP Setup Panel */
-      .panel {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-sheet);
-        padding: 1.25rem;
-      }
-
-      .tabs-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.65rem;
-        margin-bottom: 0.85rem;
-      }
-
-      .tab-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-      }
-
-      .tab-btn {
-        padding: 0.4rem 0.75rem;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-hairline);
-        background: var(--bg-subtle);
-        color: var(--ink-secondary);
-        font-family: var(--font-sans);
-        font-size: 0.83rem;
-        font-weight: 600;
-        cursor: pointer;
-        min-height: 34px;
-      }
-
-      .tab-btn[aria-selected="true"] {
-        background: var(--civic-green-soft);
-        border-color: var(--civic-green);
-        color: var(--civic-green-ink);
-      }
-
-      .code-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        margin-bottom: 0.5rem;
-        font-size: 0.82rem;
-        color: var(--ink-muted);
-      }
-
-      .code-header code {
-        font-family: var(--font-mono);
-        color: var(--ink-primary);
-      }
-
-      pre.code-block {
-        margin: 0;
-        padding: 1rem;
-        border-radius: var(--radius-md);
-        background: var(--bg-code);
-        color: #edf2f7;
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        line-height: 1.5;
-        overflow-x: auto;
-      }
-
-      .mcp-notes {
-        margin: 0.9rem 0 0;
-        padding-left: 1.15rem;
-        font-size: 0.85rem;
-        color: var(--ink-secondary);
-      }
-
-      .mcp-notes li + li {
-        margin-top: 0.3rem;
-      }
-
-      .mcp-notes code {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        padding: 0.08rem 0.3rem;
-        border-radius: 4px;
-        background: var(--bg-subtle);
-      }
-
-      /* Guarantees grid */
-      .pillars-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 0.9rem;
-      }
-
-      .pillar {
-        padding: 1.05rem;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-md);
-      }
-
-      .pillar h3 {
-        margin: 0 0 0.35rem;
-        font-size: 0.96rem;
-        font-weight: 700;
-        color: var(--ink-primary);
-      }
-
-      .pillar p {
-        margin: 0;
-        font-size: 0.85rem;
-        color: var(--ink-secondary);
-      }
-
-      /* Contributions */
-      .contrib-list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 0.75rem;
-      }
-
-      .contrib-item {
-        padding: 0.9rem 1rem;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-md);
-        font-size: 0.86rem;
-      }
-
-      .contrib-item strong {
-        font-family: var(--font-mono);
-        font-size: 0.84rem;
-      }
-
-      .contrib-item p {
-        margin: 0.3rem 0 0;
-        color: var(--ink-secondary);
-      }
-
-      /* Footer */
-      .site-footer {
-        border-top: 1px solid var(--border-hairline);
-        background: var(--bg-surface);
-        padding: 1.5rem 0 2rem;
-        font-size: 0.84rem;
-        color: var(--ink-secondary);
-      }
-
-      .footer-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 1rem 2rem;
-      }
-
-      .footer-disclaimer {
-        max-width: 72ch;
-        margin: 0;
-      }
-
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.85rem;
-        font-weight: 600;
-      }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      @media (max-width: 600px) {
-        .cards-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .card-actions {
-          gap: 0.45rem;
-        }
-        .card-link-repo {
-          margin-left: 0;
-        }
-      }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
 
     <header class="site-header">
+      <div id="eco-microbar-host" class="eco-microbar no-print">
+        <div class="eco-microbar-inner">
+          <nav class="eco-microbar-nav" aria-label="Portais do Ecossistema Aberto BR">
+            <a class="eco-pill" href="https://vstiago.github.io/">Início (Hub)</a>
+            <a class="eco-pill" href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
+            <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
+            <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudantes</a>
+            <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
+            <a class="eco-pill" href="./" aria-current="page">Dev &amp; MCP</a>
+          </nav>
+          <div id="eco-microbar-utils" class="eco-microbar-utils">
+            <button type="button" class="eco-util-btn" id="btn-cmd-palette" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">Buscar</button>
+            <button type="button" class="eco-util-btn" id="btn-font-dec" aria-label="Diminuir tamanho da letra" title="Diminuir fonte">A−</button>
+            <button type="button" class="eco-util-btn" id="btn-font-reset" aria-label="Tamanho padrão da letra" title="Fonte padrão">A</button>
+            <button type="button" class="eco-util-btn" id="btn-font-inc" aria-label="Aumentar tamanho da letra" title="Aumentar fonte">A+</button>
+            <button type="button" class="eco-util-btn" id="theme-toggle" title="Alternar tema claro ou escuro">Tema: Auto</button>
+          </div>
+        </div>
+      </div>
       <div class="wrap">
         <div class="header-top">
           <div>
@@ -930,8 +161,8 @@
             <h1 class="brand-title">Ecossistema Aberto BR — Devs &amp; IA</h1>
             <p class="brand-sub">
               Pacotes Python, CLIs, motores offline em <code>Decimal</code>/<code>BigInt</code>,
-              dados GeoParquet e servidores <strong>MCP</strong> somente-leitura e Zero-PII para
-              assistentes de IA e pesquisadores.
+              kit compartilhado <code>ecobr-kit</code>, dados GeoParquet e servidores
+              <strong>MCP</strong> somente-leitura e sem dados pessoais para assistentes de IA e pesquisadores.
             </p>
           </div>
           <nav class="header-nav" aria-label="Navegação principal">
@@ -946,14 +177,6 @@
               rel="noopener noreferrer"
               >GitHub ↗</a
             >
-            <button
-              type="button"
-              class="btn btn-sm btn-ghost"
-              id="theme-toggle"
-              title="Alternar tema claro ou escuro"
-            >
-              Tema: Auto
-            </button>
           </nav>
         </div>
 
@@ -961,11 +184,11 @@
           <ul class="spec-list">
             <li><strong>4</strong> web apps Civic Tech ativos</li>
             <li><strong>4</strong> servidores MCP no PyPI</li>
-            <li><strong>2</strong> ferramentas Dev &amp; Arquivo</li>
+            <li><strong>3</strong> ferramentas Dev &amp; Kit</li>
             <li><strong>0</strong> cookies ou trackers</li>
           </ul>
           <div class="badges-row" aria-label="Garantias compartilhadas">
-            <span class="badge badge-green">Zero-PII (LGPD by design)</span>
+            <span class="badge badge-green">Sem dados pessoais (LGPD by design)</span>
             <span class="badge badge-blue">Decimal / BigInt exato</span>
             <span class="badge">Offline / Local-first</span>
             <span class="badge badge-mono">MIT</span>
@@ -979,14 +202,14 @@
         <div class="section-head">
           <h2 id="catalog-heading" class="section-title">Catálogo Técnico &amp; Repositórios</h2>
           <p class="section-note" id="results-status" aria-live="polite">
-            Exibindo 6 projetos do ecossistema
+            Exibindo 7 projetos do ecossistema
           </p>
         </div>
 
         <div class="toolbar">
           <div class="filter-group" role="group" aria-label="Filtrar por categoria">
             <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
-              Todos <span class="filter-count" data-count-for="all">6</span>
+              Todos <span class="filter-count" data-count-for="all">7</span>
             </button>
             <button type="button" class="filter-chip" data-filter="cidadao" aria-pressed="false">
               Cidadão &amp; CLT <span class="filter-count" data-count-for="cidadao">2</span>
@@ -1001,7 +224,7 @@
               IA / MCP <span class="filter-count" data-count-for="mcp">5</span>
             </button>
             <button type="button" class="filter-chip" data-filter="dev" aria-pressed="false">
-              Dev &amp; Arquivo <span class="filter-count" data-count-for="dev">2</span>
+              Dev &amp; Arquivo <span class="filter-count" data-count-for="dev">3</span>
             </button>
           </div>
 
@@ -1010,7 +233,7 @@
             <input
               id="project-search"
               type="search"
-              placeholder="Filtrar (ex.: CLT, CNAE, CEMADEN, SISU, Clang)…"
+              placeholder="Filtrar (ex.: CLT, CNAE, ecobr-kit, SISU)…"
               autocomplete="off"
             />
             <button type="button" class="btn btn-sm" id="clear-search" hidden>Limpar</button>
@@ -1042,7 +265,7 @@
               </p>
               <div class="badges-row" aria-label="Atributos do projeto direitos-br">
                 <span class="badge badge-green">Offline-first</span>
-                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-green">Sem PII</span>
                 <span class="badge badge-blue">MCP Server</span>
                 <span class="badge">CLI + REST</span>
               </div>
@@ -1096,7 +319,7 @@
               </p>
               <div class="badges-row" aria-label="Atributos do projeto mei-br">
                 <span class="badge badge-green">Offline-first</span>
-                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-green">Sem PII</span>
                 <span class="badge badge-blue">MCP Server</span>
                 <span class="badge">CLI + REST</span>
               </div>
@@ -1150,7 +373,7 @@
               </p>
               <div class="badges-row" aria-label="Atributos do projeto atlas-risco-br">
                 <span class="badge badge-green">Local-first</span>
-                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-green">Sem PII</span>
                 <span class="badge badge-blue">MCP Server</span>
                 <span class="badge">CLI + SDK</span>
               </div>
@@ -1205,7 +428,7 @@
               </p>
               <div class="badges-row" aria-label="Atributos do projeto estudante-br">
                 <span class="badge badge-green">Offline-first</span>
-                <span class="badge badge-green">Zero PII</span>
+                <span class="badge badge-green">Sem PII</span>
                 <span class="badge badge-blue">MCP Server</span>
                 <span class="badge">CLI + PWA</span>
               </div>
@@ -1228,6 +451,51 @@
               <a
                 class="card-link-repo"
                 href="https://github.com/vstiago/estudante-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
+          <!-- ecobr-kit -->
+          <article
+            class="card"
+            data-categories="dev"
+            data-keywords="ecobr-kit kit compartilhado design system tokens css components pwa service worker qr code png share card compare bigint decimal audit web builder ci"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Infraestrutura Web &amp; Auditoria</span>
+                  <h3 class="card-title">ecobr-kit</h3>
+                </div>
+                <span class="badge badge-green badge-mono">Tag v0.1.3</span>
+              </div>
+              <p class="card-summary">
+                Biblioteca compartilhada do Ecossistema Aberto BR com UI tokens, PWA Service Worker,
+                QR Code SVG, geração de cartões PNG, comparador BigInt A×B, auditoria CSP e HTML5 builder.
+              </p>
+              <p class="card-meta">
+                16 ativos web vendored sem runtime externo (perfis core, hub, tier1) · CLI
+                ecobr-kit sync-web --check · módulos audit, versions, og_cards e web_builder
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto ecobr-kit">
+                <span class="badge badge-green">Zero-CDN</span>
+                <span class="badge badge-blue">Design System</span>
+                <span class="badge">Audit CSP + Builder</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando ecobr-kit sync-web">ecobr-kit sync-web --dest web/vendor/ecobr --profile core --check</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="#arquitetura"
+                >Ver Arquitetura ↓</a
+              >
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/ecobr-kit"
                 target="_blank"
                 rel="noopener noreferrer"
                 >GitHub ↗</a
@@ -1448,7 +716,7 @@
             </p>
           </article>
           <article class="pillar">
-            <h3>Privacidade Zero-PII</h3>
+            <h3>Privacidade por Padrão (LGPD)</h3>
             <p>
               Modelos Pydantic com <code>extra="forbid"</code> recusam CPF, CNPJ, NIS, CNS e
               chaves Pix. Extratos <code>.ofx</code>/<code>.csv</code> e XML são sanitizados na RAM.
@@ -1459,6 +727,21 @@
             <p>
               Parâmetros versionados em TOML e GeoParquet com hash SHA-256 e referência explícita à
               norma (MDS, INSS, RFB/CGSN, BCB, MEC, IBGE, SGB, CEMADEN).
+            </p>
+          </article>
+          <article class="pillar">
+            <h3>Kit Compartilhado (<code>ecobr-kit</code>)</h3>
+            <p>
+              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.1.3</code>)
+              sincroniza ativos estáticos sem CDN (<code>tokens.css</code>,
+              <code>components.css</code>, <code>theme-init.js</code> com chaves unificadas
+              <code>ecobr:theme</code>/<code>ecobr:font</code>, <code>prefs.js</code>,
+              <code>eco-shell.js</code>, <code>pii-guard.js</code>, <code>share-card.js</code>,
+              <code>compare-core.js</code>, <code>sw-runtime.js</code> com isolamento por
+              <code>cachePrefix</code>) nos perfis <code>core</code>, <code>hub</code> e
+              <code>tier1</code>, com verificação via
+              <code>ecobr-kit sync-web --dest web/vendor/ecobr --profile core --check</code> e
+              auditoria CSP/HTML5 em CI.
             </p>
           </article>
         </div>
@@ -1528,408 +811,16 @@
           >
           <span>Zero cookies · Zero rastreadores</span>
         </div>
+        <nav id="eco-footer-sites" class="footer-sites" aria-label="Portais do Ecossistema Aberto BR no rodapé">
+          <a href="https://vstiago.github.io/">Início (Hub)</a>
+          <a href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
+          <a href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
+          <a href="https://vstiago.github.io/estudante-br/">Estudantes</a>
+          <a href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
+        </nav>
       </div>
     </footer>
 
-    <script>
-      (function () {
-        "use strict";
-
-        var MCP_SNIPPETS = {
-          claude: {
-            file: "claude_desktop_config.json",
-            code: JSON.stringify(
-              {
-                mcpServers: {
-                  "direitos-br": {
-                    command: "uvx",
-                    args: ["direitos-br", "serve"]
-                  },
-                  "mei-br": {
-                    command: "uvx",
-                    args: ["mei-br", "serve"]
-                  },
-                  "atlas-risco-br": {
-                    command: "uvx",
-                    args: ["atlas-risco-br"]
-                  },
-                  "estudante-br": {
-                    command: "uvx",
-                    args: ["estudante-br", "serve"]
-                  }
-                }
-              },
-              null,
-              2
-            )
-          },
-          vscode: {
-            file: ".vscode/mcp.json",
-            code: JSON.stringify(
-              {
-                servers: {
-                  "direitos-br": {
-                    type: "stdio",
-                    command: "uvx",
-                    args: ["direitos-br", "serve"]
-                  },
-                  "mei-br": {
-                    type: "stdio",
-                    command: "uvx",
-                    args: ["mei-br", "serve"]
-                  },
-                  "atlas-risco-br": {
-                    type: "stdio",
-                    command: "uvx",
-                    args: ["atlas-risco-br"]
-                  },
-                  "estudante-br": {
-                    type: "stdio",
-                    command: "uvx",
-                    args: ["estudante-br", "serve"]
-                  }
-                }
-              },
-              null,
-              2
-            )
-          },
-          cursor: {
-            file: ".cursor/mcp.json (ou ~/.cursor/mcp.json)",
-            code: JSON.stringify(
-              {
-                mcpServers: {
-                  "direitos-br": {
-                    command: "uvx",
-                    args: ["direitos-br", "serve"]
-                  },
-                  "mei-br": {
-                    command: "uvx",
-                    args: ["mei-br", "serve"]
-                  },
-                  "atlas-risco-br": {
-                    command: "uvx",
-                    args: ["atlas-risco-br"]
-                  },
-                  "estudante-br": {
-                    command: "uvx",
-                    args: ["estudante-br", "serve"]
-                  }
-                }
-              },
-              null,
-              2
-            )
-          },
-          claudecode: {
-            file: "Terminal (Claude Code CLI)",
-            code: [
-              "claude mcp add direitos-br -- uvx direitos-br serve",
-              "claude mcp add mei-br -- uvx mei-br serve",
-              "claude mcp add atlas-risco-br -- uvx atlas-risco-br",
-              "claude mcp add estudante-br -- uvx estudante-br serve"
-            ].join("\n")
-          }
-        };
-
-        var root = document.documentElement;
-        var themeBtn = document.getElementById("theme-toggle");
-        var themeModes = ["auto", "light", "dark"];
-        var themeLabels = {
-          auto: "Tema: Auto",
-          light: "Tema: Claro",
-          dark: "Tema: Escuro"
-        };
-        var themeStorageKey = "ecobr:theme";
-        var fontStorageKey = "ecobr:font";
-        var validFontScales = ["sm", "md", "lg", "xl"];
-
-        function readStoredThemeMode() {
-          try {
-            var val = window.localStorage.getItem(themeStorageKey);
-            return val === "light" || val === "dark" ? val : "auto";
-          } catch (_err) {
-            return "auto";
-          }
-        }
-
-        function syncFontFromStorage() {
-          try {
-            var fontVal = window.localStorage.getItem(fontStorageKey);
-            if (validFontScales.indexOf(fontVal) >= 0) {
-              root.dataset.fontScale = fontVal;
-            } else {
-              delete root.dataset.fontScale;
-            }
-          } catch (_err) {}
-        }
-
-        var currentThemeIndex = themeModes.indexOf(readStoredThemeMode());
-
-        function applyThemeMode(mode, persist) {
-          if (mode === "auto") {
-            root.removeAttribute("data-theme");
-          } else {
-            root.setAttribute("data-theme", mode);
-          }
-          if (themeBtn) {
-            themeBtn.textContent = themeLabels[mode];
-            themeBtn.setAttribute("aria-label", themeLabels[mode] + " — clique para alternar");
-          }
-          if (persist) {
-            try {
-              if (mode === "auto") {
-                window.localStorage.removeItem(themeStorageKey);
-              } else {
-                window.localStorage.setItem(themeStorageKey, mode);
-              }
-            } catch (_err) {
-              // Storage pode estar indisponível em modo restrito.
-            }
-          }
-        }
-
-        function syncThemeFromStorage() {
-          var mode = readStoredThemeMode();
-          currentThemeIndex = themeModes.indexOf(mode);
-          applyThemeMode(mode, false);
-        }
-
-        syncThemeFromStorage();
-        syncFontFromStorage();
-
-        if (themeBtn) {
-          themeBtn.addEventListener("click", function () {
-            currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
-            applyThemeMode(themeModes[currentThemeIndex], true);
-          });
-        }
-
-        window.addEventListener("storage", function (e) {
-          if (e.key === themeStorageKey || e.key === null) {
-            syncThemeFromStorage();
-          }
-          if (e.key === fontStorageKey || e.key === null) {
-            syncFontFromStorage();
-          }
-        });
-
-        window.addEventListener("pageshow", function () {
-          syncThemeFromStorage();
-          syncFontFromStorage();
-        });
-
-        function copyText(text) {
-          if (navigator.clipboard && window.isSecureContext) {
-            return navigator.clipboard.writeText(text).catch(function () {
-              return fallbackCopy(text);
-            });
-          }
-          return Promise.resolve(fallbackCopy(text));
-        }
-
-        function fallbackCopy(text) {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          var ok = false;
-          try {
-            ok = document.execCommand("copy");
-          } catch (_err) {
-            ok = false;
-          }
-          document.body.removeChild(ta);
-          if (!ok) {
-            throw new Error("Copy failed");
-          }
-        }
-
-        function normalizeText(value) {
-          return value
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
-        }
-
-        var cards = Array.prototype.slice.call(document.querySelectorAll("#cards-grid .card"));
-        var filterChips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip"));
-        var searchInput = document.getElementById("project-search");
-        var clearSearchBtn = document.getElementById("clear-search");
-        var resetFiltersBtn = document.getElementById("reset-filters");
-        var emptyState = document.getElementById("empty-state");
-        var resultsStatus = document.getElementById("results-status");
-        var activeCategory = "all";
-
-        filterChips.forEach(function (chip) {
-          var key = chip.getAttribute("data-filter");
-          var badge = chip.querySelector("[data-count-for]");
-          if (!badge) return;
-          if (key === "all") {
-            badge.textContent = String(cards.length);
-            return;
-          }
-          var total = cards.filter(function (card) {
-            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-            return cats.indexOf(key) !== -1;
-          }).length;
-          badge.textContent = String(total);
-        });
-
-        function applyFilters() {
-          var query = normalizeText((searchInput && searchInput.value ? searchInput.value : "").trim());
-          if (clearSearchBtn) {
-            clearSearchBtn.hidden = query.length === 0;
-          }
-
-          var visibleCount = 0;
-          cards.forEach(function (card) {
-            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-            var matchCategory = activeCategory === "all" || cats.indexOf(activeCategory) !== -1;
-            var haystack = normalizeText(
-              (card.getAttribute("data-keywords") || "") + " " + (card.textContent || "")
-            );
-            var matchSearch = query.length === 0 || haystack.indexOf(query) !== -1;
-            var show = matchCategory && matchSearch;
-            card.hidden = !show;
-            if (show) visibleCount += 1;
-          });
-
-          if (emptyState) {
-            emptyState.hidden = visibleCount > 0;
-          }
-          if (resultsStatus) {
-            resultsStatus.textContent =
-              visibleCount === 1
-                ? "Exibindo 1 projeto do ecossistema"
-                : "Exibindo " + visibleCount + " projetos do ecossistema";
-          }
-        }
-
-        filterChips.forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            activeCategory = chip.getAttribute("data-filter") || "all";
-            filterChips.forEach(function (btn) {
-              btn.setAttribute("aria-pressed", btn === chip ? "true" : "false");
-            });
-            applyFilters();
-          });
-        });
-
-        if (searchInput) {
-          searchInput.addEventListener("input", applyFilters);
-        }
-
-        if (clearSearchBtn) {
-          clearSearchBtn.addEventListener("click", function () {
-            if (searchInput) {
-              searchInput.value = "";
-              searchInput.focus();
-            }
-            applyFilters();
-          });
-        }
-
-        if (resetFiltersBtn) {
-          resetFiltersBtn.addEventListener("click", function () {
-            activeCategory = "all";
-            if (searchInput) searchInput.value = "";
-            filterChips.forEach(function (btn) {
-              btn.setAttribute(
-                "aria-pressed",
-                btn.getAttribute("data-filter") === "all" ? "true" : "false"
-              );
-            });
-            applyFilters();
-          });
-        }
-
-        var copyMcpButtons = Array.prototype.slice.call(document.querySelectorAll(".copy-mcp-btn"));
-        copyMcpButtons.forEach(function (btn) {
-          var originalLabel = btn.textContent;
-          var timerId = null;
-          btn.addEventListener("click", function () {
-            var raw = btn.getAttribute("data-mcp") || "";
-            var formatted = raw;
-            try {
-              formatted = JSON.stringify(JSON.parse(raw), null, 2);
-            } catch (_err) {
-              formatted = raw;
-            }
-            copyText(formatted).then(
-              function () {
-                btn.textContent = "JSON MCP copiado!";
-                btn.classList.add("is-copied");
-                if (timerId) window.clearTimeout(timerId);
-                timerId = window.setTimeout(function () {
-                  btn.textContent = originalLabel;
-                  btn.classList.remove("is-copied");
-                }, 2000);
-              },
-              function () {
-                btn.textContent = "Erro ao copiar";
-              }
-            );
-          });
-        });
-
-        var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
-        var targetFileEl = document.getElementById("mcp-target-file");
-        var snippetCodeEl = document.getElementById("mcp-snippet-code");
-        var panelEl = document.getElementById("panel-mcp");
-        var copyActiveBtn = document.getElementById("copy-active-mcp");
-        var copyFeedbackEl = document.getElementById("copy-feedback");
-        var activeClient = "claude";
-        var feedbackTimer = null;
-
-        function renderMcpTab(clientKey) {
-          var entry = MCP_SNIPPETS[clientKey] || MCP_SNIPPETS.claude;
-          activeClient = clientKey;
-          if (targetFileEl) targetFileEl.textContent = entry.file;
-          if (snippetCodeEl) snippetCodeEl.textContent = entry.code;
-          tabBtns.forEach(function (btn) {
-            var selected = btn.getAttribute("data-client") === clientKey;
-            btn.setAttribute("aria-selected", selected ? "true" : "false");
-            if (selected && panelEl) {
-              panelEl.setAttribute("aria-labelledby", btn.id);
-            }
-          });
-        }
-
-        tabBtns.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            renderMcpTab(btn.getAttribute("data-client") || "claude");
-          });
-        });
-
-        if (copyActiveBtn) {
-          copyActiveBtn.addEventListener("click", function () {
-            var entry = MCP_SNIPPETS[activeClient] || MCP_SNIPPETS.claude;
-            copyText(entry.code).then(
-              function () {
-                if (copyFeedbackEl) {
-                  copyFeedbackEl.textContent = "Copiado (" + entry.file + ")";
-                }
-                copyActiveBtn.textContent = "Copiado!";
-                if (feedbackTimer) window.clearTimeout(feedbackTimer);
-                feedbackTimer = window.setTimeout(function () {
-                  copyActiveBtn.textContent = "Copiar configuração";
-                  if (copyFeedbackEl) copyFeedbackEl.textContent = "";
-                }, 2200);
-              },
-              function () {
-                if (copyFeedbackEl) copyFeedbackEl.textContent = "Selecione e copie manualmente.";
-              }
-            );
-          });
-        }
-
-        renderMcpTab("claude");
-        applyFilters();
-      })();
-    </script>
+    <script type="module" src="./dev.js"></script>
   </body>
 </html>
