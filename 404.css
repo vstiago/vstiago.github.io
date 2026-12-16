@@ -100,3 +100,8 @@ p {
 .links a:hover {
   text-decoration: underline;
 }
+
+:focus-visible {
+  outline: 2px solid var(--civic-green);
+  outline-offset: 2px;
+}

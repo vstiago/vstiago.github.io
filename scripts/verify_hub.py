@@ -111,24 +111,112 @@ def main() -> int:
                 errors.append(f"{rel_html}: JSON-LD #{idx + 1} inválido: {exc}")
 
     for js_rel in ("hub.js", "dev/dev.js"):
-        js_path = ROOT / js_rel
-        if not js_path.is_file():
+        if not (ROOT / js_rel).is_file():
             errors.append(f"JS ausente: {js_rel}")
+
+    js_files = [ROOT / "hub.js", ROOT / "dev" / "dev.js", *sorted((ROOT / "vendor" / "ecobr").glob("*.js"))]
+    for js_file in js_files:
+        if not js_file.is_file():
             continue
-        js_text = js_path.read_text(encoding="utf-8")
-        if re.search(r"\.style\.", js_text):
-            errors.append(f"{js_rel}: manipulação .style.* proibida com style-src 'self'.")
+        js_rel = js_file.relative_to(ROOT)
+        js_text = js_file.read_text(encoding="utf-8")
+        if re.search(r"\.style\.|setAttribute\(\s*[\"']style[\"']|style\s*=", js_text):
+            errors.append(f"{js_rel}: manipulação de estilo inline proibida com style-src 'self'.")
 
     try:
         json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         errors.append(f"manifest.webmanifest JSON inválido: {exc}")
 
-    js_files = [ROOT / "hub.js", ROOT / "dev" / "dev.js", *sorted((ROOT / "vendor" / "ecobr").glob("*.js"))]
     for js_file in js_files:
         proc = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             errors.append(f"Sintaxe JS inválida em {js_file.relative_to(ROOT)}: {proc.stderr}")
+
+    smoke_script = r"""
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { normalizeSearchText, renderEcoMicroBar } from "./vendor/ecobr/eco-shell.js";
+import { initEcoPrefs } from "./vendor/ecobr/prefs.js";
+
+const registry = JSON.parse(fs.readFileSync("./vendor/ecobr/ecosystem.json", "utf8"));
+assert.equal(Array.isArray(registry.sites), true);
+assert.equal(registry.sites.length, 5);
+for (const s of registry.sites) {
+  assert.ok(s.id && String(s.url || "").startsWith("https://"));
+}
+assert.equal(normalizeSearchText("Ação-Civil/MEI"), "acao civil mei");
+
+function makeSpyEl(tag = "div") {
+  const attrs = {};
+  const cls = new Set();
+  const ls = {};
+  return {
+    tagName: tag.toUpperCase(),
+    className: "",
+    textContent: "",
+    children: [],
+    dataset: {},
+    classList: {
+      add(c) { cls.add(c); },
+      toggle(c, f) { if (f === undefined ? !cls.has(c) : f) cls.add(c); else cls.delete(c); },
+      contains(c) { return cls.has(c); },
+    },
+    setAttribute(k, v) { attrs[k] = String(v); },
+    getAttribute(k) { return attrs[k] ?? null; },
+    removeAttribute(k) { delete attrs[k]; },
+    addEventListener(ev, fn) { (ls[ev] = ls[ev] || []).push(fn); },
+    removeEventListener() {},
+    appendChild(c) { this.children.push(c); return c; },
+    replaceChildren(...els) { this.children = [...els]; },
+    dispatch(ev) { (ls[ev] || []).forEach((fn) => fn()); },
+  };
+}
+
+const barHost = makeSpyEl("div");
+const barRes = renderEcoMicroBar(barHost, {
+  currentSiteId: "portal",
+  registry,
+  doc: { createElement: (t) => makeSpyEl(t) },
+});
+assert.ok(barRes);
+assert.ok(barHost.children.length > 0);
+
+const lsMap = new Map();
+const root = makeSpyEl("html");
+const resetBtn = makeSpyEl("button");
+const prefs = initEcoPrefs({
+  cycle: "tri",
+  fontResetBtn: resetBtn,
+  doc: { documentElement: root },
+  win: {
+    localStorage: {
+      getItem: (k) => lsMap.get(k) ?? null,
+      setItem: (k, v) => lsMap.set(k, String(v)),
+      removeItem: (k) => lsMap.delete(k),
+    },
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    addEventListener() {},
+    removeEventListener() {},
+  },
+});
+assert.equal(resetBtn.classList.contains("is-active"), true);
+assert.equal(resetBtn.getAttribute("aria-pressed"), "true");
+prefs.setFontScale("lg");
+assert.equal(resetBtn.classList.contains("is-active"), false);
+assert.equal(resetBtn.getAttribute("aria-pressed"), "false");
+prefs.destroy();
+console.log(JSON.stringify({ ok: true }));
+"""
+    smoke_proc = subprocess.run(
+        ["node", "--input-type=module", "-e", smoke_script],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if smoke_proc.returncode != 0:
+        errors.append(f"Smoke test Node ESM falhou: {smoke_proc.stderr or smoke_proc.stdout}")
 
     if errors:
         for err in errors:

@@ -135,26 +135,26 @@
     <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
 
     <header class="site-header">
-      <div class="wrap">
-        <div id="eco-microbar-host" class="eco-microbar no-print">
-          <div class="eco-microbar-inner">
-            <nav class="eco-microbar-nav" aria-label="Portais do Ecossistema Aberto BR">
-              <a class="eco-pill" href="https://vstiago.github.io/">Início (Hub)</a>
-              <a class="eco-pill" href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
-              <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
-              <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudantes</a>
-              <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
-              <a class="eco-pill" href="./" aria-current="page">Dev &amp; MCP</a>
-            </nav>
-            <div id="eco-microbar-utils" class="eco-microbar-utils">
-              <button type="button" class="eco-util-btn" id="btn-cmd-palette" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">Buscar</button>
-              <button type="button" class="eco-util-btn" id="btn-font-dec" aria-label="Diminuir tamanho da letra" title="Diminuir fonte">A−</button>
-              <button type="button" class="eco-util-btn" id="btn-font-reset" aria-label="Tamanho padrão da letra" title="Fonte padrão">A</button>
-              <button type="button" class="eco-util-btn" id="btn-font-inc" aria-label="Aumentar tamanho da letra" title="Aumentar fonte">A+</button>
-              <button type="button" class="eco-util-btn" id="theme-toggle" title="Alternar tema claro ou escuro">Tema: Auto</button>
-            </div>
+      <div id="eco-microbar-host" class="eco-microbar no-print">
+        <div class="eco-microbar-inner">
+          <nav class="eco-microbar-nav" aria-label="Portais do Ecossistema Aberto BR">
+            <a class="eco-pill" href="https://vstiago.github.io/">Início (Hub)</a>
+            <a class="eco-pill" href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
+            <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
+            <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudantes</a>
+            <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
+            <a class="eco-pill" href="./" aria-current="page">Dev &amp; MCP</a>
+          </nav>
+          <div id="eco-microbar-utils" class="eco-microbar-utils">
+            <button type="button" class="eco-util-btn" id="btn-cmd-palette" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">Buscar</button>
+            <button type="button" class="eco-util-btn" id="btn-font-dec" aria-label="Diminuir tamanho da letra" title="Diminuir fonte">A−</button>
+            <button type="button" class="eco-util-btn" id="btn-font-reset" aria-label="Tamanho padrão da letra" title="Fonte padrão">A</button>
+            <button type="button" class="eco-util-btn" id="btn-font-inc" aria-label="Aumentar tamanho da letra" title="Aumentar fonte">A+</button>
+            <button type="button" class="eco-util-btn" id="theme-toggle" title="Alternar tema claro ou escuro">Tema: Auto</button>
           </div>
         </div>
+      </div>
+      <div class="wrap">
         <div class="header-top">
           <div>
             <p class="brand-kicker">vstiago · Hub Técnico &amp; MCP (MIT)</p>
@@ -470,7 +470,7 @@
                   <span class="card-cat">Infraestrutura Web &amp; Auditoria</span>
                   <h3 class="card-title">ecobr-kit</h3>
                 </div>
-                <span class="badge badge-green badge-mono">Tag v0.1.0</span>
+                <span class="badge badge-green badge-mono">Tag v0.1.1</span>
               </div>
               <p class="card-summary">
                 Biblioteca compartilhada do Ecossistema Aberto BR com UI tokens, PWA Service Worker,
@@ -485,7 +485,7 @@
                 <span class="badge badge-blue">Design System</span>
                 <span class="badge">Audit CSP + Builder</span>
               </div>
-              <div class="card-cmd" aria-label="Comando ecobr-kit sync-web">ecobr-kit sync-web --profile core --check</div>
+              <div class="card-cmd" aria-label="Comando ecobr-kit sync-web">ecobr-kit sync-web --dest web/vendor/ecobr --profile core --check</div>
             </div>
             <div class="card-actions">
               <a
@@ -732,12 +732,16 @@
           <article class="pillar">
             <h3>Kit Compartilhado (<code>ecobr-kit</code>)</h3>
             <p>
-              Repositório único <code>vstiago/ecobr-kit</code> sincroniza ativos estáticos sem CDN
-              (<code>tokens.css</code>, <code>components.css</code>, <code>theme-init.js</code>,
-              <code>prefs.js</code>, <code>eco-shell.js</code>, <code>pii-guard.js</code>,
-              <code>share-card.js</code>, <code>compare-core.js</code>, <code>sw-runtime.js</code>)
-              nos perfis <code>core</code>, <code>hub</code> e <code>tier1</code>, com verificação
-              de deriva via <code>ecobr-kit sync-web --check</code> e auditoria CSP/HTML5 em CI.
+              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.1.1</code>)
+              sincroniza ativos estáticos sem CDN (<code>tokens.css</code>,
+              <code>components.css</code>, <code>theme-init.js</code> com chaves unificadas
+              <code>ecobr:theme</code>/<code>ecobr:font</code>, <code>prefs.js</code>,
+              <code>eco-shell.js</code>, <code>pii-guard.js</code>, <code>share-card.js</code>,
+              <code>compare-core.js</code>, <code>sw-runtime.js</code> com isolamento por
+              <code>cachePrefix</code>) nos perfis <code>core</code>, <code>hub</code> e
+              <code>tier1</code>, com verificação via
+              <code>ecobr-kit sync-web --dest web/vendor/ecobr --profile core --check</code> e
+              auditoria CSP/HTML5 em CI.
             </p>
           </article>
         </div>
@@ -807,6 +811,13 @@
           >
           <span>Zero cookies · Zero rastreadores</span>
         </div>
+        <nav id="eco-footer-sites" class="footer-sites" aria-label="Portais do Ecossistema Aberto BR">
+          <a href="https://vstiago.github.io/">Início (Hub)</a>
+          <a href="https://vstiago.github.io/direitos-br/">Direitos &amp; INSS</a>
+          <a href="https://vstiago.github.io/mei-br/">MEI &amp; Negócios</a>
+          <a href="https://vstiago.github.io/estudante-br/">Estudantes</a>
+          <a href="https://vstiago.github.io/atlas-risco-br/">Mapa de Risco</a>
+        </nav>
       </div>
     </footer>
 

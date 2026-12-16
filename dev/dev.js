@@ -121,6 +121,18 @@ async function hydrateEcosystemMicrobar() {
       devUrl: "./",
       utilsEl,
     });
+    const footerNav = document.getElementById("eco-footer-sites");
+    if (footerNav && Array.isArray(registry?.sites)) {
+      const links = registry.sites
+        .filter((s) => s?.url && s?.label)
+        .map((s) => {
+          const a = document.createElement("a");
+          a.href = s.url;
+          a.textContent = s.label;
+          return a;
+        });
+      if (links.length > 0) footerNav.replaceChildren(...links);
+    }
   } catch {
     // Mantém fallback estático sem erros offline
   }
