@@ -1,0 +1,238 @@
+name: Sync Ecosystem Metadata
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Executar apenas em modo leitura (sem PR ou edição)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-ecosystem-metadata
+  cancel-in-progress: false
+
+jobs:
+  sync-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Hub repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+
+      - name: Install ecobr-kit pinned in ci.yml
+        run: |
+          KIT_TAG=$(python3 -c 'import pathlib, re; m = re.search(r"ecobr-kit\.git@(v[0-9A-Za-z._+-]+)", pathlib.Path(".github/workflows/ci.yml").read_text(encoding="utf-8")); print(m.group(1) if m else "v0.1.3")')
+          uv venv /tmp/hub-venv --python 3.12
+          uv pip install --python /tmp/hub-venv/bin/python "git+https://github.com/vstiago/ecobr-kit.git@${KIT_TAG}"
+          echo "/tmp/hub-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Query upstream metadata and sync Hub files
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/sync_metadata.py \
+              --remote \
+              --check-profile-readme \
+              --report-json /tmp/sync_report.json
+          else
+            python3 scripts/sync_metadata.py \
+              --remote \
+              --apply \
+              --check-profile-readme \
+              --report-json /tmp/sync_report.json
+          fi
+
+      - name: Verify Hub integrity and CSP rules
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          /tmp/hub-venv/bin/ecobr-kit sync-web --dest vendor/ecobr --profile hub --check
+          /tmp/hub-venv/bin/python scripts/verify_hub.py
+          node --check hub.js dev/dev.js vendor/ecobr/*.js
+
+      - name: Open or update Hub metadata sync PR
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add dev/index.html llms.txt
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração staged no Hub para abrir PR."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BRANCH="chore/sync-ecosystem-metadata"
+          git fetch origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null || true
+          git checkout -B "$BRANCH"
+          git commit -m "chore(hub): sync ecosystem metadata from upstream releases"
+          git push --force-with-lease -u origin "$BRANCH"
+
+          BODY=$(python3 - <<'PY'
+          import json
+          import pathlib
+
+          report = json.loads(pathlib.Path("/tmp/sync_report.json").read_text(encoding="utf-8"))
+          applied = (report.get("applied") or {}).get("updates_applied", [])
+          lines = [
+              "Sincronização automática de metadados upstream (ECO-WBS 4.3).",
+              "",
+              "## Alterações aplicadas",
+          ]
+          if applied:
+              lines.extend(f"- {item}" for item in applied)
+          else:
+              lines.append("- Sem lista detalhada.")
+          kit = (report.get("applied") or {}).get("ecobr_kit_update_available")
+          if kit:
+              lines.extend([
+                  "",
+                  f"> Aviso: nova versão do ecobr-kit disponível (v{kit['latest']}; pino atual v{kit['current']}).",
+              ])
+          print("\n".join(lines))
+          PY
+          )
+
+          PR_NUM=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number' || true)
+          if [ -n "$PR_NUM" ]; then
+            gh pr edit "$PR_NUM" --body "$BODY"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(hub): sync ecosystem metadata" \
+              --body "$BODY"
+          fi
+
+      - name: Sync profile README when PROFILE_SYNC_TOKEN is configured
+        if: ${{ inputs.dry_run != true }}
+        env:
+          PROFILE_SYNC_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_SYNC_TOKEN" ]; then
+            echo "PROFILE_SYNC_TOKEN não configurado; pulando PR em vstiago/vstiago."
+            exit 0
+          fi
+          export GH_TOKEN="$PROFILE_SYNC_TOKEN"
+
+          rm -rf /tmp/profile-repo
+          gh repo clone vstiago/vstiago /tmp/profile-repo
+          python3 scripts/sync_metadata.py \
+            --remote \
+            --apply-profile-readme \
+            --profile-readme-file /tmp/profile-repo/README.md \
+            --report-json /tmp/sync_profile_report.json
+
+          if [ -z "$(git -C /tmp/profile-repo status --porcelain README.md)" ]; then
+            echo "vstiago/README.md já está sincronizado."
+            exit 0
+          fi
+
+          git -C /tmp/profile-repo config user.name "github-actions[bot]"
+          git -C /tmp/profile-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/profile-repo -c credential.helper='!gh auth git-credential' fetch origin "+refs/heads/chore/sync-profile-metadata:refs/remotes/origin/chore/sync-profile-metadata" 2>/dev/null || true
+          git -C /tmp/profile-repo checkout -B chore/sync-profile-metadata
+          git -C /tmp/profile-repo add README.md
+          git -C /tmp/profile-repo commit -m "chore(profile): sync ecosystem metadata versions"
+          git -C /tmp/profile-repo -c credential.helper='!gh auth git-credential' push --force-with-lease -u origin chore/sync-profile-metadata
+
+          PR_NUM=$(gh -R vstiago/vstiago pr list --head chore/sync-profile-metadata --state open --json number -q '.[0].number' || true)
+          if [ -z "$PR_NUM" ]; then
+            gh -R vstiago/vstiago pr create \
+              --base main \
+              --head chore/sync-profile-metadata \
+              --title "chore(profile): sync ecosystem metadata" \
+              --body "Atualização automática de versões e snapshots do ecossistema a partir de vstiago/vstiago.github.io (ECO-WBS 4.3)."
+          fi
+
+      - name: Create or update idempotent tracking issue for pending drift
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_SYNC_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
+        run: |
+          ISSUE_TITLE="[sync] Atualizações pendentes no ecossistema"
+          STATUS_JSON=$(python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          report = json.loads(pathlib.Path("/tmp/sync_report.json").read_text(encoding="utf-8"))
+          kit = (report.get("drift") or {}).get("ecobr_kit_update_available") or (report.get("applied") or {}).get("ecobr_kit_update_available")
+          eco_lag = (report.get("drift") or {}).get("ecosystem_json_lag") or (report.get("applied") or {}).get("ecosystem_json_lag") or {}
+          live_errors = (report.get("live") or {}).get("errors") or {}
+          profile_drifts = report.get("profile_readme_drifts") or []
+          profile_err = report.get("profile_readme_error")
+          has_profile_token = bool(os.environ.get("PROFILE_SYNC_TOKEN"))
+
+          sections = []
+          if kit:
+              cur = kit.get("current") or kit.get("local")
+              lat = kit.get("latest") or kit.get("live")
+              sections.append(
+                  "### Atualização manual do ecobr-kit\n"
+                  f"- Pino atual: `v{cur}`\n"
+                  f"- Última release: `v{lat}`\n"
+                  "- Ação: executar `ecobr-kit sync-web --dest vendor/ecobr --profile hub` e atualizar `.github/workflows/ci.yml`."
+              )
+          if eco_lag:
+              lag_lines = "\n".join(
+                  f"- `{pkg}`: vendored `ecosystem.json` em `{vals['vendored']}` vs upstream `{vals['live']}`"
+                  for pkg, vals in sorted(eco_lag.items())
+              )
+              sections.append(
+                  "### Atualização recomendada em `ecobr-kit` (`ecosystem.json`)\n"
+                  f"{lag_lines}\n"
+                  "- Ação: atualizar as versões em `vstiago/ecobr-kit` na próxima release e sincronizar `vendor/ecobr`."
+              )
+          if profile_drifts and not has_profile_token:
+              items = "\n".join(f"- {d}" for d in profile_drifts)
+              sections.append(f"### Drift em vstiago/vstiago README.md (PROFILE_SYNC_TOKEN ausente)\n{items}")
+          elif profile_err:
+              sections.append(f"### Aviso na verificação do perfil vstiago/vstiago\n- {profile_err}")
+          if live_errors:
+              err_lines = "\n".join(f"- `{src}`: {msg}" for src, msg in sorted(live_errors.items()))
+              sections.append(f"### Erros transitórios na consulta upstream\n{err_lines}")
+
+          print(
+              json.dumps(
+                  {
+                      "pending": bool(sections),
+                      "has_live_errors": bool(live_errors),
+                      "body": "\n\n".join(sections),
+                  },
+                  ensure_ascii=False,
+              )
+          )
+          PY
+          )
+
+          PENDING=$(python3 -c 'import json, sys; print("true" if json.loads(sys.argv[1])["pending"] else "false")' "$STATUS_JSON")
+          HAS_LIVE_ERRORS=$(python3 -c 'import json, sys; print("true" if json.loads(sys.argv[1])["has_live_errors"] else "false")' "$STATUS_JSON")
+          EXISTING_NUM=$(gh issue list --state open --limit 50 --json number,title | python3 -c 'import json, sys; title = sys.argv[1]; matches = [str(i["number"]) for i in json.load(sys.stdin) if i["title"] == title]; print(matches[0] if matches else "")' "$ISSUE_TITLE" || true)
+
+          if [ "$PENDING" = "true" ]; then
+            BODY=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["body"])' "$STATUS_JSON")
+            if [ -n "$EXISTING_NUM" ]; then
+              gh issue edit "$EXISTING_NUM" --body "$BODY"
+            else
+              gh issue create --title "$ISSUE_TITLE" --body "$BODY"
+            fi
+          elif [ -n "$EXISTING_NUM" ] && [ "$HAS_LIVE_ERRORS" = "false" ]; then
+            gh issue close "$EXISTING_NUM" --comment "Todas as pendências de sincronização foram resolvidas."
+          fi

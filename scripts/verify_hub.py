@@ -247,6 +247,185 @@ console.log(JSON.stringify({ ok: true }));
     if smoke_proc.returncode != 0:
         errors.append(f"Smoke test Node ESM falhou: {smoke_proc.stderr or smoke_proc.stdout}")
 
+    import importlib.util as _importlib_util
+    import shutil as _shutil
+    import tempfile as _tempfile
+
+    workflows_dir = ROOT / ".github" / "workflows"
+    workflow_sync = workflows_dir / "sync-metadata.yml"
+    if not workflow_sync.is_file():
+        errors.append("Workflow ausente: .github/workflows/sync-metadata.yml")
+    else:
+        for wf_path in sorted(workflows_dir.glob("*.yml")):
+            ruby_bin = _shutil.which("ruby")
+            yq_bin = _shutil.which("yq")
+            if ruby_bin:
+                yaml_proc = subprocess.run(
+                    [ruby_bin, "-ryaml", "-e", "YAML.load_file(ARGV[0])", str(wf_path)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if yaml_proc.returncode != 0:
+                    errors.append(
+                        f"YAML inválido em {wf_path.relative_to(ROOT)}: "
+                        f"{(yaml_proc.stderr or yaml_proc.stdout).strip()}"
+                    )
+            elif yq_bin:
+                yaml_proc = subprocess.run(
+                    [yq_bin, ".", str(wf_path)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if yaml_proc.returncode != 0:
+                    errors.append(
+                        f"YAML inválido em {wf_path.relative_to(ROOT)}: "
+                        f"{(yaml_proc.stderr or yaml_proc.stdout).strip()}"
+                    )
+
+        for line_no, raw_line in enumerate(workflow_sync.read_text(encoding="utf-8").splitlines(), start=1):
+            stripped = raw_line.strip()
+            if stripped.startswith("#"):
+                continue
+            if stripped.startswith("if:") and "secrets." in stripped:
+                errors.append(f"sync-metadata.yml:{line_no} usa `secrets.` dentro de condição `if:` ({stripped}).")
+            uses_match = re.search(r"\buses:\s*([^\s#]+)", stripped)
+            if uses_match:
+                ref = uses_match.group(1)
+                if not re.search(r"@[0-9a-f]{40}$", ref):
+                    errors.append(f"sync-metadata.yml:{line_no} usa action sem pino SHA-40: {ref}")
+
+    sync_script = ROOT / "scripts" / "sync_metadata.py"
+    if not sync_script.is_file():
+        errors.append("Script ausente: scripts/sync_metadata.py")
+    else:
+        spec = _importlib_util.spec_from_file_location("sync_metadata", sync_script)
+        if spec is None or spec.loader is None:
+            errors.append("Não foi possível carregar scripts/sync_metadata.py")
+        else:
+            sync_mod = _importlib_util.module_from_spec(spec)
+            sys.modules["sync_metadata"] = sync_mod
+            spec.loader.exec_module(sync_mod)
+
+            errors.extend(sync_mod.check_local_hub_parity(ROOT))
+
+            with _tempfile.TemporaryDirectory() as tmp_dir:
+                tmp_root = Path(tmp_dir)
+                for rel_file in (
+                    Path("index.html"),
+                    Path("dev/index.html"),
+                    Path("llms.txt"),
+                    Path("vendor/ecobr/ecosystem.json"),
+                    Path(".github/workflows/ci.yml"),
+                ):
+                    src = ROOT / rel_file
+                    dst = tmp_root / rel_file
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    _shutil.copy2(src, dst)
+
+                if sync_mod.check_local_hub_parity(tmp_root):
+                    errors.append("Autoteste sync_metadata falhou na cópia limpa inicial.")
+
+                eco_file = tmp_root / "vendor" / "ecobr" / "ecosystem.json"
+                orig_eco_bytes = eco_file.read_bytes()
+
+                live_bump = sync_mod.LiveMetadata(
+                    pypi_versions={
+                        "direitos-br": "9.1.0",
+                        "mei-br": "8.2.0",
+                        "estudante-br": "7.3.0",
+                        "atlas-risco-br": "6.4.0",
+                    },
+                    github_tags={"ecobr-kit": "9.9.9", "vice": "5.5.0"},
+                    atlas_data_snapshot="data-v2099.12.31",
+                )
+                report_no_kit = sync_mod.apply_metadata_updates(tmp_root, live_bump, bump_kit=False)
+                if "vendor/ecobr/ecosystem.json" in report_no_kit.get("changed_files", []):
+                    errors.append("Autoteste sync_metadata modificou vendor/ecobr/ecosystem.json.")
+                if eco_file.read_bytes() != orig_eco_bytes:
+                    errors.append("Autoteste sync_metadata alterou bytes de vendor/ecobr/ecosystem.json.")
+                if len(report_no_kit.get("ecosystem_json_lag") or {}) != 4:
+                    errors.append("Autoteste sync_metadata não registrou ecosystem_json_lag para os 4 pacotes.")
+                if ".github/workflows/ci.yml" in report_no_kit.get("changed_files", []):
+                    errors.append("Autoteste sync_metadata alterou ci.yml sem --bump-kit.")
+                if not report_no_kit.get("ecobr_kit_update_available"):
+                    errors.append("Autoteste sync_metadata não sinalizou ecobr_kit_update_available.")
+                parity_after = sync_mod.check_local_hub_parity(tmp_root)
+                if parity_after:
+                    errors.append(f"Autoteste sync_metadata perdeu paridade após apply: {parity_after}")
+                drift_after = sync_mod.detect_upstream_drift(tmp_root, live_bump)
+                if drift_after.get("has_auto_applicable_drift"):
+                    errors.append(f"Autoteste sync_metadata ainda detectou drift automático após apply: {drift_after}")
+
+                dev_after = (tmp_root / "dev" / "index.html").read_text(encoding="utf-8")
+                for expected_token in ("PyPI v9.1.0", "PyPI v8.2.0", "PyPI v7.3.0", "PyPI v6.4.0", "Tag v5.5.0", "data-v2099.12.31"):
+                    if expected_token not in dev_after:
+                        errors.append(f"Autoteste sync_metadata não atualizou dev/index.html com {expected_token!r}.")
+
+                llms_after = (tmp_root / "llms.txt").read_text(encoding="utf-8")
+                for expected_llms in ("PyPI `9.1.0`", "PyPI `8.2.0`", "PyPI `7.3.0`", "PyPI `6.4.0`", "data-v2099.12.31", "v5.5.0"):
+                    if expected_llms not in llms_after:
+                        errors.append(f"Autoteste sync_metadata não atualizou llms.txt com {expected_llms!r}.")
+
+                report_with_kit = sync_mod.apply_metadata_updates(tmp_root, live_bump, bump_kit=True)
+                if eco_file.read_bytes() != orig_eco_bytes:
+                    errors.append("Autoteste sync_metadata alterou vendor/ecobr/ecosystem.json com bump_kit=True.")
+                if ".github/workflows/ci.yml" not in report_with_kit.get("changed_files", []):
+                    errors.append("Autoteste sync_metadata não atualizou ci.yml quando bump_kit=True.")
+                if sync_mod.get_ci_kit_tag(tmp_root) != "v9.9.9":
+                    errors.append("Autoteste sync_metadata não gravou v9.9.9 em ci.yml.")
+                if sync_mod.check_local_hub_parity(tmp_root):
+                    errors.append("Autoteste sync_metadata perdeu paridade após bump_kit=True.")
+
+                dev_after_kit = (tmp_root / "dev" / "index.html").read_text(encoding="utf-8")
+                if "@v9.9.9" not in dev_after_kit or "@v0.1.3" in dev_after_kit:
+                    errors.append("Autoteste sync_metadata não atualizou todos os artigos ecobr-kit (@v9.9.9) em dev/index.html.")
+                llms_after_kit = (tmp_root / "llms.txt").read_text(encoding="utf-8")
+                if "`v9.9.9`" not in llms_after_kit:
+                    errors.append("Autoteste sync_metadata não atualizou ecobr-kit para `v9.9.9` em llms.txt.")
+
+                # Negative parity checks
+                llms_path_tmp = tmp_root / "llms.txt"
+                orig_llms_tmp = llms_path_tmp.read_text(encoding="utf-8")
+                llms_path_tmp.write_text(orig_llms_tmp.replace("data-v2099.12.31", "data-v2020.01.01"), encoding="utf-8")
+                if not sync_mod.check_local_hub_parity(tmp_root):
+                    errors.append("Autoteste negativo: check_local_hub_parity não detectou snapshot divergente em llms.txt.")
+                llms_path_tmp.write_text(orig_llms_tmp, encoding="utf-8")
+
+                dev_path_tmp = tmp_root / "dev" / "index.html"
+                orig_dev_tmp = dev_path_tmp.read_text(encoding="utf-8")
+                dev_path_tmp.write_text(orig_dev_tmp.replace("PyPI v9.1.0", "PyPI v0.0.1"), encoding="utf-8")
+                if not sync_mod.check_local_hub_parity(tmp_root):
+                    errors.append("Autoteste negativo: check_local_hub_parity não detectou regressão PyPI em dev/index.html.")
+                dev_path_tmp.write_text(orig_dev_tmp, encoding="utf-8")
+
+                sample_readme = (
+                    "| **[`direitos-br`](https://github.com/vstiago/direitos-br)** | cat | app | cmd | PyPI `0.25.0` · TOML |\n"
+                    "| **[`atlas-risco-br`](https://github.com/vstiago/atlas-risco-br)** | cat | app | cmd | PyPI `0.2.1` · GeoParquet `data-v2026.12.06` |\n"
+                    "| **[`vice`](https://github.com/vstiago/vice)** (`v0.3.0`) | cat | desc |\n"
+                    "  - [`direitos-br`](https://github.com/vstiago/direitos-br) (`v0.25.0` · [Web App](https://vstiago.github.io/direitos-br/)) — desc\n"
+                    "  - [`atlas-risco-br`](https://github.com/vstiago/atlas-risco-br) (`v0.2.1` · [Web Map](https://vstiago.github.io/atlas-risco-br/)) — desc\n"
+                    "  - [`vice`](https://github.com/vstiago/vice) (`v0.3.0`) — desc\n"
+                )
+                expected_profile = {
+                    "direitos-br": "9.1.0",
+                    "atlas-risco-br": "6.4.0",
+                    "vice": "5.5.0",
+                    "atlas_data_snapshot": "data-v2099.12.31",
+                }
+                detected_profile_drifts = sync_mod.check_profile_readme(sample_readme, expected_profile)
+                if len(detected_profile_drifts) != 7:
+                    errors.append(
+                        f"Autoteste check_profile_readme esperava 7 drifts (com crases e ·), obteve {len(detected_profile_drifts)}: {detected_profile_drifts}"
+                    )
+                updated_readme, readme_lines = sync_mod.apply_profile_readme_updates(sample_readme, expected_profile)
+                if len(readme_lines) != 6 or sync_mod.check_profile_readme(updated_readme, expected_profile):
+                    errors.append("Autoteste apply_profile_readme_updates deixou drifts residuais ou falhou em preservar formato.")
+                for preserved in ("PyPI `9.1.0`", "GeoParquet `data-v2099.12.31`", "(`v5.5.0`)", "(`v9.1.0` · [Web App]"):
+                    if preserved not in updated_readme:
+                        errors.append(f"Autoteste apply_profile_readme_updates não preservou token {preserved!r}.")
+
     if errors:
         for err in errors:
             print(f"ERRO: {err}", file=sys.stderr)
