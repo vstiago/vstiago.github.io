@@ -294,7 +294,7 @@
       .site-header {
         background: var(--bg-surface);
         border-bottom: 1px solid var(--border-hairline);
-        padding: 1.6rem 0 1.45rem;
+        padding: 1.15rem 0 1rem;
       }
 
       .header-top {
@@ -302,7 +302,7 @@
         flex-wrap: wrap;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 1.25rem;
+        gap: 1rem 1.25rem;
       }
 
       .header-copy {
@@ -311,8 +311,8 @@
       }
 
       .brand-kicker {
-        margin: 0 0 0.35rem;
-        font-size: 0.82rem;
+        margin: 0 0 0.25rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.02em;
         color: var(--civic-green);
@@ -321,7 +321,7 @@
       .brand-title {
         margin: 0;
         font-family: var(--font-serif);
-        font-size: clamp(1.65rem, 3.1vw, 2.3rem);
+        font-size: clamp(1.5rem, 2.8vw, 2.05rem);
         font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.16;
@@ -329,10 +329,10 @@
       }
 
       .brand-sub {
-        margin: 0.6rem 0 0;
+        margin: 0.45rem 0 0;
         max-width: 65ch;
         color: var(--ink-secondary);
-        font-size: 1rem;
+        font-size: 0.96rem;
       }
 
       .header-nav {
@@ -340,42 +340,6 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 0.45rem;
-      }
-
-      .audience-pill {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.34rem 0.72rem;
-        min-height: 33px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--civic-green);
-        background: var(--civic-green-soft);
-        color: var(--civic-green-ink);
-        font-size: 0.8rem;
-        font-weight: 700;
-      }
-
-      .hero-promises {
-        margin-top: 1.2rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border-hairline);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem 1.25rem;
-      }
-
-      .promise-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-      }
-
-      .hero-note {
-        margin: 0;
-        font-size: 0.86rem;
-        color: var(--ink-muted);
       }
 
       /* Buttons & Badges */
@@ -460,11 +424,11 @@
 
       /* Main layout */
       main {
-        padding: 1.85rem 0 3rem;
+        padding: 1.35rem 0 2.75rem;
       }
 
       .section {
-        margin-bottom: 2.5rem;
+        margin-bottom: 2.25rem;
       }
 
       .section-head {
@@ -473,13 +437,13 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 0.4rem 1rem;
-        margin-bottom: 1rem;
+        margin-bottom: 0.85rem;
       }
 
       .section-title {
         margin: 0;
         font-family: var(--font-serif);
-        font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+        font-size: clamp(1.22rem, 2.1vw, 1.5rem);
         font-weight: 700;
         letter-spacing: -0.015em;
       }
@@ -492,7 +456,7 @@
 
       /* Quick topic links */
       .quick-band {
-        padding: 1.15rem 1.25rem;
+        padding: 1.1rem 1.25rem;
         background: var(--bg-surface);
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-lg);
@@ -533,75 +497,201 @@
         color: var(--civic-green-ink);
       }
 
-      /* Filter toolbar */
+      /* Unified citizen search toolbar */
       .toolbar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem 1rem;
-        margin-bottom: 1.15rem;
-      }
-
-      .filter-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.42rem;
-      }
-
-      .filter-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.44rem 0.82rem;
-        border-radius: 999px;
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-        color: var(--ink-secondary);
-        font-family: var(--font-sans);
-        font-size: 0.84rem;
-        font-weight: 600;
-        cursor: pointer;
-        min-height: 36px;
-        transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-      }
-
-      .filter-chip:hover {
-        background: var(--bg-subtle);
-        color: var(--ink-primary);
-      }
-
-      .filter-chip[aria-pressed="true"] {
-        background: var(--civic-green-soft);
-        border-color: var(--civic-green);
-        color: var(--civic-green-ink);
-      }
-
-      .filter-count {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        opacity: 0.85;
+        gap: 0.65rem 1rem;
+        margin-bottom: 1rem;
       }
 
       .search-box {
         display: flex;
         align-items: center;
-        gap: 0.4rem;
-        flex: 1 1 250px;
-        max-width: 360px;
+        gap: 0.45rem;
+        flex: 1 1 320px;
+        max-width: 560px;
       }
 
       .search-box input[type="search"] {
         width: 100%;
         min-width: 0;
-        min-height: 38px;
-        padding: 0.42rem 0.75rem;
+        min-height: 42px;
+        padding: 0.48rem 0.85rem;
         border-radius: var(--radius-sm);
         border: 1px solid var(--border-strong);
         background: var(--bg-surface);
         color: var(--ink-primary);
         font-family: var(--font-sans);
-        font-size: 0.88rem;
+        font-size: 0.92rem;
+      }
+
+      .unified-results {
+        margin-bottom: 1.15rem;
+        padding: 0.9rem 1rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-surface);
+        box-shadow: var(--shadow-sheet);
+      }
+
+      .unified-results-head {
+        margin: 0 0 0.65rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink-secondary);
+      }
+
+      .unified-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.55rem;
+      }
+
+      .unified-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding: 0.6rem 0.78rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+        text-decoration: none;
+        font-size: 0.86rem;
+        font-weight: 600;
+        transition: border-color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .unified-item:hover {
+        border-color: var(--border-strong);
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+      }
+
+      .unified-portal-tag {
+        flex-shrink: 0;
+        padding: 0.16rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        border: 1px solid var(--border-hairline);
+      }
+
+      .unified-portal-tag[data-portal="direitos"] {
+        background: var(--civic-green-soft);
+        color: var(--civic-green-ink);
+        border-color: var(--civic-green-border);
+      }
+
+      .unified-portal-tag[data-portal="mei"] {
+        background: #e6f4f4;
+        color: #0a4244;
+        border-color: #b3dfdf;
+      }
+
+      .unified-portal-tag[data-portal="estudante"] {
+        background: #eaf0fb;
+        color: #15336e;
+        border-color: #c2d3f4;
+      }
+
+      .unified-portal-tag[data-portal="atlas"] {
+        background: #e9f3fa;
+        color: #0d4266;
+        border-color: #b8d8ee;
+      }
+
+      /* Portal signature color tokens */
+      .citizen-card[data-portal="direitos"] {
+        --card-accent: var(--civic-green);
+        --card-btn: var(--civic-green-btn);
+        --card-btn-hover: var(--civic-green-btn-hover);
+      }
+
+      .citizen-card[data-portal="mei"] {
+        --card-accent: #0f6b6e;
+        --card-btn: #0f6b6e;
+        --card-btn-hover: #0a5154;
+      }
+
+      .citizen-card[data-portal="estudante"] {
+        --card-accent: #234fa8;
+        --card-btn: #234fa8;
+        --card-btn-hover: #1a3c82;
+      }
+
+      .citizen-card[data-portal="atlas"] {
+        --card-accent: #156599;
+        --card-btn: #156599;
+        --card-btn-hover: #0e4b73;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .citizen-card[data-portal="mei"] {
+          --card-accent: #4fd1c5;
+          --card-btn: #0f6b6e;
+          --card-btn-hover: #137d80;
+        }
+        :root:not([data-theme="light"]) .citizen-card[data-portal="estudante"] {
+          --card-accent: #7db1ff;
+          --card-btn: #2556b8;
+          --card-btn-hover: #2e65cf;
+        }
+        :root:not([data-theme="light"]) .citizen-card[data-portal="atlas"] {
+          --card-accent: #5fb3eb;
+          --card-btn: #16689e;
+          --card-btn-hover: #1c78b5;
+        }
+        :root:not([data-theme="light"]) .unified-portal-tag[data-portal="mei"] {
+          background: #102b2d;
+          color: #baf3ed;
+          border-color: #205254;
+        }
+        :root:not([data-theme="light"]) .unified-portal-tag[data-portal="estudante"] {
+          background: #14223b;
+          color: #cfe0ff;
+          border-color: #2a4475;
+        }
+        :root:not([data-theme="light"]) .unified-portal-tag[data-portal="atlas"] {
+          background: #132536;
+          color: #c7e5fa;
+          border-color: #244a6b;
+        }
+      }
+
+      :root[data-theme="dark"] .citizen-card[data-portal="mei"] {
+        --card-accent: #4fd1c5;
+        --card-btn: #0f6b6e;
+        --card-btn-hover: #137d80;
+      }
+      :root[data-theme="dark"] .citizen-card[data-portal="estudante"] {
+        --card-accent: #7db1ff;
+        --card-btn: #2556b8;
+        --card-btn-hover: #2e65cf;
+      }
+      :root[data-theme="dark"] .citizen-card[data-portal="atlas"] {
+        --card-accent: #5fb3eb;
+        --card-btn: #16689e;
+        --card-btn-hover: #1c78b5;
+      }
+      :root[data-theme="dark"] .unified-portal-tag[data-portal="mei"] {
+        background: #102b2d;
+        color: #baf3ed;
+        border-color: #205254;
+      }
+      :root[data-theme="dark"] .unified-portal-tag[data-portal="estudante"] {
+        background: #14223b;
+        color: #cfe0ff;
+        border-color: #2a4475;
+      }
+      :root[data-theme="dark"] .unified-portal-tag[data-portal="atlas"] {
+        background: #132536;
+        color: #c7e5fa;
+        border-color: #244a6b;
       }
 
       /* Citizen 2x2 Cards */
@@ -618,9 +708,10 @@
         gap: 1rem;
         min-width: 0;
         max-width: 100%;
-        padding: 1.35rem;
+        padding: 1.25rem 1.35rem;
         background: var(--bg-surface);
         border: 1px solid var(--border-hairline);
+        border-top: 3px solid var(--card-accent, var(--civic-green));
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-sheet);
         transition: border-color 0.14s ease, transform 0.14s ease;
@@ -628,6 +719,7 @@
 
       .citizen-card:hover {
         border-color: var(--border-strong);
+        border-top-color: var(--card-accent, var(--civic-green));
         transform: translateY(-1px);
       }
 
@@ -642,28 +734,38 @@
       .card-kicker {
         font-size: 0.78rem;
         font-weight: 700;
-        color: var(--civic-green);
+        color: var(--card-accent, var(--civic-green));
         text-transform: uppercase;
         letter-spacing: 0.04em;
+      }
+
+      .citizen-card .btn-primary {
+        background: var(--card-btn, var(--civic-green-btn));
+        border-color: var(--card-btn, var(--civic-green-btn));
+      }
+
+      .citizen-card .btn-primary:hover {
+        background: var(--card-btn-hover, var(--civic-green-btn-hover));
+        border-color: var(--card-btn-hover, var(--civic-green-btn-hover));
       }
 
       .citizen-title {
         margin: 0.25rem 0 0;
         font-family: var(--font-serif);
-        font-size: 1.28rem;
+        font-size: 1.26rem;
         font-weight: 700;
         line-height: 1.25;
         color: var(--ink-primary);
       }
 
       .citizen-summary {
-        margin: 0.55rem 0 0;
-        font-size: 0.95rem;
+        margin: 0.5rem 0 0;
+        font-size: 0.94rem;
         color: var(--ink-secondary);
       }
 
       .citizen-bullets {
-        margin: 0.85rem 0 0;
+        margin: 0.8rem 0 0;
         padding-left: 1.15rem;
         font-size: 0.88rem;
         color: var(--ink-primary);
@@ -685,7 +787,7 @@
       }
 
       .citizen-card .badges-row {
-        margin-top: 0.9rem;
+        margin-top: 0.85rem;
       }
 
       .citizen-actions {
@@ -737,32 +839,6 @@
       .trust-card p {
         margin: 0;
         font-size: 0.88rem;
-        color: var(--ink-secondary);
-      }
-
-      /* Gentle handoff strip to developer hub */
-      .handoff-band {
-        padding: 1.15rem 1.25rem;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-lg);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.85rem 1.25rem;
-      }
-
-      .handoff-copy strong {
-        display: block;
-        font-size: 0.95rem;
-        color: var(--ink-primary);
-      }
-
-      .handoff-copy span {
-        display: block;
-        margin-top: 0.2rem;
-        font-size: 0.85rem;
         color: var(--ink-secondary);
       }
 
@@ -826,14 +902,11 @@
               Simuladores gratuitos para seus direitos, MEI, estudos e segurança climática
             </h1>
             <p class="brand-sub">
-              Use direto no navegador, no celular ou no computador: sem cadastro, sem anúncios e
-              sem pedir seu CPF, CNPJ ou telefone. Os cálculos rodam no seu próprio aparelho com
-              base nas regras oficiais de 2026–2027.
+              Sem cadastro, sem anúncios e sem pedir CPF, CNPJ ou telefone. Tudo roda no seu próprio
+              aparelho pelas regras oficiais de 2026–2027.
             </p>
           </div>
           <nav class="header-nav" aria-label="Navegação principal">
-            <span class="audience-pill" aria-current="page">Para Cidadãos</span>
-            <a class="btn btn-sm" href="./dev/">Para Devs &amp; IA (MCP) →</a>
             <a class="btn btn-sm" href="#privacidade">Privacidade</a>
             <button
               type="button"
@@ -845,103 +918,10 @@
             </button>
           </nav>
         </div>
-
-        <div class="hero-promises">
-          <div class="promise-pills" aria-label="Garantias para quem usa">
-            <span class="badge badge-green">100% Gratuito</span>
-            <span class="badge badge-green">Não pede CPF nem cadastro</span>
-            <span class="badge badge-blue">Funciona até sem internet</span>
-          </div>
-          <p class="hero-note">
-            Projeto aberto mantido por
-            <a href="https://github.com/vstiago" target="_blank" rel="noopener noreferrer"
-              >Tiago Vieira da Silva</a
-            >
-          </p>
-        </div>
       </div>
     </header>
 
     <main id="main-content" class="wrap">
-      <!-- Quick topic links -->
-      <section class="section" aria-labelledby="quick-heading">
-        <div class="quick-band">
-          <h2 id="quick-heading" class="quick-title">Acesso rápido por assunto</h2>
-          <div class="quick-links">
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/direitos-br/bolsa-familia/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Bolsa Família ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/direitos-br/salario-liquido/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Salário Líquido CLT ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/direitos-br/rescisao/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Rescisão Trabalhista ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/direitos-br/inss/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Aposentadoria INSS ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/mei-br/raio-x/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Raio-X do MEI ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/mei-br/livro-caixa/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Livro-Caixa MEI ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/estudante-br/sisu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Simulador SISU ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/estudante-br/cotas/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Cotas Universitárias ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/estudante-br/estagio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Direitos do Estágio ↗</a
-            >
-            <a
-              class="quick-link"
-              href="https://vstiago.github.io/atlas-risco-br/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Mapa de Chuvas e Risco ↗</a
-            >
-          </div>
-        </div>
-      </section>
-
       <!-- Main citizen tools -->
       <section id="ferramentas" class="section" aria-labelledby="catalog-heading">
         <div class="section-head">
@@ -952,40 +932,25 @@
         </div>
 
         <div class="toolbar">
-          <div class="filter-group" role="group" aria-label="Filtrar por assunto">
-            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
-              Todas <span class="filter-count" data-count-for="all">4</span>
-            </button>
-            <button type="button" class="filter-chip" data-filter="direitos" aria-pressed="false">
-              Direitos &amp; Trabalho <span class="filter-count" data-count-for="direitos">1</span>
-            </button>
-            <button type="button" class="filter-chip" data-filter="mei" aria-pressed="false">
-              MEI &amp; Negócios <span class="filter-count" data-count-for="mei">1</span>
-            </button>
-            <button type="button" class="filter-chip" data-filter="estudantes" aria-pressed="false">
-              Estudantes &amp; ENEM <span class="filter-count" data-count-for="estudantes">1</span>
-            </button>
-            <button type="button" class="filter-chip" data-filter="clima" aria-pressed="false">
-              Clima &amp; Risco <span class="filter-count" data-count-for="clima">1</span>
-            </button>
-          </div>
-
           <div class="search-box">
-            <label for="project-search" class="sr-only">Buscar assunto</label>
+            <label for="project-search" class="sr-only">Buscar ferramenta ou assunto</label>
             <input
               id="project-search"
               type="search"
-              placeholder="Buscar assunto (ex.: férias, DAS, SISU, enchente)…"
+              placeholder="Buscar ferramenta ou assunto (ex.: férias, DAS, SISU, enchente)…"
               autocomplete="off"
             />
             <button type="button" class="btn btn-sm" id="clear-search" hidden>Limpar</button>
           </div>
         </div>
 
+        <div id="unified-search-results" class="unified-results" hidden aria-live="polite"></div>
+
         <div class="citizen-grid" id="cards-grid">
           <!-- direitos-br -->
           <article
             class="citizen-card"
+            data-portal="direitos"
             data-categories="direitos"
             data-keywords="direitos sociais bolsa familia bpc loas luz do povo gas do povo minha casa minha vida salario liquido clt ferias decimo terceiro rescisao seguro desemprego pis pasep inss aposentadoria farmacia popular sus pix bancos irpf consumidor justica"
           >
@@ -1020,9 +985,7 @@
               <a
                 class="btn btn-primary"
                 href="https://vstiago.github.io/direitos-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir simulador gratuito ↗</a
+                >Abrir simulador gratuito →</a
               >
               <span class="citizen-subhint">46 calculadoras no navegador</span>
             </div>
@@ -1031,6 +994,7 @@
           <!-- mei-br -->
           <article
             class="citizen-card"
+            data-portal="mei"
             data-categories="mei"
             data-keywords="mei microempresa simples nacional cnae ocupacoes permitidas das dasn livro caixa extrato bancario nota fiscal nfse nfe faturamento limite irpf fator r vender governo editais pncp"
           >
@@ -1065,9 +1029,7 @@
               <a
                 class="btn btn-primary"
                 href="https://vstiago.github.io/mei-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir ferramentas MEI ↗</a
+                >Abrir ferramentas MEI →</a
               >
               <span class="citizen-subhint">26 ferramentas + Livro-Caixa</span>
             </div>
@@ -1076,8 +1038,9 @@
           <!-- estudante-br -->
           <article
             class="citizen-card"
+            data-portal="estudante"
             data-categories="estudantes"
-            data-keywords="estudante enem sisu 2027 emec nota de corte cotas escola publica renda fies prouni pnaes bolsas redacao simulados flashcards sm2 estudo tecnico instituto federal etec vestibulinho partiu if cnct eja encceja frequencia pe de meia basica inclusao aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre"
+            data-keywords="estudante enem sisu 2027 emec nota de corte cotas escola publica renda fies prouni pnaes bolsas redacao simulados flashcards revisao inteligente estudo tecnico instituto federal etec vestibulinho partiu if cnct eja encceja frequencia pe de meia basica inclusao aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre"
           >
             <div>
               <span class="card-kicker">Educação, Vestibular &amp; Primeiro Emprego</span>
@@ -1089,8 +1052,8 @@
               <ul class="citizen-bullets">
                 <li>
                   <strong>Vestibular, Redação ENEM e Simulados:</strong> SISU Multi-ENEM, Lei de Cotas,
-                  Redação ENEM (grade INEP), Simulados/SM-2, FIES / FIES Social e bolsas (PNAES,
-                  Pé-de-Meia, estágio e PIBIC).
+                  Redação ENEM (grade INEP), Simulados e revisão inteligente, FIES / FIES Social e
+                  bolsas (PNAES, Pé-de-Meia, estágio e PIBIC).
                 </li>
                 <li>
                   <strong>Ensino Técnico, EJA e Educação Básica:</strong> Institutos Federais e
@@ -1112,9 +1075,7 @@
               <a
                 class="btn btn-primary"
                 href="https://vstiago.github.io/estudante-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir guia do estudante ↗</a
+                >Abrir guia do estudante →</a
               >
               <span class="citizen-subhint">16 simuladores + busca de escolas e cursos técnicos</span>
             </div>
@@ -1123,6 +1084,7 @@
           <!-- atlas-risco-br -->
           <article
             class="citizen-card"
+            data-portal="atlas"
             data-categories="clima"
             data-keywords="mapa chuvas risco climatico desastres enchente alagamento deslizamento barragem seca queimadas defesa civil cemaden inmet cep endereco municipio"
           >
@@ -1135,8 +1097,8 @@
               </p>
               <ul class="citizen-bullets">
                 <li>
-                  <strong>Consulta privada por CEP ou mapa:</strong> o cruzamento geográfico acontece
-                  no próprio navegador sem enviar seu endereço para fora.
+                  <strong>Consulta privada por CEP ou mapa:</strong> a análise por cidade e bairro
+                  acontece no próprio navegador sem enviar seu endereço para fora.
                 </li>
                 <li>
                   <strong>Alertas e chuvas atualizados:</strong> acompanha avisos do INMET e
@@ -1161,9 +1123,7 @@
               <a
                 class="btn btn-primary"
                 href="https://vstiago.github.io/atlas-risco-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir mapa de risco ↗</a
+                >Abrir mapa de risco →</a
               >
               <span class="citizen-subhint">Mapa interativo em todo o Brasil</span>
             </div>
@@ -1173,6 +1133,45 @@
         <div id="empty-state" class="empty-state" hidden>
           <p>Nenhum portal encontrado para esse termo.</p>
           <button type="button" class="btn btn-sm" id="reset-filters">Mostrar todos</button>
+        </div>
+      </section>
+
+      <!-- Quick topic links -->
+      <section class="section" aria-labelledby="quick-heading">
+        <div class="quick-band">
+          <h2 id="quick-heading" class="quick-title">Acesso rápido por assunto</h2>
+          <div class="quick-links">
+            <a class="quick-link" href="https://vstiago.github.io/direitos-br/bolsa-familia/"
+              >Bolsa Família →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/direitos-br/salario-liquido/"
+              >Salário Líquido CLT →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/direitos-br/rescisao/"
+              >Rescisão Trabalhista →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/direitos-br/inss/"
+              >Aposentadoria INSS →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/mei-br/raio-x/"
+              >Raio-X do MEI →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/mei-br/livro-caixa/"
+              >Livro-Caixa MEI →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/estudante-br/sisu/"
+              >Simulador SISU →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/estudante-br/cotas/"
+              >Cotas Universitárias →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/estudante-br/estagio/"
+              >Direitos do Estágio →</a
+            >
+            <a class="quick-link" href="https://vstiago.github.io/atlas-risco-br/"
+              >Mapa de Chuvas e Risco →</a
+            >
+          </div>
         </div>
       </section>
 
@@ -1207,20 +1206,6 @@
           </article>
         </div>
       </section>
-
-      <!-- Gentle link to dedicated developer hub -->
-      <section class="section" aria-label="Área técnica para desenvolvedores e IA">
-        <div class="handoff-band">
-          <div class="handoff-copy">
-            <strong>Você é desenvolvedor, pesquisador ou usa assistentes de IA?</strong>
-            <span>
-              Acesse a página técnica com pacotes Python, linha de comando, código-fonte aberto e
-              integração para Claude Desktop, VS Code e Cursor.
-            </span>
-          </div>
-          <a class="btn" href="./dev/">Acessar Hub Dev &amp; MCP →</a>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -1233,8 +1218,7 @@
           <strong>Bombeiros (193)</strong> ou o <strong>SAMU (192)</strong>.
         </p>
         <div class="footer-links">
-          <a href="./dev/">Área Dev &amp; MCP</a>
-          <a href="./llms.txt">llms.txt</a>
+          <a href="./dev/">Código aberto e desenvolvedores →</a>
           <a href="https://github.com/vstiago" target="_blank" rel="noopener noreferrer"
             >github.com/vstiago ↗</a
           >
@@ -1315,35 +1299,158 @@
         window.addEventListener("pageshow", syncThemeFromStorage);
 
         function normalizeText(value) {
-          return value
+          return String(value || "")
             .toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "");
         }
 
+        var PORTAL_LABELS = {
+          direitos: "Direitos & INSS",
+          mei: "MEI & Negócios",
+          estudante: "Estudantes",
+          atlas: "Mapa de Risco"
+        };
+
+        var UNIFIED_TOPICS = [
+          { portal: "direitos", title: "Bolsa Família e CadÚnico", url: "https://vstiago.github.io/direitos-br/bolsa-familia/", kw: "beneficio social cras nis renda familia auxilio" },
+          { portal: "direitos", title: "Salário Líquido CLT (INSS e IRRF)", url: "https://vstiago.github.io/direitos-br/salario-liquido/", kw: "desconto folha pagamento clt salario minimo" },
+          { portal: "direitos", title: "Rescisão Trabalhista, Férias e 13º", url: "https://vstiago.github.io/direitos-br/rescisao/", kw: "demissao justa causa aviso previo multa fgts ferias decimo terceiro" },
+          { portal: "direitos", title: "Seguro-Desemprego CLT", url: "https://vstiago.github.io/direitos-br/seguro-desemprego/", kw: "demissao parcelas seguro desemprego emprego" },
+          { portal: "direitos", title: "FGTS Saque-Aniversário vs. Rescisão", url: "https://vstiago.github.io/direitos-br/fgts-saque-aniversario/", kw: "fgts saldo bloqueio aniversario rescisao" },
+          { portal: "direitos", title: "Abono Salarial PIS/PASEP", url: "https://vstiago.github.io/direitos-br/abono/", kw: "pis pasep abono salarial calendario" },
+          { portal: "direitos", title: "Aposentadoria INSS (Tempo e Idade)", url: "https://vstiago.github.io/direitos-br/inss/", kw: "previdencia aposentadoria contribuicao regra transicao" },
+          { portal: "direitos", title: "Auxílio-Doença e BPC/LOAS", url: "https://vstiago.github.io/direitos-br/incapacidade/", kw: "bpc loas idoso pcd incapacidade auxilio doenca pericia inss" },
+          { portal: "direitos", title: "Minha Casa, Minha Vida", url: "https://vstiago.github.io/direitos-br/mcmv/", kw: "habitacao financiamento casa propria moradia faixa" },
+          { portal: "direitos", title: "Reforma Casa Brasil", url: "https://vstiago.github.io/direitos-br/reforma-casa-brasil/", kw: "reforma moradia credito habitacional" },
+          { portal: "direitos", title: "Inquilinato e Aluguel", url: "https://vstiago.github.io/direitos-br/inquilinato/", kw: "aluguel contrato caucao fiador despejo reajuste" },
+          { portal: "direitos", title: "Distrato de Imóvel na Planta", url: "https://vstiago.github.io/direitos-br/distrato-imovel/", kw: "construtora atraso entrega devolucao" },
+          { portal: "direitos", title: "Empregado Doméstico (eSocial / DAE)", url: "https://vstiago.github.io/direitos-br/empregado-domestico/", kw: "diarista empregada domestica dae ferias" },
+          { portal: "direitos", title: "Adicionais CLT (Hora Extra e Noturno)", url: "https://vstiago.github.io/direitos-br/adicionais-clt/", kw: "hora extra adicional noturno insalubridade periculosidade" },
+          { portal: "direitos", title: "Farmácia Popular (Remédios Gratuitos)", url: "https://vstiago.github.io/direitos-br/farmacia-popular/", kw: "medicamento gratuito saude sus receita" },
+          { portal: "direitos", title: "Golpe no Pix (Bloqueio MED)", url: "https://vstiago.github.io/direitos-br/pix-med/", kw: "fraude golpe banco devolucao pix med boletim" },
+          { portal: "direitos", title: "Renegociação de Dívidas (Superendividamento)", url: "https://vstiago.github.io/direitos-br/superendividamento/", kw: "divida banco minimo existencial consignado" },
+          { portal: "direitos", title: "Limpar Nome e Negativação Indevida", url: "https://vstiago.github.io/direitos-br/negativacao/", kw: "serasa spc nome sujo caducidade" },
+          { portal: "direitos", title: "Imposto de Renda Anual (IRPF)", url: "https://vstiago.github.io/direitos-br/irpf-anual/", kw: "isencao receita federal irpf 5 mil declaracao" },
+          { portal: "direitos", title: "Isenção de IR por Doença Grave", url: "https://vstiago.github.io/direitos-br/ir-doenca-grave/", kw: "aposentadoria pensao doenca grave isencao ir" },
+          { portal: "direitos", title: "Conta de Luz e Tarifa Social (ANEEL)", url: "https://vstiago.github.io/direitos-br/aneel/", kw: "luz do povo energia tarifa social desconto queda energia" },
+          { portal: "direitos", title: "Voo Atrasado ou Bagagem (ANAC)", url: "https://vstiago.github.io/direitos-br/anac/", kw: "passagem aerea atraso cancelamento overbooking bagagem" },
+          { portal: "direitos", title: "Pensão Alimentícia", url: "https://vstiago.github.io/direitos-br/pensao-alimenticia/", kw: "alimentos filho revisao atraso" },
+          { portal: "direitos", title: "Gratuidade de Justiça e Defensoria", url: "https://vstiago.github.io/direitos-br/gratuidade-justica/", kw: "defensoria publica advogado gratuito processo" },
+          { portal: "mei", title: "Raio-X do MEI (Limites e Guia Inicial)", url: "https://vstiago.github.io/mei-br/raio-x/", kw: "faturamento limite mei 81 mil abrir fechar cnpj" },
+          { portal: "mei", title: "Ocupações Permitidas (CNAE MEI)", url: "https://vstiago.github.io/mei-br/cnae-mei/", kw: "471 ocupacoes atividade cnae permitido mei" },
+          { portal: "mei", title: "Guia de Obrigações do MEI (DAS e DASN)", url: "https://vstiago.github.io/mei-br/guia-mei/", kw: "das mensal declaracao anual dasn mei" },
+          { portal: "mei", title: "Livro-Caixa MEI e Importação de Extrato", url: "https://vstiago.github.io/mei-br/livro-caixa/", kw: "extrato ofx csv receitas despesas relatorio mensal" },
+          { portal: "mei", title: "Desenquadramento e Transição MEI → ME", url: "https://vstiago.github.io/mei-br/desenquadramento/", kw: "estourou limite faturamento microempresa simples nacional" },
+          { portal: "mei", title: "Contratar 1 Funcionário no MEI", url: "https://vstiago.github.io/mei-br/funcionario-mei/", kw: "custo empregado salario minimo inss fgts mei" },
+          { portal: "mei", title: "Rescisão de Equipe (MEI e ME)", url: "https://vstiago.github.io/mei-br/rescisao-equipe-mei-me/", kw: "demissao funcionario custo patronal" },
+          { portal: "mei", title: "Parcelamento de Dívidas MEI e Simples", url: "https://vstiago.github.io/mei-br/parcelamento-dividas/", kw: "das atrasado divida ativa simples nacional" },
+          { portal: "mei", title: "Perdão e Regularização de Dívidas MEI", url: "https://vstiago.github.io/mei-br/perdao-dividas/", kw: "prescricao divida ativa pgfn mei" },
+          { portal: "mei", title: "Preço de Venda e Nota Fiscal (NFS-e)", url: "https://vstiago.github.io/mei-br/preco-nota-fiscal/", kw: "precificacao margem lucro nfse nfe mei" },
+          { portal: "mei", title: "Conferência de Nota Fiscal (XML)", url: "https://vstiago.github.io/mei-br/validador-xml/", kw: "xml nfe nfse validar nota fiscal" },
+          { portal: "mei", title: "Imposto de Renda do MEI (IRPF)", url: "https://vstiago.github.io/mei-br/mei-irpf/", kw: "lucro isento presuncao irpf pessoa fisica mei" },
+          { portal: "mei", title: "Previdência e Aposentadoria do MEI", url: "https://vstiago.github.io/mei-br/previdencia-mei/", kw: "inss mei complementacao salario maternidade" },
+          { portal: "mei", title: "Golpes contra MEI e Cobranças Falsas", url: "https://vstiago.github.io/mei-br/conflitos-mei/", kw: "boleto falso associacao taxa fraudulenta mei" },
+          { portal: "mei", title: "Crédito para MEI (Pronampe e Acredita)", url: "https://vstiago.github.io/mei-br/credito-mei/", kw: "emprestimo juro baixo pequeno negocio" },
+          { portal: "mei", title: "Vender para o Governo (Licitações)", url: "https://vstiago.github.io/mei-br/vender-governo/", kw: "editais compras publicas pncp dispensa mei" },
+          { portal: "mei", title: "Fator R e Pró-Labore na Microempresa", url: "https://vstiago.github.io/mei-br/fator-r/", kw: "anexo iii anexo v simples nacional pro labore" },
+          { portal: "mei", title: "Calendário de Obrigações MEI e ME", url: "https://vstiago.github.io/mei-br/calendario-obrigacoes/", kw: "prazos vencimento das dasn pgdas" },
+          { portal: "mei", title: "Simples Nacional vs. Lucro Presumido", url: "https://vstiago.github.io/mei-br/simples-vs-presumido/", kw: "regime tributario microempresa imposto" },
+          { portal: "mei", title: "Reforma Tributária para Pequenos Negócios", url: "https://vstiago.github.io/mei-br/reforma-tributaria-me/", kw: "ibs cbs nanoempreendedor split payment" },
+          { portal: "estudante", title: "Simulador SISU (Notas e Chances)", url: "https://vstiago.github.io/estudante-br/sisu/", kw: "enem nota de corte universidade emec pesos" },
+          { portal: "estudante", title: "Lei de Cotas Universitárias", url: "https://vstiago.github.io/estudante-br/cotas/", kw: "escola publica renda ppi quilombola pcd enquadramento" },
+          { portal: "estudante", title: "FIES e FIES Social", url: "https://vstiago.github.io/estudante-br/fies/", kw: "financiamento estudantil faculdade parcela renda" },
+          { portal: "estudante", title: "Bolsas e Auxílios (Pé-de-Meia e PNAES)", url: "https://vstiago.github.io/estudante-br/bolsas/", kw: "pe de meia pnaes pibic permanencia estudante" },
+          { portal: "estudante", title: "Redação ENEM (Critérios do INEP)", url: "https://vstiago.github.io/estudante-br/redacao/", kw: "competencias redacao enem rascunho correcao" },
+          { portal: "estudante", title: "Simulados ENEM e Revisão Inteligente", url: "https://vstiago.github.io/estudante-br/estudo/", kw: "flashcards questoes simulado estudo revisao" },
+          { portal: "estudante", title: "Ensino Técnico (IFs, ETEC e Partiu IF)", url: "https://vstiago.github.io/estudante-br/tecnico/", kw: "instituto federal etec vestibulinho curso tecnico" },
+          { portal: "estudante", title: "Busca de Cursos Técnicos (17 mil cursos)", url: "https://vstiago.github.io/estudante-br/catalogo-tecnico/", kw: "cnct catalogo curso tecnico carga horaria" },
+          { portal: "estudante", title: "EJA e ENCCEJA (Terminar os Estudos)", url: "https://vstiago.github.io/estudante-br/eja/", kw: "supletivo encceja certificacao ensino medio" },
+          { portal: "estudante", title: "Frequência Escolar (75% e 80%)", url: "https://vstiago.github.io/estudante-br/frequencia/", kw: "faltas reprovacao pe de meia frequencia minima" },
+          { portal: "estudante", title: "Inclusão Escolar (AEE) e Educação Básica", url: "https://vstiago.github.io/estudante-br/basica/", kw: "atendimento educacional especializado aee matricula" },
+          { portal: "estudante", title: "Busca de Escolas e Nota IDEB (181 mil escolas)", url: "https://vstiago.github.io/estudante-br/escolas/", kw: "censo escolar inep ideb escola por cidade" },
+          { portal: "estudante", title: "Auditor de Lista de Material Escolar", url: "https://vstiago.github.io/estudante-br/material-escolar/", kw: "itens proibidos papelaria uso coletivo lei" },
+          { portal: "estudante", title: "Direitos do Estágio (Férias e Provas)", url: "https://vstiago.github.io/estudante-br/estagio/", kw: "recesso bolsa auxilio carga horaria dia de prova" },
+          { portal: "estudante", title: "Jovem Aprendiz (Salário e Regras)", url: "https://vstiago.github.io/estudante-br/aprendiz/", kw: "contrato aprendizagem idade carga horaria fgts" },
+          { portal: "estudante", title: "Meia-Entrada e Passe Livre Estudantil", url: "https://vstiago.github.io/estudante-br/meia-entrada/", kw: "cie carteira estudante transporte cinema show" },
+          { portal: "atlas", title: "Enchentes, Alagamentos e Chuvas Fortes", url: "https://vstiago.github.io/atlas-risco-br/", kw: "mapa alagamento inundacao chuva cep bairro" },
+          { portal: "atlas", title: "Áreas de Deslizamento e Barragens", url: "https://vstiago.github.io/atlas-risco-br/", kw: "encosta morro barragens snisb risco geologico" },
+          { portal: "atlas", title: "Alertas INMET, CEMADEN e Defesa Civil (199)", url: "https://vstiago.github.io/atlas-risco-br/", kw: "alerta tempo tempestade seca queimadas emergencia" },
+          { portal: "atlas", title: "Escolas, UBS e Histórico do Município", url: "https://vstiago.github.io/atlas-risco-br/", kw: "decretos emergencia postos de saude escolas risco 2050" }
+        ];
+
         var cards = Array.prototype.slice.call(document.querySelectorAll("#cards-grid .citizen-card"));
-        var filterChips = Array.prototype.slice.call(document.querySelectorAll(".filter-chip"));
         var searchInput = document.getElementById("project-search");
         var clearSearchBtn = document.getElementById("clear-search");
         var resetFiltersBtn = document.getElementById("reset-filters");
+        var unifiedResultsEl = document.getElementById("unified-search-results");
         var emptyState = document.getElementById("empty-state");
         var resultsStatus = document.getElementById("results-status");
-        var activeCategory = "all";
 
-        filterChips.forEach(function (chip) {
-          var key = chip.getAttribute("data-filter");
-          var badge = chip.querySelector("[data-count-for]");
-          if (!badge) return;
-          if (key === "all") {
-            badge.textContent = String(cards.length);
+        function findUnifiedTopics(query) {
+          if (!query) return [];
+          var terms = query.split(/\s+/).filter(Boolean);
+          var scored = [];
+          UNIFIED_TOPICS.forEach(function (item) {
+            var normTitle = normalizeText(item.title);
+            var normAll = normTitle + " " + normalizeText(item.kw);
+            var matchesAll = terms.every(function (t) {
+              return normAll.indexOf(t) !== -1;
+            });
+            if (!matchesAll) return;
+            var score = normTitle.indexOf(query) === 0 ? 3 : normTitle.indexOf(query) !== -1 ? 2 : 1;
+            scored.push({ item: item, score: score });
+          });
+          scored.sort(function (a, b) {
+            return b.score - a.score;
+          });
+          return scored.map(function (entry) {
+            return entry.item;
+          });
+        }
+
+        function renderUnifiedResults(matches, query) {
+          if (!unifiedResultsEl) return;
+          if (!query || matches.length === 0) {
+            unifiedResultsEl.hidden = true;
+            unifiedResultsEl.replaceChildren();
             return;
           }
-          var total = cards.filter(function (card) {
-            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-            return cats.indexOf(key) !== -1;
-          }).length;
-          badge.textContent = String(total);
-        });
+
+          var shown = matches.slice(0, 8);
+          var head = document.createElement("p");
+          head.className = "unified-results-head";
+          head.textContent =
+            matches.length === 1
+              ? "1 ferramenta direta encontrada:"
+              : matches.length > shown.length
+              ? shown.length + " de " + matches.length + " ferramentas encontradas:"
+              : matches.length + " ferramentas diretas encontradas:";
+
+          var grid = document.createElement("div");
+          grid.className = "unified-grid";
+
+          shown.forEach(function (topic) {
+            var link = document.createElement("a");
+            link.className = "unified-item";
+            link.href = topic.url;
+
+            var titleSpan = document.createElement("span");
+            titleSpan.textContent = topic.title + " →";
+
+            var tagSpan = document.createElement("span");
+            tagSpan.className = "unified-portal-tag";
+            tagSpan.setAttribute("data-portal", topic.portal);
+            tagSpan.textContent = PORTAL_LABELS[topic.portal] || topic.portal;
+
+            link.appendChild(titleSpan);
+            link.appendChild(tagSpan);
+            grid.appendChild(link);
+          });
+
+          unifiedResultsEl.replaceChildren(head, grid);
+          unifiedResultsEl.hidden = false;
+        }
 
         function applyFilters() {
           var query = normalizeText((searchInput && searchInput.value ? searchInput.value : "").trim());
@@ -1351,39 +1458,51 @@
             clearSearchBtn.hidden = query.length === 0;
           }
 
+          var matchedTopics = findUnifiedTopics(query);
+          renderUnifiedResults(matchedTopics, query);
+
+          var matchedPortals = {};
+          matchedTopics.forEach(function (t) {
+            matchedPortals[t.portal] = true;
+          });
+
+          var terms = query ? query.split(/\s+/).filter(Boolean) : [];
           var visibleCount = 0;
           cards.forEach(function (card) {
-            var cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-            var matchCategory = activeCategory === "all" || cats.indexOf(activeCategory) !== -1;
+            var portalKey = card.getAttribute("data-portal") || "";
             var haystack = normalizeText(
               (card.getAttribute("data-keywords") || "") + " " + (card.textContent || "")
             );
-            var matchSearch = query.length === 0 || haystack.indexOf(query) !== -1;
-            var show = matchCategory && matchSearch;
+            var matchCardText =
+              terms.length === 0 ||
+              terms.every(function (t) {
+                return haystack.indexOf(t) !== -1;
+              });
+            var show = terms.length === 0 || matchCardText || Boolean(matchedPortals[portalKey]);
             card.hidden = !show;
             if (show) visibleCount += 1;
           });
 
           if (emptyState) {
-            emptyState.hidden = visibleCount > 0;
+            emptyState.hidden = visibleCount > 0 || matchedTopics.length > 0;
           }
           if (resultsStatus) {
-            resultsStatus.textContent =
-              visibleCount === 1
-                ? "Exibindo 1 portal gratuito"
-                : "Exibindo " + visibleCount + " portais gratuitos";
+            if (!query) {
+              resultsStatus.textContent =
+                visibleCount === 1
+                  ? "Exibindo 1 portal gratuito"
+                  : "Exibindo " + visibleCount + " portais gratuitos";
+            } else if (visibleCount === 0 && matchedTopics.length === 0) {
+              resultsStatus.textContent = "Nenhum assunto encontrado para essa busca";
+            } else {
+              resultsStatus.textContent =
+                matchedTopics.length +
+                " ferramenta(s) e " +
+                visibleCount +
+                (visibleCount === 1 ? " portal" : " portais");
+            }
           }
         }
-
-        filterChips.forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            activeCategory = chip.getAttribute("data-filter") || "all";
-            filterChips.forEach(function (btn) {
-              btn.setAttribute("aria-pressed", btn === chip ? "true" : "false");
-            });
-            applyFilters();
-          });
-        });
 
         if (searchInput) {
           searchInput.addEventListener("input", applyFilters);
@@ -1401,14 +1520,10 @@
 
         if (resetFiltersBtn) {
           resetFiltersBtn.addEventListener("click", function () {
-            activeCategory = "all";
-            if (searchInput) searchInput.value = "";
-            filterChips.forEach(function (btn) {
-              btn.setAttribute(
-                "aria-pressed",
-                btn.getAttribute("data-filter") === "all" ? "true" : "false"
-              );
-            });
+            if (searchInput) {
+              searchInput.value = "";
+              searchInput.focus();
+            }
             applyFilters();
           });
         }
