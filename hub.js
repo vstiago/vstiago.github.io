@@ -145,11 +145,14 @@ async function hydrateFromEcosystemRegistry() {
     const footerNav = document.getElementById("eco-footer-sites");
     if (footerNav && Array.isArray(registry?.sites)) {
       const links = registry.sites
-        .filter((s) => s?.url && s?.label)
+        .filter((s) => s?.url && (s?.navLabel || s?.name))
         .map((s) => {
           const a = document.createElement("a");
           a.href = s.url;
-          a.textContent = s.label;
+          a.textContent = s.navLabel || s.name;
+          if (s.id === "portal") {
+            a.setAttribute("aria-current", "page");
+          }
           return a;
         });
       if (links.length > 0) footerNav.replaceChildren(...links);

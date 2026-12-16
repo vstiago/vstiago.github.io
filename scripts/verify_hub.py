@@ -110,9 +110,22 @@ def main() -> int:
             except json.JSONDecodeError as exc:
                 errors.append(f"{rel_html}: JSON-LD #{idx + 1} inválido: {exc}")
 
+    for html_rel in ("index.html", "dev/index.html"):
+        if 'aria-label="Portais do Ecossistema Aberto BR no rodapé"' not in (ROOT / html_rel).read_text(
+            encoding="utf-8"
+        ):
+            errors.append(f"{html_rel}: nav do rodapé deve usar aria-label distinto no rodapé.")
+
     for js_rel in ("hub.js", "dev/dev.js"):
-        if not (ROOT / js_rel).is_file():
+        js_path = ROOT / js_rel
+        if not js_path.is_file():
             errors.append(f"JS ausente: {js_rel}")
+            continue
+        js_src = js_path.read_text(encoding="utf-8")
+        if "s?.label" in js_src:
+            errors.append(f"{js_rel}: não deve usar s?.label; usar navLabel/name do registry.")
+        if "navLabel" not in js_src:
+            errors.append(f"{js_rel}: deve hidratar o rodapé com navLabel do registry.")
 
     js_files = [ROOT / "hub.js", ROOT / "dev" / "dev.js", *sorted((ROOT / "vendor" / "ecobr").glob("*.js"))]
     for js_file in js_files:
@@ -144,6 +157,7 @@ assert.equal(Array.isArray(registry.sites), true);
 assert.equal(registry.sites.length, 5);
 for (const s of registry.sites) {
   assert.ok(s.id && String(s.url || "").startsWith("https://"));
+  assert.ok(String(s.navLabel || "").trim().length > 0, `navLabel ausente em ${s.id}`);
 }
 assert.equal(normalizeSearchText("Ação-Civil/MEI"), "acao civil mei");
 
@@ -181,6 +195,21 @@ const barRes = renderEcoMicroBar(barHost, {
 });
 assert.ok(barRes);
 assert.ok(barHost.children.length > 0);
+
+const footerHost = makeSpyEl("nav");
+const footerLinks = registry.sites
+  .filter((s) => s?.url && (s?.navLabel || s?.name))
+  .map((s) => {
+    const a = makeSpyEl("a");
+    a.href = s.url;
+    a.textContent = s.navLabel || s.name;
+    if (s.id === "portal") a.setAttribute("aria-current", "page");
+    return a;
+  });
+footerHost.replaceChildren(...footerLinks);
+assert.equal(footerHost.children.length, 5);
+assert.ok(footerHost.children.every((a) => String(a.textContent || "").trim().length > 0));
+assert.equal(footerHost.children.find((a) => a.href === "https://vstiago.github.io/").getAttribute("aria-current"), "page");
 
 const lsMap = new Map();
 const root = makeSpyEl("html");
