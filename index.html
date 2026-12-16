@@ -1105,7 +1105,7 @@
                 rel="noopener noreferrer"
                 >Abrir guia do estudante ↗</a
               >
-              <span class="citizen-subhint">14 simuladores + busca de escolas</span>
+              <span class="citizen-subhint">16 simuladores + busca de escolas e cursos técnicos</span>
             </div>
           </article>
 
@@ -1244,18 +1244,44 @@
           light: "Tema: Claro",
           dark: "Tema: Escuro"
         };
-        var currentThemeIndex = 0;
+        var themeStorageKey = "ecobr:theme";
+        var savedTheme = null;
+        try {
+          savedTheme = window.localStorage.getItem(themeStorageKey);
+        } catch (_err) {
+          savedTheme = null;
+        }
+        var currentThemeIndex =
+          savedTheme === "light" || savedTheme === "dark" ? themeModes.indexOf(savedTheme) : 0;
+
+        function applyThemeMode(mode, persist) {
+          if (mode === "auto") {
+            root.removeAttribute("data-theme");
+          } else {
+            root.setAttribute("data-theme", mode);
+          }
+          if (themeBtn) {
+            themeBtn.textContent = themeLabels[mode];
+          }
+          if (persist) {
+            try {
+              if (mode === "auto") {
+                window.localStorage.removeItem(themeStorageKey);
+              } else {
+                window.localStorage.setItem(themeStorageKey, mode);
+              }
+            } catch (_err) {
+              // Storage pode estar indisponível em modo restrito.
+            }
+          }
+        }
+
+        applyThemeMode(themeModes[currentThemeIndex], false);
 
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
             currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
-            var mode = themeModes[currentThemeIndex];
-            if (mode === "auto") {
-              root.removeAttribute("data-theme");
-            } else {
-              root.setAttribute("data-theme", mode);
-            }
-            themeBtn.textContent = themeLabels[mode];
+            applyThemeMode(themeModes[currentThemeIndex], true);
           });
         }
 

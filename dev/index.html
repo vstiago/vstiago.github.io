@@ -1000,7 +1000,7 @@
                   <span class="card-cat">Cidadão, Trabalho &amp; Renda</span>
                   <h3 class="card-title">direitos-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.24.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.25.0</span>
               </div>
               <p class="card-summary">
                 Motor de cálculo e elegibilidade para benefícios sociais, CLT/doméstico, INSS,
@@ -1056,7 +1056,7 @@
                   <span class="card-cat">Empreendedorismo &amp; Tributos</span>
                   <h3 class="card-title">mei-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.10.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.11.0</span>
               </div>
               <p class="card-summary">
                 Hub fiscal e operacional para MEI e transição para ME, com 471 ocupações Anexo XI,
@@ -1168,16 +1168,16 @@
                   <span class="card-cat">Educação &amp; Estudantes</span>
                   <h3 class="card-title">estudante-br</h3>
                 </div>
-                <span class="badge badge-green badge-mono">PyPI v0.5.0</span>
+                <span class="badge badge-green badge-mono">PyPI v0.7.1</span>
               </div>
               <p class="card-summary">
                 Plataforma offline para educação no Brasil: SISU 2027 Multi-ENEM, Cotas (Lei
-                14.723), FIES, PNAES, Ensino Técnico/CNCT, EJA, Educação Básica (IDEB/AEE),
-                Material Escolar, Estágio, Aprendiz e Meia-Entrada.
+                14.723), FIES, PNAES, Ensino Técnico/CNCT, Redação ENEM, Simulados/SM-2, EJA,
+                Educação Básica (IDEB/AEE), Material Escolar, Estágio, Aprendiz e Meia-Entrada.
               </p>
               <p class="card-meta">
-                14 módulos PWA offline · 22 tools MCP + 4 resources + WebMCP · SISU, CNCT (17.461
-                ofertas) e 181.065 escolas IDEB · TOML 2026-12 e 2027-01
+                16 módulos PWA offline · 24 tools MCP + 5 resources + 7 prompts + WebMCP · SISU,
+                CNCT (17.461 ofertas) e 181.065 escolas IDEB · TOML 2026-12 e 2027-01
               </p>
               <div class="badges-row" aria-label="Atributos do projeto estudante-br">
                 <span class="badge badge-green">Offline-first</span>
@@ -1620,18 +1620,44 @@
           light: "Tema: Claro",
           dark: "Tema: Escuro"
         };
-        var currentThemeIndex = 0;
+        var themeStorageKey = "ecobr:theme";
+        var savedTheme = null;
+        try {
+          savedTheme = window.localStorage.getItem(themeStorageKey);
+        } catch (_err) {
+          savedTheme = null;
+        }
+        var currentThemeIndex =
+          savedTheme === "light" || savedTheme === "dark" ? themeModes.indexOf(savedTheme) : 0;
+
+        function applyThemeMode(mode, persist) {
+          if (mode === "auto") {
+            root.removeAttribute("data-theme");
+          } else {
+            root.setAttribute("data-theme", mode);
+          }
+          if (themeBtn) {
+            themeBtn.textContent = themeLabels[mode];
+          }
+          if (persist) {
+            try {
+              if (mode === "auto") {
+                window.localStorage.removeItem(themeStorageKey);
+              } else {
+                window.localStorage.setItem(themeStorageKey, mode);
+              }
+            } catch (_err) {
+              // Storage pode estar indisponível em modo restrito.
+            }
+          }
+        }
+
+        applyThemeMode(themeModes[currentThemeIndex], false);
 
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
             currentThemeIndex = (currentThemeIndex + 1) % themeModes.length;
-            var mode = themeModes[currentThemeIndex];
-            if (mode === "auto") {
-              root.removeAttribute("data-theme");
-            } else {
-              root.setAttribute("data-theme", mode);
-            }
-            themeBtn.textContent = themeLabels[mode];
+            applyThemeMode(themeModes[currentThemeIndex], true);
           });
         }
 
