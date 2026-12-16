@@ -54,6 +54,10 @@
           if (saved === "light" || saved === "dark") {
             document.documentElement.setAttribute("data-theme", saved);
           }
+          var savedFont = window.localStorage.getItem("ecobr:font");
+          if (savedFont === "sm" || savedFont === "md" || savedFont === "lg" || savedFont === "xl") {
+            document.documentElement.dataset.fontScale = savedFont;
+          }
         } catch (_err) {}
       })();
     </script>
@@ -244,6 +248,22 @@
       html {
         scroll-behavior: smooth;
         font-size: 16px;
+      }
+
+      html[data-font-scale="sm"] {
+        font-size: 15px;
+      }
+
+      html[data-font-scale="md"] {
+        font-size: 16px;
+      }
+
+      html[data-font-scale="lg"] {
+        font-size: 18px;
+      }
+
+      html[data-font-scale="xl"] {
+        font-size: 20px;
       }
 
       body {
@@ -1032,9 +1052,7 @@
               <a
                 class="btn btn-primary btn-sm"
                 href="https://vstiago.github.io/direitos-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir Ferramenta ↗</a
+                >Abrir Ferramenta →</a
               >
               <button
                 type="button"
@@ -1088,9 +1106,7 @@
               <a
                 class="btn btn-primary btn-sm"
                 href="https://vstiago.github.io/mei-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir Ferramenta ↗</a
+                >Abrir Ferramenta →</a
               >
               <button
                 type="button"
@@ -1144,9 +1160,7 @@
               <a
                 class="btn btn-primary btn-sm"
                 href="https://vstiago.github.io/atlas-risco-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir Ferramenta ↗</a
+                >Abrir Ferramenta →</a
               >
               <button
                 type="button"
@@ -1201,9 +1215,7 @@
               <a
                 class="btn btn-primary btn-sm"
                 href="https://vstiago.github.io/estudante-br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir Ferramenta ↗</a
+                >Abrir Ferramenta →</a
               >
               <button
                 type="button"
@@ -1304,9 +1316,7 @@
               <a
                 class="btn btn-primary btn-sm"
                 href="https://vstiago.github.io/cs-pokedex/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Abrir Ferramenta ↗</a
+                >Abrir Ferramenta →</a
               >
               <a
                 class="card-link-repo"
@@ -1631,6 +1641,8 @@
           dark: "Tema: Escuro"
         };
         var themeStorageKey = "ecobr:theme";
+        var fontStorageKey = "ecobr:font";
+        var validFontScales = ["sm", "md", "lg", "xl"];
 
         function readStoredThemeMode() {
           try {
@@ -1639,6 +1651,17 @@
           } catch (_err) {
             return "auto";
           }
+        }
+
+        function syncFontFromStorage() {
+          try {
+            var fontVal = window.localStorage.getItem(fontStorageKey);
+            if (validFontScales.indexOf(fontVal) >= 0) {
+              root.dataset.fontScale = fontVal;
+            } else {
+              delete root.dataset.fontScale;
+            }
+          } catch (_err) {}
         }
 
         var currentThemeIndex = themeModes.indexOf(readStoredThemeMode());
@@ -1673,6 +1696,7 @@
         }
 
         syncThemeFromStorage();
+        syncFontFromStorage();
 
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
@@ -1685,9 +1709,15 @@
           if (e.key === themeStorageKey || e.key === null) {
             syncThemeFromStorage();
           }
+          if (e.key === fontStorageKey || e.key === null) {
+            syncFontFromStorage();
+          }
         });
 
-        window.addEventListener("pageshow", syncThemeFromStorage);
+        window.addEventListener("pageshow", function () {
+          syncThemeFromStorage();
+          syncFontFromStorage();
+        });
 
         function copyText(text) {
           if (navigator.clipboard && window.isSecureContext) {
