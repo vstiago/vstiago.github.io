@@ -47,6 +47,16 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'self'"
     />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("ecobr:theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (_err) {}
+      })();
+    </script>
     <link rel="canonical" href="https://vstiago.github.io/dev/" />
     <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs Guide" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -920,7 +930,7 @@
               type="button"
               class="btn btn-sm btn-ghost"
               id="theme-toggle"
-              aria-label="Alternar tema claro ou escuro"
+              title="Alternar tema claro ou escuro"
             >
               Tema: Auto
             </button>
@@ -1160,7 +1170,7 @@
           <article
             class="card"
             data-categories="cidadao mcp"
-            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas tecnico cnct etec if eja encceja frequencia basica aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp webmcp"
+            data-keywords="estudante-br sisu 2027 enem cotas fies prouni pnaes bolsas redacao simulados flashcards sm2 estudo tecnico cnct etec if eja encceja frequencia basica aee escolas ideb material escolar estagio jovem aprendiz meia entrada cie dne passe livre educacao mcp webmcp"
           >
             <div>
               <div class="card-top">
@@ -1621,14 +1631,17 @@
           dark: "Tema: Escuro"
         };
         var themeStorageKey = "ecobr:theme";
-        var savedTheme = null;
-        try {
-          savedTheme = window.localStorage.getItem(themeStorageKey);
-        } catch (_err) {
-          savedTheme = null;
+
+        function readStoredThemeMode() {
+          try {
+            var val = window.localStorage.getItem(themeStorageKey);
+            return val === "light" || val === "dark" ? val : "auto";
+          } catch (_err) {
+            return "auto";
+          }
         }
-        var currentThemeIndex =
-          savedTheme === "light" || savedTheme === "dark" ? themeModes.indexOf(savedTheme) : 0;
+
+        var currentThemeIndex = themeModes.indexOf(readStoredThemeMode());
 
         function applyThemeMode(mode, persist) {
           if (mode === "auto") {
@@ -1638,6 +1651,7 @@
           }
           if (themeBtn) {
             themeBtn.textContent = themeLabels[mode];
+            themeBtn.setAttribute("aria-label", themeLabels[mode] + " — clique para alternar");
           }
           if (persist) {
             try {
@@ -1652,7 +1666,13 @@
           }
         }
 
-        applyThemeMode(themeModes[currentThemeIndex], false);
+        function syncThemeFromStorage() {
+          var mode = readStoredThemeMode();
+          currentThemeIndex = themeModes.indexOf(mode);
+          applyThemeMode(mode, false);
+        }
+
+        syncThemeFromStorage();
 
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
@@ -1660,6 +1680,14 @@
             applyThemeMode(themeModes[currentThemeIndex], true);
           });
         }
+
+        window.addEventListener("storage", function (e) {
+          if (e.key === themeStorageKey || e.key === null) {
+            syncThemeFromStorage();
+          }
+        });
+
+        window.addEventListener("pageshow", syncThemeFromStorage);
 
         function copyText(text) {
           if (navigator.clipboard && window.isSecureContext) {
