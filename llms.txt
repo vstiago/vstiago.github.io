@@ -50,6 +50,7 @@ All published servers run locally over `stdio` (`readOnlyHint=True`) with zero A
 
 ## Developer Tools & Historical Archive
 
+- [ecobr-kit](https://github.com/vstiago/ecobr-kit): Shared frontend library, design tokens, PWA/Service Worker runtime, BigInt exact math/comparison helpers, SVG QR generator, 1080×1080 PNG share cards, strict CSP/Zero-CDN audit (`ecobr_kit.audit`), HTML5 subpage builder (`ecobr_kit.web_builder`), and CLI (`ecobr-kit sync-web`) consumed via vendored snapshots across `direitos-br`, `mei-br`, `estudante-br`, `atlas-risco-br`, and the central hub (`v0.1.0`, MIT).
 - [vice](https://github.com/vstiago/vice): Local-first, Python 3.11+ stdlib-only Compiler Explorer for Vim and Neovim (`v0.3.0`, MIT). Supports C/C++ (GCC/Clang/MSVC), LLVM IR/MCA, WebAssembly, Python bytecode/AST, SQLite VDBE, Java, Rust, Zig, and Go, with a local stdio MCP server (`python -m vice_core mcp` / `vice mcp`, 6 tools: `compile_code`, `compare_compilers`, `compare_implementations`, `analyze_performance`, `explain_opcode`, `list_compilers`). Not published on PyPI.
 - [cs-pokedex](https://vstiago.github.io/cs-pokedex/): 100% static browser archive recreating the 2002–2009 Delphi CaracaSoft PokéDex (386 Generation Advance Pokémon, 355 moves, 77 abilities, 401 sprites). Source: https://github.com/vstiago/cs-pokedex.
 
