@@ -16,6 +16,10 @@ permissions:
   pull-requests: write
   issues: write
 
+concurrency:
+  group: sync-ecosystem-metadata
+  cancel-in-progress: false
+
 jobs:
   sync-metadata:
     runs-on: ubuntu-latest
@@ -79,28 +83,28 @@ jobs:
           git push --force-with-lease -u origin "$BRANCH"
 
           BODY=$(python3 - <<'PY'
-import json
-import pathlib
+          import json
+          import pathlib
 
-report = json.loads(pathlib.Path("/tmp/sync_report.json").read_text(encoding="utf-8"))
-applied = (report.get("applied") or {}).get("updates_applied", [])
-lines = [
-    "Sincronização automática de metadados upstream (ECO-WBS 4.3).",
-    "",
-    "## Alterações aplicadas",
-]
-if applied:
-    lines.extend(f"- {item}" for item in applied)
-else:
-    lines.append("- Sem lista detalhada.")
-kit = (report.get("applied") or {}).get("ecobr_kit_update_available")
-if kit:
-    lines.extend([
-        "",
-        f"> Aviso: nova versão do ecobr-kit disponível (v{kit['latest']}; pino atual v{kit['current']}).",
-    ])
-print("\n".join(lines))
-PY
+          report = json.loads(pathlib.Path("/tmp/sync_report.json").read_text(encoding="utf-8"))
+          applied = (report.get("applied") or {}).get("updates_applied", [])
+          lines = [
+              "Sincronização automática de metadados upstream (ECO-WBS 4.3).",
+              "",
+              "## Alterações aplicadas",
+          ]
+          if applied:
+              lines.extend(f"- {item}" for item in applied)
+          else:
+              lines.append("- Sem lista detalhada.")
+          kit = (report.get("applied") or {}).get("ecobr_kit_update_available")
+          if kit:
+              lines.extend([
+                  "",
+                  f"> Aviso: nova versão do ecobr-kit disponível (v{kit['latest']}; pino atual v{kit['current']}).",
+              ])
+          print("\n".join(lines))
+          PY
           )
 
           PR_NUM=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number' || true)
@@ -141,11 +145,11 @@ PY
 
           git -C /tmp/profile-repo config user.name "github-actions[bot]"
           git -C /tmp/profile-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/profile-repo fetch origin "+refs/heads/chore/sync-profile-metadata:refs/remotes/origin/chore/sync-profile-metadata" 2>/dev/null || true
+          git -C /tmp/profile-repo -c credential.helper='!gh auth git-credential' fetch origin "+refs/heads/chore/sync-profile-metadata:refs/remotes/origin/chore/sync-profile-metadata" 2>/dev/null || true
           git -C /tmp/profile-repo checkout -B chore/sync-profile-metadata
           git -C /tmp/profile-repo add README.md
           git -C /tmp/profile-repo commit -m "chore(profile): sync ecosystem metadata versions"
-          git -C /tmp/profile-repo push --force-with-lease -u origin chore/sync-profile-metadata
+          git -C /tmp/profile-repo -c credential.helper='!gh auth git-credential' push --force-with-lease -u origin chore/sync-profile-metadata
 
           PR_NUM=$(gh -R vstiago/vstiago pr list --head chore/sync-profile-metadata --state open --json number -q '.[0].number' || true)
           if [ -z "$PR_NUM" ]; then
@@ -164,48 +168,62 @@ PY
         run: |
           ISSUE_TITLE="[sync] Atualizações pendentes no ecossistema"
           STATUS_JSON=$(python3 - <<'PY'
-import json
-import os
-import pathlib
+          import json
+          import os
+          import pathlib
 
-report = json.loads(pathlib.Path("/tmp/sync_report.json").read_text(encoding="utf-8"))
-kit = (report.get("drift") or {}).get("ecobr_kit_update_available") or (report.get("applied") or {}).get("ecobr_kit_update_available")
-eco_lag = (report.get("drift") or {}).get("ecosystem_json_lag") or (report.get("applied") or {}).get("ecosystem_json_lag") or {}
-profile_drifts = report.get("profile_readme_drifts") or []
-profile_err = report.get("profile_readme_error")
-has_profile_token = bool(os.environ.get("PROFILE_SYNC_TOKEN"))
+          report = json.loads(pathlib.Path("/tmp/sync_report.json").read_text(encoding="utf-8"))
+          kit = (report.get("drift") or {}).get("ecobr_kit_update_available") or (report.get("applied") or {}).get("ecobr_kit_update_available")
+          eco_lag = (report.get("drift") or {}).get("ecosystem_json_lag") or (report.get("applied") or {}).get("ecosystem_json_lag") or {}
+          live_errors = (report.get("live") or {}).get("errors") or {}
+          profile_drifts = report.get("profile_readme_drifts") or []
+          profile_err = report.get("profile_readme_error")
+          has_profile_token = bool(os.environ.get("PROFILE_SYNC_TOKEN"))
 
-sections = []
-if kit:
-    cur = kit.get("current") or kit.get("local")
-    lat = kit.get("latest") or kit.get("live")
-    sections.append(
-        "### Atualização manual do ecobr-kit\n"
-        f"- Pino atual: `v{cur}`\n"
-        f"- Última release: `v{lat}`\n"
-        "- Ação: executar `ecobr-kit sync-web --dest vendor/ecobr --profile hub` e atualizar `.github/workflows/ci.yml`."
-    )
-if eco_lag:
-    lag_lines = "\n".join(
-        f"- `{pkg}`: vendored `ecosystem.json` em `{vals['vendored']}` vs upstream `{vals['live']}`"
-        for pkg, vals in sorted(eco_lag.items())
-    )
-    sections.append(
-        "### Atualização recomendada em `ecobr-kit` (`ecosystem.json`)\n"
-        f"{lag_lines}\n"
-        "- Ação: atualizar as versões em `vstiago/ecobr-kit` na próxima release e sincronizar `vendor/ecobr`."
-    )
-if profile_drifts and not has_profile_token:
-    items = "\n".join(f"- {d}" for d in profile_drifts)
-    sections.append(f"### Drift em vstiago/vstiago README.md (PROFILE_SYNC_TOKEN ausente)\n{items}")
-elif profile_err:
-    sections.append(f"### Aviso na verificação do perfil vstiago/vstiago\n- {profile_err}")
+          sections = []
+          if kit:
+              cur = kit.get("current") or kit.get("local")
+              lat = kit.get("latest") or kit.get("live")
+              sections.append(
+                  "### Atualização manual do ecobr-kit\n"
+                  f"- Pino atual: `v{cur}`\n"
+                  f"- Última release: `v{lat}`\n"
+                  "- Ação: executar `ecobr-kit sync-web --dest vendor/ecobr --profile hub` e atualizar `.github/workflows/ci.yml`."
+              )
+          if eco_lag:
+              lag_lines = "\n".join(
+                  f"- `{pkg}`: vendored `ecosystem.json` em `{vals['vendored']}` vs upstream `{vals['live']}`"
+                  for pkg, vals in sorted(eco_lag.items())
+              )
+              sections.append(
+                  "### Atualização recomendada em `ecobr-kit` (`ecosystem.json`)\n"
+                  f"{lag_lines}\n"
+                  "- Ação: atualizar as versões em `vstiago/ecobr-kit` na próxima release e sincronizar `vendor/ecobr`."
+              )
+          if profile_drifts and not has_profile_token:
+              items = "\n".join(f"- {d}" for d in profile_drifts)
+              sections.append(f"### Drift em vstiago/vstiago README.md (PROFILE_SYNC_TOKEN ausente)\n{items}")
+          elif profile_err:
+              sections.append(f"### Aviso na verificação do perfil vstiago/vstiago\n- {profile_err}")
+          if live_errors:
+              err_lines = "\n".join(f"- `{src}`: {msg}" for src, msg in sorted(live_errors.items()))
+              sections.append(f"### Erros transitórios na consulta upstream\n{err_lines}")
 
-print(json.dumps({"pending": bool(sections), "body": "\n\n".join(sections)}, ensure_ascii=False))
-PY
+          print(
+              json.dumps(
+                  {
+                      "pending": bool(sections),
+                      "has_live_errors": bool(live_errors),
+                      "body": "\n\n".join(sections),
+                  },
+                  ensure_ascii=False,
+              )
+          )
+          PY
           )
 
           PENDING=$(python3 -c 'import json, sys; print("true" if json.loads(sys.argv[1])["pending"] else "false")' "$STATUS_JSON")
+          HAS_LIVE_ERRORS=$(python3 -c 'import json, sys; print("true" if json.loads(sys.argv[1])["has_live_errors"] else "false")' "$STATUS_JSON")
           EXISTING_NUM=$(gh issue list --state open --limit 50 --json number,title | python3 -c 'import json, sys; title = sys.argv[1]; matches = [str(i["number"]) for i in json.load(sys.stdin) if i["title"] == title]; print(matches[0] if matches else "")' "$ISSUE_TITLE" || true)
 
           if [ "$PENDING" = "true" ]; then
@@ -215,6 +233,6 @@ PY
             else
               gh issue create --title "$ISSUE_TITLE" --body "$BODY"
             fi
-          elif [ -n "$EXISTING_NUM" ]; then
+          elif [ -n "$EXISTING_NUM" ] && [ "$HAS_LIVE_ERRORS" = "false" ]; then
             gh issue close "$EXISTING_NUM" --comment "Todas as pendências de sincronização foram resolvidas."
           fi

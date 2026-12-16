@@ -138,10 +138,14 @@ def fetch_live_metadata(
             meta.errors[f"github:{repo}"] = str(exc)
             continue
 
-        tags_url = f"https://api.github.com/repos/{repo}/tags?per_page=10"
+        tags_url = f"https://api.github.com/repos/{repo}/tags?per_page=30"
         try:
             tags_payload = _read_json(tags_url, headers=gh_headers, timeout=timeout)
-            tags = [str(item.get("name", "")).strip() for item in tags_payload if item.get("name")]
+            tags = [
+                str(item.get("name", "")).strip()
+                for item in tags_payload
+                if re.fullmatch(r"v?\d+\.\d+\.\d+", str(item.get("name", "")).strip())
+            ]
             if tags:
                 best = max(tags, key=semver_key)
                 meta.github_tags[key] = _normalize_version(best)
@@ -156,7 +160,9 @@ def fetch_live_metadata(
         snapshots = [
             str(rel.get("tag_name", "")).strip()
             for rel in releases
-            if _DATA_SNAPSHOT_RE.fullmatch(str(rel.get("tag_name", "")).strip())
+            if not rel.get("draft")
+            and not rel.get("prerelease")
+            and _DATA_SNAPSHOT_RE.fullmatch(str(rel.get("tag_name", "")).strip())
         ]
         if snapshots:
             meta.atlas_data_snapshot = max(snapshots, key=semver_key)
@@ -177,6 +183,17 @@ def get_ci_kit_tag(root: Path) -> str | None:
         return None
     match = _CI_KIT_PIN_RE.search(ci_path.read_text(encoding="utf-8"))
     return match.group(2) if match else None
+
+
+def _find_all_html_article_spans(text: str, marker: str) -> list[tuple[int, int]]:
+    """Locate all <article> blocks matching marker (falling back to single heuristic span)."""
+    marker_re = re.compile(rf"\b{re.escape(marker)}\b")
+    article_re = re.compile(r"<article\b[^>]*>.*?</article>", re.DOTALL)
+    spans = [match.span() for match in article_re.finditer(text) if marker_re.search(match.group(0))]
+    if spans:
+        return spans
+    fallback = _find_html_card_span(text, marker)
+    return [fallback] if fallback is not None else []
 
 
 def _find_html_card_span(text: str, marker: str) -> tuple[int, int] | None:
@@ -220,6 +237,26 @@ def _replace_in_html_card(
     if count == 0 or new_chunk == chunk:
         return text, False
     return text[:start] + new_chunk + text[end:], True
+
+
+def _replace_in_all_html_cards(
+    text: str,
+    marker: str,
+    pattern: re.Pattern[str],
+    replacement: str,
+) -> tuple[str, bool]:
+    spans = _find_all_html_article_spans(text, marker)
+    if not spans:
+        return text, False
+    updated = text
+    any_hit = False
+    for start, end in reversed(spans):
+        chunk = updated[start:end]
+        new_chunk, count = pattern.subn(replacement, chunk)
+        if count > 0 and new_chunk != chunk:
+            updated = updated[:start] + new_chunk + updated[end:]
+            any_hit = True
+    return updated, any_hit
 
 
 def _find_all_llms_block_spans(text: str, marker: str) -> list[tuple[int, int]]:
@@ -341,7 +378,7 @@ def check_local_hub_parity(root: Path) -> list[str]:
             continue
         chunk = index_text[span[0] : span[1]]
         matches = [int(m.group(1).replace(".", "")) for m in re.finditer(regex, chunk)]
-        if expected_count not in matches:
+        if not matches or any(val != expected_count for val in matches):
             errors.append(
                 f"index.html divergente para {marker}: esperado {expected_count} "
                 f"(ou {_format_pt_int(expected_count)}), encontrado {matches or 'nenhum'}."
@@ -352,6 +389,7 @@ def check_local_hub_parity(root: Path) -> list[str]:
         ("direitos", "direitos-br", r"(\d+)\s+módulos\s+web\b"),
         ("mei", "mei-br", r"(\d+)\s+ferramentas\s+web\b"),
         ("estudante", "estudante-br", r"(\d+)\s+módulos\s+PWA\s+offline\b"),
+        ("atlas", "atlas-risco-br", r"(\d[\d.]*)\s+municípios\b"),
     )
     for site_id, marker, mod_regex in dev_checks:
         site = sites.get(site_id)
@@ -364,7 +402,7 @@ def check_local_hub_parity(root: Path) -> list[str]:
             continue
         chunk = dev_text[span[0] : span[1]]
         m = re.search(mod_regex, chunk)
-        if not m or int(m.group(1)) != expected_count:
+        if not m or int(m.group(1).replace(".", "")) != expected_count:
             found = m.group(1) if m else "nenhum"
             errors.append(
                 f"dev/index.html contagem web divergente para {marker}: esperado {expected_count}, encontrado {found}."
@@ -422,58 +460,83 @@ def check_local_hub_parity(root: Path) -> list[str]:
                     f"llms.txt não referencia contagem {expected_mods} para {pkg_name}."
                 )
 
-    # 3. ecobr-kit pin parity across ci.yml, dev/index.html, llms.txt
+    # 3. ecobr-kit pin parity across ci.yml, all dev/index.html articles, and llms.txt
     if ci_kit_tag is None:
         errors.append(".github/workflows/ci.yml não contém pino ecobr-kit.git@vX.Y.Z.")
     else:
         expected_kit = _normalize_version(ci_kit_tag)
-        kit_dev_span = _find_html_card_span(dev_text, "ecobr-kit")
-        if kit_dev_span is None:
+        kit_dev_spans = _find_all_html_article_spans(dev_text, "ecobr-kit")
+        if not kit_dev_spans:
             errors.append("dev/index.html não contém bloco para ecobr-kit.")
         else:
-            kit_chunk = dev_text[kit_dev_span[0] : kit_dev_span[1]]
-            tag_m = re.search(r"\bTag\s+v?(\d+\.\d+\.\d+)\b", kit_chunk)
-            at_m = re.search(r"@v?(\d+\.\d+\.\d+)\b", kit_chunk)
-            if not tag_m or _normalize_version(tag_m.group(1)) != expected_kit:
+            kit_chunks = [dev_text[s[0] : s[1]] for s in kit_dev_spans]
+            tag_matches = [m for chunk in kit_chunks for m in re.finditer(r"\bTag\s+v?(\d+\.\d+\.\d+)\b", chunk)]
+            at_matches = [m for chunk in kit_chunks for m in re.finditer(r"@v?(\d+\.\d+\.\d+)\b", chunk)]
+            if not tag_matches or any(_normalize_version(m.group(1)) != expected_kit for m in tag_matches):
+                found_tags = ", ".join(m.group(0) for m in tag_matches) if tag_matches else "nenhum"
                 errors.append(
-                    f"dev/index.html Tag ecobr-kit divergente: esperado v{expected_kit}, encontrado {tag_m.group(0) if tag_m else 'nenhum'}."
+                    f"dev/index.html Tag ecobr-kit divergente: esperado v{expected_kit}, encontrado {found_tags}."
                 )
-            if at_m and _normalize_version(at_m.group(1)) != expected_kit:
+            if not at_matches or any(_normalize_version(m.group(1)) != expected_kit for m in at_matches):
+                found_at = ", ".join(m.group(0) for m in at_matches) if at_matches else "nenhum"
                 errors.append(
-                    f"dev/index.html @tag ecobr-kit divergente: esperado @{ci_kit_tag}, encontrado {at_m.group(0)}."
+                    f"dev/index.html @tag ecobr-kit divergente: esperado @{ci_kit_tag}, encontrado {found_at}."
                 )
 
-        kit_llms_span = _find_llms_block_span(llms_text, "ecobr-kit")
-        if kit_llms_span is None:
+        kit_llms_spans = _find_all_llms_block_spans(llms_text, "ecobr-kit")
+        if not kit_llms_spans:
             errors.append("llms.txt não contém referência a ecobr-kit.")
         else:
-            kit_llms_chunk = llms_text[kit_llms_span[0] : kit_llms_span[1]]
-            ver_m = re.search(r"\bv?(\d+\.\d+\.\d+)\b", kit_llms_chunk)
-            if not ver_m or _normalize_version(ver_m.group(1)) != expected_kit:
+            kit_llms_chunks = [llms_text[s[0] : s[1]] for s in kit_llms_spans]
+            ver_matches = [m for chunk in kit_llms_chunks for m in re.finditer(r"\bv?(\d+\.\d+\.\d+)\b", chunk)]
+            if not ver_matches or any(_normalize_version(m.group(1)) != expected_kit for m in ver_matches):
+                found_v = ", ".join(m.group(0) for m in ver_matches) if ver_matches else "nenhum"
                 errors.append(
-                    f"llms.txt ecobr-kit divergente: esperado v{expected_kit}, encontrado {ver_m.group(0) if ver_m else 'nenhum'}."
+                    f"llms.txt ecobr-kit divergente: esperado v{expected_kit}, encontrado {found_v}."
                 )
 
-    # 4. Data snapshot & vice parity between dev/index.html and llms.txt
-    atlas_dev_span = _find_html_card_span(dev_text, "atlas-risco-br")
-    atlas_llms_span = _find_llms_block_span(llms_text, "atlas-risco-br")
-    if atlas_dev_span and atlas_llms_span:
-        dev_snap = _DATA_SNAPSHOT_RE.search(dev_text[atlas_dev_span[0] : atlas_dev_span[1]])
-        llms_snap = _DATA_SNAPSHOT_RE.search(llms_text[atlas_llms_span[0] : atlas_llms_span[1]])
-        if dev_snap and llms_snap and dev_snap.group(0) != llms_snap.group(0):
-            errors.append(
-                f"Snapshot atlas-risco-br divergente entre dev/index.html ({dev_snap.group(0)}) e llms.txt ({llms_snap.group(0)})."
-            )
+    # 4. Data snapshot & vice parity between all dev/index.html and llms.txt blocks
+    atlas_dev_spans = _find_all_html_article_spans(dev_text, "atlas-risco-br")
+    atlas_llms_spans = _find_all_llms_block_spans(llms_text, "atlas-risco-br")
+    dev_snaps = [
+        m.group(0)
+        for s in atlas_dev_spans
+        for m in _DATA_SNAPSHOT_RE.finditer(dev_text[s[0] : s[1]])
+    ]
+    llms_snaps = [
+        m.group(0)
+        for s in atlas_llms_spans
+        for m in _DATA_SNAPSHOT_RE.finditer(llms_text[s[0] : s[1]])
+    ]
+    if not dev_snaps:
+        errors.append("dev/index.html não contém snapshot data-vYYYY.MM.DD para atlas-risco-br.")
+    if not llms_snaps:
+        errors.append("llms.txt não contém snapshot data-vYYYY.MM.DD para atlas-risco-br.")
+    if dev_snaps and llms_snaps and (len(set(dev_snaps)) != 1 or len(set(llms_snaps)) != 1 or dev_snaps[0] != llms_snaps[0]):
+        errors.append(
+            f"Snapshot atlas-risco-br divergente entre dev/index.html ({dev_snaps}) e llms.txt ({llms_snaps})."
+        )
 
-    vice_dev_span = _find_html_card_span(dev_text, "vice")
-    vice_llms_span = _find_llms_block_span(llms_text, "vice")
-    if vice_dev_span and vice_llms_span:
-        dev_vice = re.search(r"\bTag\s+v?(\d+\.\d+\.\d+)\b", dev_text[vice_dev_span[0] : vice_dev_span[1]])
-        llms_vice = re.search(r"\bv?(\d+\.\d+\.\d+)\b", llms_text[vice_llms_span[0] : vice_llms_span[1]])
-        if dev_vice and llms_vice and _normalize_version(dev_vice.group(1)) != _normalize_version(llms_vice.group(1)):
-            errors.append(
-                f"Versão vice divergente entre dev/index.html ({dev_vice.group(1)}) e llms.txt ({llms_vice.group(1)})."
-            )
+    vice_dev_spans = _find_all_html_article_spans(dev_text, "vice")
+    vice_llms_spans = _find_all_llms_block_spans(llms_text, "vice")
+    dev_vices = [
+        _normalize_version(m.group(1))
+        for s in vice_dev_spans
+        for m in re.finditer(r"\bTag\s+v?(\d+\.\d+\.\d+)\b", dev_text[s[0] : s[1]])
+    ]
+    llms_vices = [
+        _normalize_version(m.group(1))
+        for s in vice_llms_spans
+        for m in re.finditer(r"\bv?(\d+\.\d+\.\d+)\b", llms_text[s[0] : s[1]])
+    ]
+    if not dev_vices:
+        errors.append("dev/index.html não contém Tag vX.Y.Z para vice.")
+    if not llms_vices:
+        errors.append("llms.txt não contém versão vX.Y.Z para vice.")
+    if dev_vices and llms_vices and (len(set(dev_vices)) != 1 or len(set(llms_vices)) != 1 or dev_vices[0] != llms_vices[0]):
+        errors.append(
+            f"Versão vice divergente entre dev/index.html ({dev_vices}) e llms.txt ({llms_vices})."
+        )
 
     return errors
 
@@ -561,6 +624,8 @@ def apply_metadata_updates(
         if not isinstance(site, dict):
             continue
         site_id = site.get("id")
+        if not isinstance(site_id, str):
+            continue
         pkg_name = dict(PYPI_PACKAGES).get(site_id)
         if not pkg_name:
             continue
@@ -650,13 +715,13 @@ def apply_metadata_updates(
                 changed_files.add(".github/workflows/ci.yml")
                 updates_applied.append(f".github/workflows/ci.yml:ecobr-kit -> v{live_kit}")
 
-            dev_text, dev_kit_tag_hit = _replace_in_html_card(
+            dev_text, dev_kit_tag_hit = _replace_in_all_html_cards(
                 dev_text,
                 "ecobr-kit",
                 re.compile(r"\bTag\s+v?\d+\.\d+\.\d+\b"),
                 f"Tag v{live_kit}",
             )
-            dev_text, dev_kit_at_hit = _replace_in_html_card(
+            dev_text, dev_kit_at_hit = _replace_in_all_html_cards(
                 dev_text,
                 "ecobr-kit",
                 re.compile(r"@v?\d+\.\d+\.\d+\b"),
@@ -729,6 +794,10 @@ def _expected_profile_versions(
     return expected
 
 
+_PROFILE_PYPI_RE = re.compile(r"(\bPyPI\s+`?v?)(\d+\.\d+\.\d+)(`?)")
+_PROFILE_PAREN_VER_RE = re.compile(r"(\(`?v)(\d+\.\d+\.\d+)(`?(?=\s*·|\)))")
+
+
 def check_profile_readme(readme_text: str, expected: dict[str, str]) -> list[str]:
     """Return human-readable drift messages for a vstiago/vstiago profile README."""
     drifts: list[str] = []
@@ -740,12 +809,12 @@ def check_profile_readme(readme_text: str, expected: dict[str, str]) -> list[str
             target = expected.get(repo)
             if not target or not re.search(rf"\b{re.escape(repo)}\b", line):
                 continue
-            for m in re.finditer(r"\bPyPI\s+v?(\d+\.\d+\.\d+)\b", line):
-                if _normalize_version(m.group(1)) != target:
-                    drifts.append(f"L{line_no} ({repo}): PyPI {m.group(1)} != {target}")
-            for m in re.finditer(r"\(v(\d+\.\d+\.\d+)\)", line):
-                if _normalize_version(m.group(1)) != target:
-                    drifts.append(f"L{line_no} ({repo}): (v{m.group(1)}) != (v{target})")
+            for m in _PROFILE_PYPI_RE.finditer(line):
+                if _normalize_version(m.group(2)) != target:
+                    drifts.append(f"L{line_no} ({repo}): PyPI {m.group(2)} != {target}")
+            for m in _PROFILE_PAREN_VER_RE.finditer(line):
+                if _normalize_version(m.group(2)) != target:
+                    drifts.append(f"L{line_no} ({repo}): (v{m.group(2)}) != (v{target})")
 
         snap_target = expected.get("atlas_data_snapshot")
         if snap_target and re.search(r"\batlas-risco-br\b", line):
@@ -771,8 +840,8 @@ def apply_profile_readme_updates(
             target = expected.get(repo)
             if not target or not re.search(rf"\b{re.escape(repo)}\b", new_line):
                 continue
-            new_line = re.sub(r"\bPyPI\s+v?\d+\.\d+\.\d+\b", f"PyPI {target}", new_line)
-            new_line = re.sub(r"\(v\d+\.\d+\.\d+\)", f"(v{target})", new_line)
+            new_line = _PROFILE_PYPI_RE.sub(rf"\g<1>{target}\g<3>", new_line)
+            new_line = _PROFILE_PAREN_VER_RE.sub(rf"\g<1>{target}\g<3>", new_line)
 
         snap_target = expected.get("atlas_data_snapshot")
         if snap_target and re.search(r"\batlas-risco-br\b", new_line):
@@ -786,10 +855,16 @@ def apply_profile_readme_updates(
 
 
 def _fetch_remote_profile_readme(github_token: str | None, timeout: float = 15.0) -> str:
-    url = "https://raw.githubusercontent.com/vstiago/vstiago/main/README.md"
+    url = "https://api.github.com/repos/vstiago/vstiago/contents/README.md"
     if not url.startswith("https://"):
         raise ValueError(f"Unsupported non-HTTPS URL: {url}")
-    req = urllib.request.Request(url, headers=_github_headers(github_token))
+    headers = {
+        "Accept": "application/vnd.github.raw+json",
+        "User-Agent": "vstiago-hub-sync-metadata",
+    }
+    if github_token:
+        headers["Authorization"] = f"Bearer {github_token}"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         charset = resp.headers.get_content_charset() or "utf-8"
         return resp.read().decode(charset)
@@ -910,8 +985,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if local_errors:
         return 1
+    if live and live.errors and not (live.pypi_versions or live.github_tags or live.atlas_data_snapshot):
+        return 2
     if args.check:
-        if live and live.errors and not (live.pypi_versions or live.github_tags):
+        if live and live.errors:
             return 2
         if args.remote and (
             drift_report.get("pypi_drift")
