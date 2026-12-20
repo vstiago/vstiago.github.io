@@ -379,7 +379,8 @@ console.log(JSON.stringify({ ok: true }));
                     errors.append("Autoteste sync_metadata perdeu paridade após bump_kit=True.")
 
                 dev_after_kit = (tmp_root / "dev" / "index.html").read_text(encoding="utf-8")
-                if "@v9.9.9" not in dev_after_kit or "@v0.1.3" in dev_after_kit:
+                old_kit_tag = sync_mod.get_ci_kit_tag(ROOT)
+                if "@v9.9.9" not in dev_after_kit or (old_kit_tag and f"@{old_kit_tag}" in dev_after_kit):
                     errors.append("Autoteste sync_metadata não atualizou todos os artigos ecobr-kit (@v9.9.9) em dev/index.html.")
                 llms_after_kit = (tmp_root / "llms.txt").read_text(encoding="utf-8")
                 if "`v9.9.9`" not in llms_after_kit:

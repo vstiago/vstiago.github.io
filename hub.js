@@ -1,4 +1,9 @@
-import { createCommandPalette, normalizeSearchText, renderEcoMicroBar } from "./vendor/ecobr/eco-shell.js";
+import {
+  bindHubSearchShortcuts,
+  createCommandPalette,
+  normalizeSearchText,
+  renderEcoMicroBar,
+} from "./vendor/ecobr/eco-shell.js";
 import { initEcoPrefs } from "./vendor/ecobr/prefs.js";
 
 const PORTAL_LABELS = {
@@ -138,7 +143,7 @@ async function hydrateFromEcosystemRegistry() {
     renderEcoMicroBar(hostEl, {
       currentSiteId: "portal",
       registry,
-      includeDevLink: false,
+      includeDevLink: true,
       utilsEl,
     });
     const footerNav = document.getElementById("eco-footer-sites");
@@ -154,6 +159,10 @@ async function hydrateFromEcosystemRegistry() {
           }
           return a;
         });
+      const devLink = document.createElement("a");
+      devLink.href = registry.devHubUrl || "https://vstiago.github.io/dev/";
+      devLink.textContent = "Dev & MCP";
+      links.push(devLink);
       if (links.length > 0) footerNav.replaceChildren(...links);
     }
   } catch {
@@ -373,16 +382,13 @@ if (searchInput) {
   });
 }
 
-if (clearSearchBtn) {
-  clearSearchBtn.addEventListener("click", () => {
+bindHubSearchShortcuts(searchInput, {
+  clearBtn: clearSearchBtn,
+  onClear: () => {
     showAllUnified = false;
-    if (searchInput) {
-      searchInput.value = "";
-      searchInput.focus();
-    }
     applyFilters();
-  });
-}
+  },
+});
 
 if (resetFiltersBtn) {
   resetFiltersBtn.addEventListener("click", () => {

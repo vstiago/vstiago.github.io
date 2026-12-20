@@ -135,7 +135,7 @@
   <body>
     <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
 
-    <header class="site-header">
+    <header class="site-header eco-site-header">
       <div id="eco-microbar-host" class="eco-microbar no-print">
         <div class="eco-microbar-inner">
           <nav class="eco-microbar-nav" aria-label="Portais do Ecossistema Aberto BR">
@@ -144,6 +144,7 @@
             <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; ME</a>
             <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudante</a>
             <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
+            <a class="eco-pill" href="https://vstiago.github.io/dev/" aria-current="page">Dev &amp; MCP</a>
           </nav>
           <div id="eco-microbar-utils" class="eco-microbar-utils">
             <button type="button" class="eco-util-btn" id="btn-font-dec" aria-label="Diminuir tamanho da letra" title="Diminuir fonte">A−</button>
@@ -155,18 +156,20 @@
       </div>
       <div class="wrap">
         <div class="header-top">
-          <div>
-            <p class="brand-kicker">vstiago · Hub Técnico &amp; MCP (MIT)</p>
-            <h1 class="brand-title">Ecossistema Aberto BR — Devs &amp; IA</h1>
-            <p class="brand-sub">
-              Pacotes Python, CLIs, motores offline em <code>Decimal</code>/<code>BigInt</code>,
-              kit compartilhado <code>ecobr-kit</code>, dados GeoParquet e servidores
-              <strong>MCP</strong> somente-leitura e sem dados pessoais para assistentes de IA e pesquisadores.
-            </p>
+          <div class="header-brand">
+            <img class="brand-mark eco-brand-mark" src="../icons/icon.svg" alt="" width="44" height="44" />
+            <div class="header-copy">
+              <p class="brand-kicker">vstiago · Hub Técnico &amp; MCP (MIT)</p>
+              <h1 class="brand-title">Ecossistema Aberto BR — Devs &amp; IA</h1>
+              <p class="brand-sub">
+                Pacotes Python, CLIs, motores offline em <code>Decimal</code>/<code>BigInt</code>,
+                kit compartilhado <code>ecobr-kit</code>, dados GeoParquet e servidores
+                <strong>MCP</strong> somente-leitura e sem dados pessoais para assistentes de IA e pesquisadores.
+              </p>
+            </div>
           </div>
           <nav class="header-nav" aria-label="Navegação principal">
             <a class="btn btn-sm" href="../">← Área do Cidadão</a>
-            <span class="audience-pill" aria-current="page">Para Devs &amp; IA</span>
             <a class="btn btn-sm" href="#mcp-setup">Configurar MCP</a>
             <a class="btn btn-sm" href="../llms.txt">llms.txt</a>
             <a
@@ -206,6 +209,17 @@
         </div>
 
         <div class="toolbar">
+          <div class="search-box">
+            <label for="project-search" class="sr-only">Buscar projeto ou tema</label>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Filtrar (ex.: CLT, CNAE, ecobr-kit, SISU)…"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-sm" id="clear-search" hidden>Limpar</button>
+          </div>
+
           <div class="filter-group" role="group" aria-label="Filtrar por categoria">
             <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
               Todos <span class="filter-count" data-count-for="all">7</span>
@@ -225,17 +239,6 @@
             <button type="button" class="filter-chip" data-filter="dev" aria-pressed="false">
               Dev &amp; Arquivo <span class="filter-count" data-count-for="dev">3</span>
             </button>
-          </div>
-
-          <div class="search-box">
-            <label for="project-search" class="sr-only">Buscar projeto ou tema</label>
-            <input
-              id="project-search"
-              type="search"
-              placeholder="Filtrar (ex.: CLT, CNAE, ecobr-kit, SISU)…"
-              autocomplete="off"
-            />
-            <button type="button" class="btn btn-sm" id="clear-search" hidden>Limpar</button>
           </div>
         </div>
 
@@ -259,7 +262,7 @@
                 moradia, consumidor, SUS, bancos e acesso à justiça sem pedir CPF ou NIS.
               </p>
               <p class="card-meta">
-                46 módulos web (103 presets) · 55+2 tools MCP em 7 domínios · tabelas TOML
+                46 ferramentas web (103 presets) · 55+2 tools MCP em 7 domínios · tabelas TOML
                 2026-01, 2026-10 e 2027-01
               </p>
               <div class="badges-row" aria-label="Atributos do projeto direitos-br">
@@ -422,7 +425,7 @@
                 Educação Básica (IDEB/AEE), Material Escolar, Estágio, Aprendiz e Meia-Entrada.
               </p>
               <p class="card-meta">
-                16 módulos PWA offline · 24 tools MCP + 5 resources + 7 prompts + WebMCP · SISU,
+                16 ferramentas PWA offline · 24 tools MCP + 5 resources + 7 prompts + WebMCP · SISU,
                 CNCT (17.461 ofertas) e 181.065 escolas IDEB · TOML 2026-12 e 2027-01
               </p>
               <div class="badges-row" aria-label="Atributos do projeto estudante-br">
@@ -469,7 +472,7 @@
                   <span class="card-cat">Infraestrutura Web &amp; Auditoria</span>
                   <h3 class="card-title">ecobr-kit</h3>
                 </div>
-                <span class="badge badge-green badge-mono">Tag v0.1.3</span>
+                <span class="badge badge-green badge-mono">Tag v0.2.0</span>
               </div>
               <p class="card-summary">
                 Biblioteca compartilhada do Ecossistema Aberto BR com UI tokens, PWA Service Worker,
@@ -736,7 +739,7 @@
           <article class="pillar">
             <h3>Kit Compartilhado (<code>ecobr-kit</code>)</h3>
             <p>
-              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.1.3</code>)
+              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.2.0</code>)
               sincroniza ativos estáticos sem CDN (<code>tokens.css</code>,
               <code>components.css</code>, <code>theme-init.js</code> com chaves unificadas
               <code>ecobr:theme</code>/<code>ecobr:font</code>, <code>prefs.js</code>,
@@ -798,7 +801,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer eco-footer">
       <div class="wrap footer-grid">
         <p class="footer-disclaimer">
           <strong>Aviso informativo e de segurança:</strong> projetos licenciados sob a licença MIT
@@ -821,6 +824,7 @@
           <a href="https://vstiago.github.io/mei-br/">MEI &amp; ME</a>
           <a href="https://vstiago.github.io/estudante-br/">Estudante</a>
           <a href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
+          <a href="https://vstiago.github.io/dev/" aria-current="page">Dev &amp; MCP</a>
         </nav>
       </div>
     </footer>

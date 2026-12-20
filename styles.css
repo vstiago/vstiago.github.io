@@ -66,14 +66,22 @@ a:focus-visible {
 .header-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem 1.25rem;
   padding-top: 0.9rem;
 }
 
-.header-copy {
+.header-brand {
   flex: 1 1 540px;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.header-copy {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -277,9 +285,10 @@ main {
 .search-box {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  flex: 1 1 320px;
-  max-width: 560px;
+  gap: 0.5rem;
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
 }
 
 .search-box input[type="search"] {
@@ -563,17 +572,35 @@ main {
 
 .citizen-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0.75rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--border-hairline);
+}
+
+.citizen-actions .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .citizen-subhint {
   font-size: 0.8rem;
   color: var(--ink-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .citizen-actions {
+    flex-wrap: wrap;
+  }
+
+  .citizen-subhint {
+    text-align: left;
+    white-space: normal;
+  }
 }
 
 .empty-state {

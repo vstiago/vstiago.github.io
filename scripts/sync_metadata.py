@@ -361,9 +361,9 @@ def check_local_hub_parity(root: Path) -> list[str]:
 
     # 1. Citizen Hub (index.html): module counts
     citizen_checks: tuple[tuple[str, str, str], ...] = (
-        ("direitos", "direitos-br", r"(\d[\d.]*)\s+calculadoras\b"),
+        ("direitos", "direitos-br", r"(\d[\d.]*)\s+ferramentas\b"),
         ("mei", "mei-br", r"(\d[\d.]*)\s+ferramentas\b"),
-        ("estudante", "estudante-br", r"(\d[\d.]*)\s+(?:simuladores|módulos)\b"),
+        ("estudante", "estudante-br", r"(\d[\d.]*)\s+ferramentas\b"),
         ("atlas", "atlas-risco-br", r"(\d[\d.]*)\s+municípios\b"),
     )
     for site_id, marker, regex in citizen_checks:
@@ -386,9 +386,9 @@ def check_local_hub_parity(root: Path) -> list[str]:
 
     # 2. Dev Hub (dev/index.html) & llms.txt: versions, module counts, MCP tools counts
     dev_checks: tuple[tuple[str, str, str], ...] = (
-        ("direitos", "direitos-br", r"(\d+)\s+módulos\s+web\b"),
+        ("direitos", "direitos-br", r"(\d+)\s+ferramentas\s+web\b"),
         ("mei", "mei-br", r"(\d+)\s+ferramentas\s+web\b"),
-        ("estudante", "estudante-br", r"(\d+)\s+módulos\s+PWA\s+offline\b"),
+        ("estudante", "estudante-br", r"(\d+)\s+ferramentas\s+PWA\s+offline\b"),
         ("atlas", "atlas-risco-br", r"(\d[\d.]*)\s+municípios\b"),
     )
     for site_id, marker, mod_regex in dev_checks:
