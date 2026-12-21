@@ -121,6 +121,14 @@ const UNIFIED_TOPICS = [
   { portal: "atlas", title: "Enchentes, Alagamentos e Deslizamentos", url: "https://vstiago.github.io/atlas-risco-br/#alagamento", kw: "mapa alagamento inundacao chuva deslizamento encosta barragem cep bairro" },
   { portal: "atlas", title: "Ondas de Calor, Seca e Queimadas", url: "https://vstiago.github.io/atlas-risco-br/#calor", kw: "ilhas calor tempestade seca queimadas inmet cemaden defesa civil 199 alerta extremo alerta severo 40199 onda de calor" },
   { portal: "atlas", title: "27 Capitais, 5.573 Municípios, Escolas e UBS", url: "https://vstiago.github.io/atlas-risco-br/#cidades", kw: "capitais municipios decretos emergencia postos saude escolas risco 2050" },
+  // saude-br (7)
+  { portal: "saude", title: "Medicamentos: ANVISA, CMED e Preço Máximo", url: "https://vstiago.github.io/saude-br/medicamentos/", kw: "remedio generico cmed pmc pmvg icms anvisa preco maximo farmacia" },
+  { portal: "saude", title: "Unidades SUS Próximas (CNES)", url: "https://vstiago.github.io/saude-br/unidades-sus/", kw: "ubs upa caps ceo posto saude sus cnes odontologia" },
+  { portal: "saude", title: "Farmácia Popular (41 itens gratuitos)", url: "https://vstiago.github.io/saude-br/farmacia-popular/", kw: "farmacia popular gratuidade receita fralda dignidade menstrual procuracao" },
+  { portal: "saude", title: "RENAME e Falta de Medicamento no SUS", url: "https://vstiago.github.io/saude-br/falta-sus/", kw: "rename cbaf ceaf lme alto custo falta remedio ouvsus 136 defensoria" },
+  { portal: "saude", title: "Planos de Saúde (ANS): Reajuste e Prazos", url: "https://vstiago.github.io/saude-br/plano-saude/", kw: "plano saude ans reajuste faixa etaria rn 563 rn 566 rn 623 portabilidade carencia adi 7265 nip" },
+  { portal: "saude", title: "Calendário Nacional de Vacinação (PNI 2026)", url: "https://vstiago.github.io/saude-br/vacinas/", kw: "vacina pni sus calendario infantil gestante idoso adulto ics" },
+  { portal: "saude", title: "Direitos do Paciente (Oncologia 30/60d e Acompanhante)", url: "https://vstiago.github.io/saude-br/direitos-paciente/", kw: "oncologia cancer 30 dias 60 dias acompanhante lei 14737 parto eca idoso lbi" },
 ];
 
 initEcoPrefs({
