@@ -20,13 +20,17 @@ const MCP_SNIPPETS = {
             command: "uvx",
             args: ["mei-br", "serve"],
           },
-          "atlas-risco-br": {
-            command: "uvx",
-            args: ["atlas-risco-br"],
-          },
           "estudante-br": {
             command: "uvx",
             args: ["estudante-br", "serve"],
+          },
+          "saude-br": {
+            command: "uvx",
+            args: ["--from", "git+https://github.com/vstiago/saude-br", "saude-br", "mcp"],
+          },
+          "atlas-risco-br": {
+            command: "uvx",
+            args: ["atlas-risco-br"],
           },
         },
       },
@@ -49,15 +53,20 @@ const MCP_SNIPPETS = {
             command: "uvx",
             args: ["mei-br", "serve"],
           },
-          "atlas-risco-br": {
-            type: "stdio",
-            command: "uvx",
-            args: ["atlas-risco-br"],
-          },
           "estudante-br": {
             type: "stdio",
             command: "uvx",
             args: ["estudante-br", "serve"],
+          },
+          "saude-br": {
+            type: "stdio",
+            command: "uvx",
+            args: ["--from", "git+https://github.com/vstiago/saude-br", "saude-br", "mcp"],
+          },
+          "atlas-risco-br": {
+            type: "stdio",
+            command: "uvx",
+            args: ["atlas-risco-br"],
           },
         },
       },
@@ -78,13 +87,17 @@ const MCP_SNIPPETS = {
             command: "uvx",
             args: ["mei-br", "serve"],
           },
-          "atlas-risco-br": {
-            command: "uvx",
-            args: ["atlas-risco-br"],
-          },
           "estudante-br": {
             command: "uvx",
             args: ["estudante-br", "serve"],
+          },
+          "saude-br": {
+            command: "uvx",
+            args: ["--from", "git+https://github.com/vstiago/saude-br", "saude-br", "mcp"],
+          },
+          "atlas-risco-br": {
+            command: "uvx",
+            args: ["atlas-risco-br"],
           },
         },
       },
@@ -97,8 +110,9 @@ const MCP_SNIPPETS = {
     code: [
       "claude mcp add direitos-br -- uvx direitos-br serve",
       "claude mcp add mei-br -- uvx mei-br serve",
-      "claude mcp add atlas-risco-br -- uvx atlas-risco-br",
       "claude mcp add estudante-br -- uvx estudante-br serve",
+      "claude mcp add saude-br -- uvx --from git+https://github.com/vstiago/saude-br saude-br mcp",
+      "claude mcp add atlas-risco-br -- uvx atlas-risco-br",
     ].join("\n"),
   },
 };
