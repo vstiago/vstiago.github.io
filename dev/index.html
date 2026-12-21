@@ -100,10 +100,10 @@
           },
           {
             "@type": "SoftwareApplication",
-            "name": "atlas-risco-br",
-            "url": "https://vstiago.github.io/atlas-risco-br/",
-            "codeRepository": "https://github.com/vstiago/atlas-risco-br",
-            "applicationCategory": "UtilitiesApplication",
+            "name": "estudante-br",
+            "url": "https://vstiago.github.io/estudante-br/",
+            "codeRepository": "https://github.com/vstiago/estudante-br",
+            "applicationCategory": "EducationalApplication",
             "operatingSystem": "Any",
             "inLanguage": "pt-BR",
             "isAccessibleForFree": true,
@@ -111,10 +111,21 @@
           },
           {
             "@type": "SoftwareApplication",
-            "name": "estudante-br",
-            "url": "https://vstiago.github.io/estudante-br/",
-            "codeRepository": "https://github.com/vstiago/estudante-br",
-            "applicationCategory": "EducationalApplication",
+            "name": "saude-br",
+            "url": "https://vstiago.github.io/saude-br/",
+            "codeRepository": "https://github.com/vstiago/saude-br",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "pt-BR",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "atlas-risco-br",
+            "url": "https://vstiago.github.io/atlas-risco-br/",
+            "codeRepository": "https://github.com/vstiago/atlas-risco-br",
+            "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any",
             "inLanguage": "pt-BR",
             "isAccessibleForFree": true,
@@ -143,8 +154,8 @@
             <a class="eco-pill" href="https://vstiago.github.io/direitos-br/">Direitos</a>
             <a class="eco-pill" href="https://vstiago.github.io/mei-br/">MEI &amp; ME</a>
             <a class="eco-pill" href="https://vstiago.github.io/estudante-br/">Estudante</a>
-            <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
             <a class="eco-pill" href="https://vstiago.github.io/saude-br/">Saúde</a>
+            <a class="eco-pill" href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
             <a class="eco-pill" href="https://vstiago.github.io/dev/" aria-current="page">Dev &amp; MCP</a>
           </nav>
           <div id="eco-microbar-utils" class="eco-microbar-utils">
@@ -185,8 +196,8 @@
 
         <div class="spec-strip">
           <ul class="spec-list">
-            <li><strong>4</strong> web apps Civic Tech ativos</li>
-            <li><strong>4</strong> servidores MCP no PyPI</li>
+            <li><strong>5</strong> web apps Civic Tech ativos</li>
+            <li><strong>5</strong> servidores MCP cívicos</li>
             <li><strong>3</strong> ferramentas Dev &amp; Kit</li>
             <li><strong>0</strong> cookies ou trackers</li>
           </ul>
@@ -205,7 +216,7 @@
         <div class="section-head">
           <h2 id="catalog-heading" class="section-title">Catálogo Técnico &amp; Repositórios</h2>
           <p class="section-note" id="results-status" aria-live="polite">
-            Exibindo 7 projetos do ecossistema
+            Exibindo 8 projetos do ecossistema
           </p>
         </div>
 
@@ -223,10 +234,10 @@
 
           <div class="filter-group" role="group" aria-label="Filtrar por categoria">
             <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
-              Todos <span class="filter-count" data-count-for="all">7</span>
+              Todos <span class="filter-count" data-count-for="all">8</span>
             </button>
             <button type="button" class="filter-chip" data-filter="cidadao" aria-pressed="false">
-              Cidadão &amp; CLT <span class="filter-count" data-count-for="cidadao">2</span>
+              Cidadão &amp; CLT <span class="filter-count" data-count-for="cidadao">3</span>
             </button>
             <button type="button" class="filter-chip" data-filter="mei" aria-pressed="false">
               MEI &amp; Negócios <span class="filter-count" data-count-for="mei">1</span>
@@ -235,7 +246,7 @@
               Dados &amp; Clima <span class="filter-count" data-count-for="dados">1</span>
             </button>
             <button type="button" class="filter-chip" data-filter="mcp" aria-pressed="false">
-              IA / MCP <span class="filter-count" data-count-for="mcp">5</span>
+              IA / MCP <span class="filter-count" data-count-for="mcp">6</span>
             </button>
             <button type="button" class="filter-chip" data-filter="dev" aria-pressed="false">
               Dev &amp; Arquivo <span class="filter-count" data-count-for="dev">3</span>
@@ -352,60 +363,6 @@
             </div>
           </article>
 
-          <!-- atlas-risco-br -->
-          <article
-            class="card"
-            data-categories="dados mcp"
-            data-keywords="atlas-risco-br risco climatico desastres geoparquet duckdb pmtiles cemaden inmet sgb anm ana s2id dou adaptabrasil chuvas enchente deslizamento barragens municipios mcp"
-          >
-            <div>
-              <div class="card-top">
-                <div>
-                  <span class="card-cat">Dados Públicos, Clima &amp; Risco</span>
-                  <h3 class="card-title">atlas-risco-br</h3>
-                </div>
-                <span class="badge badge-green badge-mono">PyPI v0.2.1</span>
-              </div>
-              <p class="card-summary">
-                Motor local-first de risco climático e de desastres (enchentes, deslizamentos,
-                barragens e secas) nos 5.573 municípios sem enviar sua localização.
-              </p>
-              <p class="card-meta">
-                GeoParquet 1.1 / PMTiles + DuckDB-Wasm · 6 tools MCP · snapshot
-                data-v2026.12.06 (27 UFs) + alertas a cada 3h
-              </p>
-              <div class="badges-row" aria-label="Atributos do projeto atlas-risco-br">
-                <span class="badge badge-green">Local-first</span>
-                <span class="badge badge-green">Sem PII</span>
-                <span class="badge badge-blue">MCP Server</span>
-                <span class="badge">CLI + SDK</span>
-              </div>
-              <div class="card-cmd" aria-label="Comando MCP atlas-risco-br">uvx atlas-risco-br</div>
-            </div>
-            <div class="card-actions">
-              <a
-                class="btn btn-primary btn-sm"
-                href="https://vstiago.github.io/atlas-risco-br/"
-                >Abrir Ferramenta →</a
-              >
-              <button
-                type="button"
-                class="btn btn-sm copy-mcp-btn"
-                data-project="atlas-risco-br"
-                data-mcp='{"mcpServers":{"atlas-risco-br":{"command":"uvx","args":["atlas-risco-br"]}}}'
-              >
-                Copiar JSON MCP
-              </button>
-              <a
-                class="card-link-repo"
-                href="https://github.com/vstiago/atlas-risco-br"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub ↗</a
-              >
-            </div>
-          </article>
-
           <!-- estudante-br -->
           <article
             class="card"
@@ -462,6 +419,116 @@
             </div>
           </article>
 
+          <!-- saude-br -->
+          <article
+            class="card"
+            data-categories="cidadao mcp"
+            data-keywords="saude-br saude sus remedio medicamento generico cmed pmc pmvg anvisa farmacia popular pfpb 41 itens ubs upa caps ceo cnes rename ceaf lme pcdt plano saude ans reajuste faixa etaria rn 563 rn 566 rn 623 rol tuss dut vacina pni 2026 ics oncologia 30 60 dias acompanhante lei 14737 mcp webmcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Saúde Pública, Medicamentos &amp; Planos</span>
+                  <h3 class="card-title">saude-br</h3>
+                </div>
+                <span class="badge badge-green badge-mono">Tag v0.3.0</span>
+              </div>
+              <p class="card-summary">
+                Ferramentas offline (estritamente não médicas) sobre medicamentos ANVISA/CMED,
+                unidades SUS (CNES), Farmácia Popular (41 itens + farmácias credenciadas),
+                RENAME/LME/PCDT, Planos de Saúde ANS + Rol TUSS/DUT, Vacinas PNI 2026
+                (<code>.ics</code>) e Direitos do Paciente.
+              </p>
+              <p class="card-meta">
+                7 áreas PWA offline · 13 tools MCP + 5 resources + 4 prompts + WebMCP · TOML 2026-10
+                e 2027-01 · shards por UF com SHA-256
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto saude-br">
+                <span class="badge badge-green">Offline-first</span>
+                <span class="badge badge-green">Sem PII</span>
+                <span class="badge badge-blue">MCP Server</span>
+                <span class="badge">CLI + PWA</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP saude-br">uvx --from git+https://github.com/vstiago/saude-br saude-br mcp</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/saude-br/"
+                >Abrir Ferramenta →</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="saude-br"
+                data-mcp='{"mcpServers":{"saude-br":{"command":"uvx","args":["--from","git+https://github.com/vstiago/saude-br","saude-br","mcp"]}}}'
+              >
+                Copiar JSON MCP
+              </button>
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/saude-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
+          <!-- atlas-risco-br -->
+          <article
+            class="card"
+            data-categories="dados mcp"
+            data-keywords="atlas-risco-br risco climatico desastres geoparquet duckdb pmtiles cemaden inmet sgb anm ana s2id dou adaptabrasil chuvas enchente deslizamento barragens municipios mcp"
+          >
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="card-cat">Dados Públicos, Clima &amp; Risco</span>
+                  <h3 class="card-title">atlas-risco-br</h3>
+                </div>
+                <span class="badge badge-green badge-mono">PyPI v0.2.1</span>
+              </div>
+              <p class="card-summary">
+                Motor local-first de risco climático e de desastres (enchentes, deslizamentos,
+                barragens e secas) nos 5.573 municípios sem enviar sua localização.
+              </p>
+              <p class="card-meta">
+                GeoParquet 1.1 / PMTiles + DuckDB-Wasm · 6 tools MCP · snapshot
+                data-v2026.12.06 (27 UFs) + alertas a cada 3h
+              </p>
+              <div class="badges-row" aria-label="Atributos do projeto atlas-risco-br">
+                <span class="badge badge-green">Local-first</span>
+                <span class="badge badge-green">Sem PII</span>
+                <span class="badge badge-blue">MCP Server</span>
+                <span class="badge">CLI + SDK</span>
+              </div>
+              <div class="card-cmd" aria-label="Comando MCP atlas-risco-br">uvx atlas-risco-br</div>
+            </div>
+            <div class="card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://vstiago.github.io/atlas-risco-br/"
+                >Abrir Ferramenta →</a
+              >
+              <button
+                type="button"
+                class="btn btn-sm copy-mcp-btn"
+                data-project="atlas-risco-br"
+                data-mcp='{"mcpServers":{"atlas-risco-br":{"command":"uvx","args":["atlas-risco-br"]}}}'
+              >
+                Copiar JSON MCP
+              </button>
+              <a
+                class="card-link-repo"
+                href="https://github.com/vstiago/atlas-risco-br"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </article>
+
           <!-- ecobr-kit -->
           <article
             class="card"
@@ -474,7 +541,7 @@
                   <span class="card-cat">Infraestrutura Web &amp; Auditoria</span>
                   <h3 class="card-title">ecobr-kit</h3>
                 </div>
-                <span class="badge badge-green badge-mono">Tag v0.2.2</span>
+                <span class="badge badge-green badge-mono">Tag v0.2.3</span>
               </div>
               <p class="card-summary">
                 Biblioteca compartilhada do Ecossistema Aberto BR com UI tokens, PWA Service Worker,
@@ -741,7 +808,7 @@
           <article class="pillar">
             <h3>Kit Compartilhado (<code>ecobr-kit</code>)</h3>
             <p>
-              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.2.2</code>)
+              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.2.3</code>)
               sincroniza ativos estáticos sem CDN (<code>tokens.css</code>,
               <code>components.css</code>, <code>theme-init.js</code> com chaves unificadas
               <code>ecobr:theme</code>/<code>ecobr:font</code>, <code>prefs.js</code>,
@@ -825,8 +892,8 @@
           <a href="https://vstiago.github.io/direitos-br/">Direitos</a>
           <a href="https://vstiago.github.io/mei-br/">MEI &amp; ME</a>
           <a href="https://vstiago.github.io/estudante-br/">Estudante</a>
-          <a href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
           <a href="https://vstiago.github.io/saude-br/">Saúde</a>
+          <a href="https://vstiago.github.io/atlas-risco-br/">Atlas Risco</a>
           <a href="https://vstiago.github.io/dev/" aria-current="page">Dev &amp; MCP</a>
         </nav>
       </div>
