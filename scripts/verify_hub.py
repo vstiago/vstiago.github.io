@@ -154,7 +154,7 @@ import { initEcoPrefs } from "./vendor/ecobr/prefs.js";
 
 const registry = JSON.parse(fs.readFileSync("./vendor/ecobr/ecosystem.json", "utf8"));
 assert.equal(Array.isArray(registry.sites), true);
-assert.equal(registry.sites.length, 6);
+assert.equal(registry.sites.length, 7);
 for (const s of registry.sites) {
   assert.ok(s.id && String(s.url || "").startsWith("https://"));
   assert.ok(String(s.navLabel || "").trim().length > 0, `navLabel ausente em ${s.id}`);
@@ -207,7 +207,7 @@ const footerLinks = registry.sites
     return a;
   });
 footerHost.replaceChildren(...footerLinks);
-assert.equal(footerHost.children.length, 6);
+assert.equal(footerHost.children.length, 7);
 assert.ok(footerHost.children.every((a) => String(a.textContent || "").trim().length > 0));
 assert.equal(footerHost.children.find((a) => a.href === "https://vstiago.github.io/").getAttribute("aria-current"), "page");
 

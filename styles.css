@@ -385,6 +385,12 @@ main {
   border-color: #f3bcc7;
 }
 
+.unified-portal-tag[data-portal="campo"] {
+  background: #fbf3e4;
+  color: #5c3b09;
+  border-color: #e5cfa6;
+}
+
 .unified-portal-tag[data-portal="atlas"] {
   background: #e9f3fa;
   color: #0d4266;
@@ -416,6 +422,12 @@ main {
   --card-btn-hover: #8f1b30;
 }
 
+.citizen-card[data-portal="campo"] {
+  --card-accent: #8a5a12;
+  --card-btn: #8a5a12;
+  --card-btn-hover: #6f470d;
+}
+
 .citizen-card[data-portal="atlas"] {
   --card-accent: #156599;
   --card-btn: #156599;
@@ -438,6 +450,11 @@ main {
     --card-btn: #b4233d;
     --card-btn-hover: #cc2b48;
   }
+  :root:not([data-theme="light"]) .citizen-card[data-portal="campo"] {
+    --card-accent: #f0b857;
+    --card-btn: #8a5a12;
+    --card-btn-hover: #a16b18;
+  }
   :root:not([data-theme="light"]) .citizen-card[data-portal="atlas"] {
     --card-accent: #5fb3eb;
     --card-btn: #16689e;
@@ -457,6 +474,11 @@ main {
     background: #33131b;
     color: #ffd1da;
     border-color: #6b2434;
+  }
+  :root:not([data-theme="light"]) .unified-portal-tag[data-portal="campo"] {
+    background: #2e2310;
+    color: #fae2b3;
+    border-color: #694d1c;
   }
   :root:not([data-theme="light"]) .unified-portal-tag[data-portal="atlas"] {
     background: #132536;
@@ -480,6 +502,11 @@ main {
   --card-btn: #b4233d;
   --card-btn-hover: #cc2b48;
 }
+:root[data-theme="dark"] .citizen-card[data-portal="campo"] {
+  --card-accent: #f0b857;
+  --card-btn: #8a5a12;
+  --card-btn-hover: #a16b18;
+}
 :root[data-theme="dark"] .citizen-card[data-portal="atlas"] {
   --card-accent: #5fb3eb;
   --card-btn: #16689e;
@@ -499,6 +526,11 @@ main {
   background: #33131b;
   color: #ffd1da;
   border-color: #6b2434;
+}
+:root[data-theme="dark"] .unified-portal-tag[data-portal="campo"] {
+  background: #2e2310;
+  color: #fae2b3;
+  border-color: #694d1c;
 }
 :root[data-theme="dark"] .unified-portal-tag[data-portal="atlas"] {
   background: #132536;

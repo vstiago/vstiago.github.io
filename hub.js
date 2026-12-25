@@ -8,7 +8,7 @@ import {
 import { initEcoPrefs } from "./vendor/ecobr/prefs.js";
 
 /**
- * @typedef {"direitos" | "mei" | "estudante" | "saude" | "atlas"} PortalId
+ * @typedef {"direitos" | "mei" | "estudante" | "saude" | "campo" | "atlas"} PortalId
  */
 
 /**
@@ -39,6 +39,7 @@ const PORTAL_LABELS = {
   mei: "MEI & ME",
   estudante: "Estudante",
   saude: "Saúde",
+  campo: "Campo",
   atlas: "Atlas Risco",
 };
 
@@ -179,6 +180,13 @@ const UNIFIED_TOPICS = [
   { portal: "saude", title: "Filas de Regulação SUS e Transparência", url: "https://vstiago.github.io/saude-br/filas-regulacao/", kw: "fila regulacao sus transparencia lai ouvsus 136 pmae oncologia" },
   { portal: "saude", title: "Acesso ao Prontuário Médico (LGPD / 20 anos)", url: "https://vstiago.github.io/saude-br/acesso-prontuario/", kw: "prontuario medico copia lgpd 15 dias 20 anos lei 13787 cfm 1821" },
   { portal: "saude", title: "Gerador de Requerimentos Administrativos", url: "https://vstiago.github.io/saude-br/requerimentos/", kw: "requerimento minuta negativa rn 623 nip ans prontuario falta remedio tfd" },
+  // campo-br (6)
+  { portal: "campo", title: "Raio-X do Produtor Rural (Diagnóstico Completo)", url: "https://vstiago.github.io/campo-br/raio-x/", kw: "raio-x produtor rural agricultura familiar medio modulo fiscal diagnostico caf pronaf funrural reforma zarc itr" },
+  { portal: "campo", title: "ZARC 2026/27 — Janela de Plantio & Risco Climático", url: "https://vstiago.github.io/campo-br/zarc/", kw: "zarc zoneamento agricola risco climatico decendio ad1 ad6 solo plantio safra 2026 2027 proagro psr mapa s2id" },
+  { portal: "campo", title: "FUNRURAL 2027 (Comercialização vs. Folha)", url: "https://vstiago.github.io/campo-br/funrural/", kw: "funrural senar rat fap comercializacao folha opcao irretratavel fevereiro 2027 segurado especial lc 224 lc 239" },
+  { portal: "campo", title: "Reforma Tributária Rural (LC 214/2025)", url: "https://vstiago.github.io/campo-br/reforma-rural/", kw: "reforma tributaria rural cbs ibs lc 214 3600000 3.6 milhoes credito presumido art 168 cnpj tecnico redutor 60" },
+  { portal: "campo", title: "Plano Safra 2026/27, PROAGRO & Garantia-Safra", url: "https://vstiago.github.io/campo-br/credito-safra/", kw: "plano safra 2026 2027 pronaf pronamp renovagro pca moderfrota sac price carencia proagro garantia safra 40 sudene" },
+  { portal: "campo", title: "Terra, ITR, Módulos Fiscais & Código Florestal", url: "https://vstiago.github.io/campo-br/terra-itr/", kw: "itr terra nua vtn vtnt grau utilizacao pequena gleba modulo fiscal incra reserva legal app car bioma amazonia cerrado" },
   // atlas-risco-br (4)
   { portal: "atlas", title: "Mapa Interativo de Risco Climático", url: "https://vstiago.github.io/atlas-risco-br/", kw: "atlas risco climatico desastres mapa cep municipio" },
   { portal: "atlas", title: "Enchentes, Alagamentos e Deslizamentos", url: "https://vstiago.github.io/atlas-risco-br/#alagamento", kw: "mapa alagamento inundacao chuva deslizamento encosta barragem cep bairro" },
