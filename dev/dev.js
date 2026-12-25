@@ -1,3 +1,4 @@
+// @ts-check
 import {
   bindHubSearchShortcuts,
   createCommandPalette,
@@ -6,6 +7,27 @@ import {
 } from "../vendor/ecobr/eco-shell.js";
 import { initEcoPrefs } from "../vendor/ecobr/prefs.js";
 
+/**
+ * @typedef {object} McpSnippet
+ * @property {string} file
+ * @property {string} code
+ */
+
+/**
+ * @typedef {object} EcosystemSiteEntry
+ * @property {string} [id]
+ * @property {string} [name]
+ * @property {string} [navLabel]
+ * @property {string} [url]
+ */
+
+/**
+ * @typedef {object} EcosystemRegistryPayload
+ * @property {EcosystemSiteEntry[]} [sites]
+ * @property {string} [devHubUrl]
+ */
+
+/** @type {Record<string, McpSnippet>} */
 const MCP_SNIPPETS = {
   claude: {
     file: "claude_desktop_config.json",
@@ -125,6 +147,9 @@ initEcoPrefs({
   fontIncBtn: document.getElementById("btn-font-inc"),
 });
 
+/**
+ * @returns {Promise<void>}
+ */
 async function hydrateEcosystemMicrobar() {
   const hostEl = document.getElementById("eco-microbar-host");
   const utilsEl = document.getElementById("eco-microbar-utils");
@@ -132,6 +157,7 @@ async function hydrateEcosystemMicrobar() {
   try {
     const resp = await fetch("../vendor/ecobr/ecosystem.json", { cache: "no-cache" });
     if (!resp.ok) return;
+    /** @type {EcosystemRegistryPayload} */
     const registry = await resp.json();
     renderEcoMicroBar(hostEl, {
       currentSiteId: "dev",
@@ -145,8 +171,8 @@ async function hydrateEcosystemMicrobar() {
         .filter((s) => s?.url && (s?.navLabel || s?.name))
         .map((s) => {
           const a = document.createElement("a");
-          a.href = s.url;
-          a.textContent = s.navLabel || s.name;
+          a.href = String(s.url);
+          a.textContent = String(s.navLabel || s.name);
           return a;
         });
       const devLink = document.createElement("a");
@@ -163,6 +189,10 @@ async function hydrateEcosystemMicrobar() {
 
 hydrateEcosystemMicrobar();
 
+/**
+ * @param {string} text
+ * @returns {Promise<void>}
+ */
 function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
     return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
@@ -170,6 +200,10 @@ function copyText(text) {
   return Promise.resolve(fallbackCopy(text));
 }
 
+/**
+ * @param {string} text
+ * @returns {void}
+ */
 function fallbackCopy(text) {
   const ta = document.createElement("textarea");
   ta.value = text;
@@ -189,13 +223,22 @@ function fallbackCopy(text) {
   }
 }
 
+/**
+ * @param {string} value
+ * @returns {string}
+ */
 function normalizeText(value) {
   return normalizeSearchText(String(value || ""));
 }
 
-const cards = Array.from(document.querySelectorAll("#cards-grid .card"));
+/** @type {HTMLElement[]} */
+const cards = /** @type {HTMLElement[]} */ (
+  Array.from(document.querySelectorAll("#cards-grid .card"))
+);
 const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
-const searchInput = document.getElementById("project-search");
+const searchInput = /** @type {HTMLInputElement | null} */ (
+  document.getElementById("project-search")
+);
 const clearSearchBtn = document.getElementById("clear-search");
 const resetFiltersBtn = document.getElementById("reset-filters");
 const emptyState = document.getElementById("empty-state");
@@ -212,11 +255,14 @@ filterChips.forEach((chip) => {
   }
   const total = cards.filter((card) => {
     const cats = (card.getAttribute("data-categories") || "").split(/\s+/);
-    return cats.indexOf(key) !== -1;
+    return key !== null && cats.indexOf(key) !== -1;
   }).length;
   badge.textContent = String(total);
 });
 
+/**
+ * @returns {void}
+ */
 function applyFilters() {
   const query = normalizeText((searchInput && searchInput.value ? searchInput.value : "").trim());
   if (clearSearchBtn) {
@@ -325,6 +371,7 @@ createCommandPalette({
 const copyMcpButtons = Array.from(document.querySelectorAll(".copy-mcp-btn"));
 copyMcpButtons.forEach((btn) => {
   const originalLabel = btn.textContent;
+  /** @type {number | null} */
   let timerId = null;
   btn.addEventListener("click", () => {
     const raw = btn.getAttribute("data-mcp") || "";
@@ -358,8 +405,13 @@ const panelEl = document.getElementById("panel-mcp");
 const copyActiveBtn = document.getElementById("copy-active-mcp");
 const copyFeedbackEl = document.getElementById("copy-feedback");
 let activeClient = "claude";
+/** @type {number | null} */
 let feedbackTimer = null;
 
+/**
+ * @param {string} clientKey
+ * @returns {void}
+ */
 function renderMcpTab(clientKey) {
   const entry = MCP_SNIPPETS[clientKey] || MCP_SNIPPETS.claude;
   activeClient = clientKey;

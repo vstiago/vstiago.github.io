@@ -1,3 +1,4 @@
+// @ts-check
 import {
   bindHubSearchShortcuts,
   createCommandPalette,
@@ -6,6 +7,33 @@ import {
 } from "./vendor/ecobr/eco-shell.js";
 import { initEcoPrefs } from "./vendor/ecobr/prefs.js";
 
+/**
+ * @typedef {"direitos" | "mei" | "estudante" | "saude" | "atlas"} PortalId
+ */
+
+/**
+ * @typedef {object} UnifiedTopic
+ * @property {PortalId} portal
+ * @property {string} title
+ * @property {string} url
+ * @property {string} kw
+ */
+
+/**
+ * @typedef {object} EcosystemSiteEntry
+ * @property {string} [id]
+ * @property {string} [name]
+ * @property {string} [navLabel]
+ * @property {string} [url]
+ */
+
+/**
+ * @typedef {object} EcosystemRegistryPayload
+ * @property {EcosystemSiteEntry[]} [sites]
+ * @property {string} [devHubUrl]
+ */
+
+/** @type {Record<string, string>} */
 const PORTAL_LABELS = {
   direitos: "Direitos",
   mei: "MEI & ME",
@@ -14,6 +42,7 @@ const PORTAL_LABELS = {
   atlas: "Atlas Risco",
 };
 
+/** @type {UnifiedTopic[]} */
 const UNIFIED_TOPICS = [
   // direitos-br (46)
   { portal: "direitos", title: "Bolsa Família e CadÚnico", url: "https://vstiago.github.io/direitos-br/bolsa-familia/", kw: "beneficio social cras nis renda familia auxilio calendario bolsa familia 2027 pagamento 13 decimo terceiro emprestimo" },
@@ -177,6 +206,9 @@ createCommandPalette({
   placeholder: "Buscar ferramenta ou assunto em todo o Ecossistema BR...",
 });
 
+/**
+ * @returns {Promise<void>}
+ */
 async function hydrateFromEcosystemRegistry() {
   const hostEl = document.getElementById("eco-microbar-host");
   const utilsEl = document.getElementById("eco-microbar-utils");
@@ -184,6 +216,7 @@ async function hydrateFromEcosystemRegistry() {
   try {
     const resp = await fetch("./vendor/ecobr/ecosystem.json", { cache: "no-cache" });
     if (!resp.ok) return;
+    /** @type {EcosystemRegistryPayload} */
     const registry = await resp.json();
     renderEcoMicroBar(hostEl, {
       currentSiteId: "portal",
@@ -197,8 +230,8 @@ async function hydrateFromEcosystemRegistry() {
         .filter((s) => s?.url && (s?.navLabel || s?.name))
         .map((s) => {
           const a = document.createElement("a");
-          a.href = s.url;
-          a.textContent = s.navLabel || s.name;
+          a.href = String(s.url);
+          a.textContent = String(s.navLabel || s.name);
           if (s.id === "portal") {
             a.setAttribute("aria-current", "page");
           }
@@ -217,12 +250,21 @@ async function hydrateFromEcosystemRegistry() {
 
 hydrateFromEcosystemRegistry();
 
+/**
+ * @param {string} value
+ * @returns {string}
+ */
 function normalizeText(value) {
   return normalizeSearchText(value);
 }
 
-const cards = Array.from(document.querySelectorAll("#cards-grid .citizen-card"));
-const searchInput = document.getElementById("project-search");
+/** @type {HTMLElement[]} */
+const cards = /** @type {HTMLElement[]} */ (
+  Array.from(document.querySelectorAll("#cards-grid .citizen-card"))
+);
+const searchInput = /** @type {HTMLInputElement | null} */ (
+  document.getElementById("project-search")
+);
 const clearSearchBtn = document.getElementById("clear-search");
 const resetFiltersBtn = document.getElementById("reset-filters");
 const unifiedResultsEl = document.getElementById("unified-search-results");
@@ -230,6 +272,16 @@ const emptyState = document.getElementById("empty-state");
 const resultsStatus = document.getElementById("results-status");
 let showAllUnified = false;
 
+/**
+ * @param {string[]} words
+ * @param {string} text
+ * @param {string} term
+ * @param {string} compactQuery
+ * @param {number} exactBonus
+ * @param {number} prefixBonus
+ * @param {number} substrBonus
+ * @returns {number}
+ */
 function scoreTermWords(words, text, term, compactQuery, exactBonus, prefixBonus, substrBonus) {
   let best = 0;
   for (let i = 0; i < words.length; i += 1) {
@@ -257,10 +309,15 @@ function scoreTermWords(words, text, term, compactQuery, exactBonus, prefixBonus
   return best;
 }
 
+/**
+ * @param {string} query
+ * @returns {UnifiedTopic[]}
+ */
 function findUnifiedTopics(query) {
   if (!query) return [];
   const terms = query.split(/\s+/).filter(Boolean);
   const compactQuery = terms.join("");
+  /** @type {Array<{ item: UnifiedTopic, score: number }>} */
   const scored = [];
   for (const item of UNIFIED_TOPICS) {
     const normTitle = normalizeText(item.title);
@@ -305,6 +362,12 @@ function findUnifiedTopics(query) {
   return scored.map((entry) => entry.item);
 }
 
+/**
+ * @param {UnifiedTopic[]} matches
+ * @param {string} query
+ * @param {boolean} focusExpanded
+ * @returns {void}
+ */
 function renderUnifiedResults(matches, query, focusExpanded) {
   if (!unifiedResultsEl) return;
   if (!query || matches.length === 0) {
@@ -344,6 +407,7 @@ function renderUnifiedResults(matches, query, focusExpanded) {
     grid.appendChild(link);
   }
 
+  /** @type {HTMLElement[]} */
   const nodes = [head, grid];
   if (matches.length > 8 && !showAllUnified) {
     const moreWrap = document.createElement("div");
@@ -363,11 +427,15 @@ function renderUnifiedResults(matches, query, focusExpanded) {
 
   unifiedResultsEl.replaceChildren(...nodes);
   unifiedResultsEl.hidden = false;
-  if (focusExpanded && grid.children[8]) {
-    grid.children[8].focus();
+  const ninth = /** @type {HTMLElement | undefined} */ (grid.children[8]);
+  if (focusExpanded && ninth) {
+    ninth.focus?.();
   }
 }
 
+/**
+ * @returns {void}
+ */
 function applyFilters() {
   const query = normalizeText((searchInput && searchInput.value ? searchInput.value : "").trim());
   if (clearSearchBtn) {
@@ -377,6 +445,7 @@ function applyFilters() {
   const matchedTopics = findUnifiedTopics(query);
   renderUnifiedResults(matchedTopics, query, false);
 
+  /** @type {Record<string, boolean>} */
   const matchedPortals = {};
   for (const t of matchedTopics) {
     matchedPortals[t.portal] = true;

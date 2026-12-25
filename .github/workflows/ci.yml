@@ -22,11 +22,19 @@ jobs:
           python-version: "3.12"
           enable-cache: true
 
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
       - name: Verify vendored ecobr-kit hub assets
-        run: uvx --from "git+https://github.com/vstiago/ecobr-kit.git@v0.2.3" ecobr-kit sync-web --dest vendor/ecobr --profile hub --check
+        run: uvx --from "git+https://github.com/vstiago/ecobr-kit.git@v0.2.5" ecobr-kit sync-web --dest vendor/ecobr --profile hub --check
 
       - name: Run strict CSP, inline-free, JSON-LD, and JS verification
-        run: uv run --with "ecobr-kit @ git+https://github.com/vstiago/ecobr-kit.git@v0.2.3" python scripts/verify_hub.py
+        run: uv run --with "ecobr-kit @ git+https://github.com/vstiago/ecobr-kit.git@v0.2.5" python scripts/verify_hub.py
 
       - name: Check JS syntax with Node
         run: node --check hub.js dev/dev.js vendor/ecobr/*.js
+
+      - name: Typecheck JS with TypeScript (JSDoc)
+        run: npx --yes -p typescript@5.8.3 tsc -p jsconfig.json --noEmit
