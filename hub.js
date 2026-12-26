@@ -180,7 +180,7 @@ const UNIFIED_TOPICS = [
   { portal: "saude", title: "Filas de Regulação SUS e Transparência", url: "https://vstiago.github.io/saude-br/filas-regulacao/", kw: "fila regulacao sus transparencia lai ouvsus 136 pmae oncologia" },
   { portal: "saude", title: "Acesso ao Prontuário Médico (LGPD / 20 anos)", url: "https://vstiago.github.io/saude-br/acesso-prontuario/", kw: "prontuario medico copia lgpd 15 dias 20 anos lei 13787 cfm 1821" },
   { portal: "saude", title: "Gerador de Requerimentos Administrativos", url: "https://vstiago.github.io/saude-br/requerimentos/", kw: "requerimento minuta negativa rn 623 nip ans prontuario falta remedio tfd" },
-  // campo-br (15)
+  // campo-br (18)
   { portal: "campo", title: "Raio-X do Produtor Rural (Diagnóstico Completo)", url: "https://vstiago.github.io/campo-br/raio-x/", kw: "raio-x produtor rural agricultura familiar medio modulo fiscal diagnostico caf pronaf funrural reforma zarc itr" },
   { portal: "campo", title: "ZARC 2026/27 — Janela de Plantio & Risco Climático", url: "https://vstiago.github.io/campo-br/zarc/", kw: "zarc zoneamento agricola risco climatico decendio ad1 ad6 solo plantio safra 2026 2027 proagro psr mapa s2id siszarc cultivares" },
   { portal: "campo", title: "FUNRURAL 2027 (Comercialização vs. Folha)", url: "https://vstiago.github.io/campo-br/funrural/", kw: "funrural senar rat fap comercializacao folha opcao irretratavel fevereiro 2027 segurado especial lc 224 lc 239" },
@@ -196,6 +196,9 @@ const UNIFIED_TOPICS = [
   { portal: "campo", title: "Contratos Agrários (Arrendamento & Parceria)", url: "https://vstiago.github.io/campo-br/contratos-agrarios/", kw: "contratos agrarios arrendamento parceria estatuto da terra art 96 dec 59566 prazo minimo notificacao 6 meses ics falsa parceria" },
   { portal: "campo", title: "Comparador PF vs. PJ Rural 2027", url: "https://vstiago.github.io/campo-br/pf-vs-pj-rural/", kw: "pf pj rural lucro real presumido lc 224 lei 15270 dividendos 50000 irrf 10 pro labore funrural reforma tributaria 2027" },
   { portal: "campo", title: "Renegociação & Prorrogação de Crédito Rural", url: "https://vstiago.github.io/campo-br/renegociacao-credito/", kw: "renegociacao prorrogacao credito rural mcr 2-6-4 sumula 298 stj res cmn 5315 lei 15577 5360 sac price s2id" },
+  { portal: "campo", title: "Conferência de Romaneio & Desconto de Grãos", url: "https://vstiago.github.io/campo-br/romaneio-graos/", kw: "romaneio graos balanca desconto umidade impureza avariados quebra tecnica soja milho arroz feijao trigo in mapa" },
+  { portal: "campo", title: "Pecuária (Corte & Leite) & Lotação Mínima ITR", url: "https://vstiago.github.io/campo-br/pecuaria/", kw: "pecuaria corte leite ua unidade animal lotacao minima itr in srf 256 boi gordo arroba rendimento carcaca margem litro" },
+  { portal: "campo", title: "Canivete Agronômico Offline (Calagem, Semeadura & Medidas)", url: "https://vstiago.github.io/campo-br/campo-util/", kw: "canivete agronomico calagem saturacao bases ctc prnt semeadura pms calibracao calda alqueire tarefa sesmaria saca arroba" },
   // atlas-risco-br (4)
   { portal: "atlas", title: "Mapa Interativo de Risco Climático", url: "https://vstiago.github.io/atlas-risco-br/", kw: "atlas risco climatico desastres mapa cep municipio" },
   { portal: "atlas", title: "Enchentes, Alagamentos e Deslizamentos", url: "https://vstiago.github.io/atlas-risco-br/#alagamento", kw: "mapa alagamento inundacao chuva deslizamento encosta barragem cep bairro" },
