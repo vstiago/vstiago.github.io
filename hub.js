@@ -180,7 +180,7 @@ const UNIFIED_TOPICS = [
   { portal: "saude", title: "Filas de Regulação SUS e Transparência", url: "https://vstiago.github.io/saude-br/filas-regulacao/", kw: "fila regulacao sus transparencia lai ouvsus 136 pmae oncologia" },
   { portal: "saude", title: "Acesso ao Prontuário Médico (LGPD / 20 anos)", url: "https://vstiago.github.io/saude-br/acesso-prontuario/", kw: "prontuario medico copia lgpd 15 dias 20 anos lei 13787 cfm 1821" },
   { portal: "saude", title: "Gerador de Requerimentos Administrativos", url: "https://vstiago.github.io/saude-br/requerimentos/", kw: "requerimento minuta negativa rn 623 nip ans prontuario falta remedio tfd" },
-  // campo-br (12)
+  // campo-br (15)
   { portal: "campo", title: "Raio-X do Produtor Rural (Diagnóstico Completo)", url: "https://vstiago.github.io/campo-br/raio-x/", kw: "raio-x produtor rural agricultura familiar medio modulo fiscal diagnostico caf pronaf funrural reforma zarc itr" },
   { portal: "campo", title: "ZARC 2026/27 — Janela de Plantio & Risco Climático", url: "https://vstiago.github.io/campo-br/zarc/", kw: "zarc zoneamento agricola risco climatico decendio ad1 ad6 solo plantio safra 2026 2027 proagro psr mapa s2id siszarc cultivares" },
   { portal: "campo", title: "FUNRURAL 2027 (Comercialização vs. Folha)", url: "https://vstiago.github.io/campo-br/funrural/", kw: "funrural senar rat fap comercializacao folha opcao irretratavel fevereiro 2027 segurado especial lc 224 lc 239" },
@@ -193,6 +193,9 @@ const UNIFIED_TOPICS = [
   { portal: "campo", title: "Trabalho Rural (Lei nº 5.889/1973)", url: "https://vstiago.github.io/campo-br/trabalho-rural/", kw: "trabalho rural lei 5889 adicional noturno 25 contrato safra indenizacao ferias 13 moradia alimentacao" },
   { portal: "campo", title: "PNAE 45% & PAA — Compras Públicas Rurais", url: "https://vstiago.github.io/campo-br/compras-publicas/", kw: "pnae 45 paa compras publicas chamada publica agricultura familiar merenda escolar organicos agroecologicos pncp" },
   { portal: "campo", title: "PGPM & PGPAF — Bônus PRONAF e Preços Mínimos", url: "https://vstiago.github.io/campo-br/pgpm-pgpaf/", kw: "pgpm pgpaf bonus desconto pronaf portaria 380 2026 preco minimo mapa conab cesta produtos 5000 2000 oeste bahia" },
+  { portal: "campo", title: "Contratos Agrários (Arrendamento & Parceria)", url: "https://vstiago.github.io/campo-br/contratos-agrarios/", kw: "contratos agrarios arrendamento parceria estatuto da terra art 96 dec 59566 prazo minimo notificacao 6 meses ics falsa parceria" },
+  { portal: "campo", title: "Comparador PF vs. PJ Rural 2027", url: "https://vstiago.github.io/campo-br/pf-vs-pj-rural/", kw: "pf pj rural lucro real presumido lc 224 lei 15270 dividendos 50000 irrf 10 pro labore funrural reforma tributaria 2027" },
+  { portal: "campo", title: "Renegociação & Prorrogação de Crédito Rural", url: "https://vstiago.github.io/campo-br/renegociacao-credito/", kw: "renegociacao prorrogacao credito rural mcr 2-6-4 sumula 298 stj res cmn 5315 lei 15577 5360 sac price s2id" },
   // atlas-risco-br (4)
   { portal: "atlas", title: "Mapa Interativo de Risco Climático", url: "https://vstiago.github.io/atlas-risco-br/", kw: "atlas risco climatico desastres mapa cep municipio" },
   { portal: "atlas", title: "Enchentes, Alagamentos e Deslizamentos", url: "https://vstiago.github.io/atlas-risco-br/#alagamento", kw: "mapa alagamento inundacao chuva deslizamento encosta barragem cep bairro" },
