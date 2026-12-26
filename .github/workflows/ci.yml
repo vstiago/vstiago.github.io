@@ -28,10 +28,10 @@ jobs:
           node-version: "22"
 
       - name: Verify vendored ecobr-kit hub assets
-        run: uvx --from "git+https://github.com/vstiago/ecobr-kit.git@v0.2.6" ecobr-kit sync-web --dest vendor/ecobr --profile hub --check
+        run: uvx --from "git+https://github.com/vstiago/ecobr-kit.git@v0.2.7" ecobr-kit sync-web --dest vendor/ecobr --profile hub --check
 
       - name: Run strict CSP, inline-free, JSON-LD, and JS verification
-        run: uv run --with "ecobr-kit @ git+https://github.com/vstiago/ecobr-kit.git@v0.2.6" python scripts/verify_hub.py
+        run: uv run --with "ecobr-kit @ git+https://github.com/vstiago/ecobr-kit.git@v0.2.7" python scripts/verify_hub.py
 
       - name: Check JS syntax with Node
         run: node --check hub.js dev/dev.js vendor/ecobr/*.js
