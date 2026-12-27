@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Ecossistema Aberto BR — Simuladores Gratuitos",
   "short_name": "Aberto BR",
-  "description": "Calculadoras gratuitas, offline e sem cadastro para direitos sociais, CLT, INSS, MEI, estudantes e risco climático no Brasil.",
+  "description": "Calculadoras gratuitas, offline e sem cadastro para direitos sociais, CLT, INSS, MEI, estudantes, saúde, campo e risco climático no Brasil.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -52,6 +52,18 @@
       "name": "Guia do Estudante & Educação",
       "short_name": "Estudante",
       "url": "https://vstiago.github.io/estudante-br/",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Saúde Pública, SUS & Planos ANS",
+      "short_name": "Saúde",
+      "url": "https://vstiago.github.io/saude-br/",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Calculadoras do Produtor Rural",
+      "short_name": "Campo",
+      "url": "https://vstiago.github.io/campo-br/",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
