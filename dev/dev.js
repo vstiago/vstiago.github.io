@@ -48,11 +48,11 @@ const MCP_SNIPPETS = {
           },
           "saude-br": {
             command: "uvx",
-            args: ["--from", "git+https://github.com/vstiago/saude-br", "saude-br", "mcp"],
+            args: ["saude-br", "mcp"],
           },
           "campo-br": {
             command: "uvx",
-            args: ["--from", "git+https://github.com/vstiago/campo-br", "campo-br", "serve"],
+            args: ["campo-br", "serve"],
           },
           "atlas-risco-br": {
             command: "uvx",
@@ -87,12 +87,12 @@ const MCP_SNIPPETS = {
           "saude-br": {
             type: "stdio",
             command: "uvx",
-            args: ["--from", "git+https://github.com/vstiago/saude-br", "saude-br", "mcp"],
+            args: ["saude-br", "mcp"],
           },
           "campo-br": {
             type: "stdio",
             command: "uvx",
-            args: ["--from", "git+https://github.com/vstiago/campo-br", "campo-br", "serve"],
+            args: ["campo-br", "serve"],
           },
           "atlas-risco-br": {
             type: "stdio",
@@ -124,11 +124,11 @@ const MCP_SNIPPETS = {
           },
           "saude-br": {
             command: "uvx",
-            args: ["--from", "git+https://github.com/vstiago/saude-br", "saude-br", "mcp"],
+            args: ["saude-br", "mcp"],
           },
           "campo-br": {
             command: "uvx",
-            args: ["--from", "git+https://github.com/vstiago/campo-br", "campo-br", "serve"],
+            args: ["campo-br", "serve"],
           },
           "atlas-risco-br": {
             command: "uvx",
@@ -146,8 +146,8 @@ const MCP_SNIPPETS = {
       "claude mcp add direitos-br -- uvx direitos-br serve",
       "claude mcp add mei-br -- uvx mei-br serve",
       "claude mcp add estudante-br -- uvx estudante-br serve",
-      "claude mcp add saude-br -- uvx --from git+https://github.com/vstiago/saude-br saude-br mcp",
-      "claude mcp add campo-br -- uvx --from git+https://github.com/vstiago/campo-br campo-br serve",
+      "claude mcp add saude-br -- uvx saude-br mcp",
+      "claude mcp add campo-br -- uvx campo-br serve",
       "claude mcp add atlas-risco-br -- uvx atlas-risco-br",
     ].join("\n"),
   },
