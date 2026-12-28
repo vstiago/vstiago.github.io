@@ -16,12 +16,37 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PYPI_PACKAGES: tuple[tuple[str, str], ...] = (
-    ("direitos", "direitos-br"),
-    ("mei", "mei-br"),
-    ("estudante", "estudante-br"),
-    ("atlas", "atlas-risco-br"),
-)
+def get_pypi_packages(root: Path = ROOT) -> tuple[tuple[str, str], ...]:
+    """Derive (site_id, pypi_package_name) pairs from vendored ecosystem.json."""
+    eco_path = root / "vendor" / "ecobr" / "ecosystem.json"
+    if not eco_path.is_file():
+        return ()
+    manifest = json.loads(eco_path.read_text(encoding="utf-8"))
+    packages: list[tuple[str, str]] = []
+    for site in manifest.get("sites", []):
+        if not isinstance(site, dict):
+            continue
+        site_id = str(site.get("id") or "").strip()
+        if not site_id or site_id == "portal":
+            continue
+        if not site.get("mcpRegistryName") and not site.get("version"):
+            continue
+        pkg_name = ""
+        mcp_name = str(site.get("mcpRegistryName") or "").strip()
+        if "/" in mcp_name:
+            pkg_name = mcp_name.rsplit("/", 1)[-1].strip()
+        if not pkg_name:
+            repo_url = str(site.get("repoUrl") or "").rstrip("/")
+            if repo_url:
+                pkg_name = repo_url.rsplit("/", 1)[-1].strip()
+        if not pkg_name:
+            pkg_name = str(site.get("name") or "").strip()
+        if pkg_name:
+            packages.append((site_id, pkg_name))
+    return tuple(packages)
+
+
+PYPI_PACKAGES: tuple[tuple[str, str], ...] = get_pypi_packages(ROOT)
 
 GITHUB_TOOL_REPOS: tuple[tuple[str, str], ...] = (
     ("ecobr-kit", "vstiago/ecobr-kit"),
@@ -100,12 +125,13 @@ def fetch_live_metadata(
     *,
     github_token: str | None = None,
     timeout: float = 15.0,
+    root: Path = ROOT,
 ) -> LiveMetadata:
     """Fetch latest package versions from PyPI and release/snapshot tags from GitHub."""
     token = github_token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     meta = LiveMetadata()
 
-    for _, pkg_name in PYPI_PACKAGES:
+    for _, pkg_name in get_pypi_packages(root):
         url = f"https://pypi.org/pypi/{pkg_name}/json"
         try:
             payload = _read_json(
@@ -326,9 +352,9 @@ def _extract_mcp_total(raw_expr: str) -> int:
     return sum(int(part) for part in raw_expr.split("+"))
 
 
-def _extract_dev_pypi_versions(dev_text: str) -> dict[str, str]:
+def _extract_dev_pypi_versions(dev_text: str, root: Path = ROOT) -> dict[str, str]:
     versions: dict[str, str] = {}
-    for _, pkg_name in PYPI_PACKAGES:
+    for _, pkg_name in get_pypi_packages(root):
         span = _find_html_card_span(dev_text, pkg_name)
         if span is None:
             continue
@@ -364,6 +390,8 @@ def check_local_hub_parity(root: Path) -> list[str]:
         ("direitos", "direitos-br", r"(\d[\d.]*)\s+ferramentas\b"),
         ("mei", "mei-br", r"(\d[\d.]*)\s+ferramentas\b"),
         ("estudante", "estudante-br", r"(\d[\d.]*)\s+ferramentas\b"),
+        ("saude", "saude-br", r"(\d[\d.]*)\s+ferramentas\b"),
+        ("campo", "campo-br", r"(\d[\d.]*)\s+ferramentas\b"),
         ("atlas", "atlas-risco-br", r"(\d[\d.]*)\s+municípios\b"),
     )
     for site_id, marker, regex in citizen_checks:
@@ -389,6 +417,8 @@ def check_local_hub_parity(root: Path) -> list[str]:
         ("direitos", "direitos-br", r"(\d+)\s+ferramentas\s+web\b"),
         ("mei", "mei-br", r"(\d+)\s+ferramentas\s+web\b"),
         ("estudante", "estudante-br", r"(\d+)\s+ferramentas\s+PWA\s+offline\b"),
+        ("saude", "saude-br", r"(\d+)\s+módulos\s+PWA\s+offline\b"),
+        ("campo", "campo-br", r"(\d+)\s+módulos\s+determinísticos\b"),
         ("atlas", "atlas-risco-br", r"(\d[\d.]*)\s+municípios\b"),
     )
     for site_id, marker, mod_regex in dev_checks:
@@ -408,7 +438,7 @@ def check_local_hub_parity(root: Path) -> list[str]:
                 f"dev/index.html contagem web divergente para {marker}: esperado {expected_count}, encontrado {found}."
             )
 
-    for site_id, pkg_name in PYPI_PACKAGES:
+    for site_id, pkg_name in get_pypi_packages(root):
         site = sites.get(site_id)
         if not site:
             continue
@@ -453,7 +483,7 @@ def check_local_hub_parity(root: Path) -> list[str]:
                 errors.append(
                     f"llms.txt PyPI divergente para {pkg_name}: esperado {llms_target}, encontrado {found_v}."
                 )
-            if site_id in ("direitos", "mei", "estudante") and not any(
+            if site_id in ("direitos", "mei", "estudante", "saude", "campo") and not any(
                 re.search(rf"\b{expected_mods}\b", chunk) for chunk in llms_chunks
             ):
                 errors.append(
@@ -548,11 +578,11 @@ def detect_upstream_drift(root: Path, live: LiveMetadata) -> dict[str, Any]:
     dev_text = (root / "dev" / "index.html").read_text(encoding="utf-8")
     llms_text = (root / "llms.txt").read_text(encoding="utf-8")
     ci_kit_tag = get_ci_kit_tag(root)
-    dev_versions = _extract_dev_pypi_versions(dev_text)
+    dev_versions = _extract_dev_pypi_versions(dev_text, root)
 
     pypi_drift: dict[str, dict[str, str]] = {}
     ecosystem_json_lag: dict[str, dict[str, str]] = {}
-    for site_id, pkg_name in PYPI_PACKAGES:
+    for site_id, pkg_name in get_pypi_packages(root):
         live_ver = live.pypi_versions.get(pkg_name)
         eco_ver = _normalize_version(str(sites.get(site_id, {}).get("version") or ""))
         local_ver = dev_versions.get(pkg_name) or eco_ver
@@ -619,6 +649,7 @@ def apply_metadata_updates(
     updates_applied: list[str] = []
     ecosystem_json_lag: dict[str, dict[str, str]] = {}
 
+    pypi_map = dict(get_pypi_packages(root))
     # 1. PyPI versions in dev/index.html and llms.txt (keep vendored ecosystem.json immutable)
     for site in manifest.get("sites", []):
         if not isinstance(site, dict):
@@ -626,7 +657,7 @@ def apply_metadata_updates(
         site_id = site.get("id")
         if not isinstance(site_id, str):
             continue
-        pkg_name = dict(PYPI_PACKAGES).get(site_id)
+        pkg_name = pypi_map.get(site_id)
         if not pkg_name:
             continue
         live_ver = live.pypi_versions.get(pkg_name)
@@ -762,9 +793,9 @@ def _expected_profile_versions(
     manifest = load_ecosystem_manifest(root)
     sites = {site["id"]: site for site in manifest.get("sites", []) if isinstance(site, dict)}
     dev_text = (root / "dev" / "index.html").read_text(encoding="utf-8")
-    dev_versions = _extract_dev_pypi_versions(dev_text)
+    dev_versions = _extract_dev_pypi_versions(dev_text, root)
     expected: dict[str, str] = {}
-    for site_id, pkg_name in PYPI_PACKAGES:
+    for site_id, pkg_name in get_pypi_packages(root):
         live_ver = live.pypi_versions.get(pkg_name) if live else None
         local_ver = dev_versions.get(pkg_name) or sites.get(site_id, {}).get("version")
         ver = live_ver or (str(local_ver) if local_ver else "")
@@ -798,29 +829,68 @@ _PROFILE_PYPI_RE = re.compile(r"(\bPyPI\s+`?v?)(\d+\.\d+\.\d+)(`?)")
 _PROFILE_PAREN_VER_RE = re.compile(r"(\(`?v)(\d+\.\d+\.\d+)(`?(?=\s*·|\)))")
 
 
-def check_profile_readme(readme_text: str, expected: dict[str, str]) -> list[str]:
+_PROFILE_TABLE_PRIMARY_RE = re.compile(
+    r"^\s*\|\s*(?:\*\*\s*)?"
+    r"(?:\[`?([a-z0-9][a-z0-9._-]*)`?\]\([^)]*\)|`([a-z0-9][a-z0-9._-]*)`)"
+    r"(?:\s*:?\s*\*\*)?(?=\s*\||\s*\(|$)",
+    re.IGNORECASE,
+)
+_PROFILE_BULLET_PRIMARY_RE = re.compile(
+    r"^\s*(?:>\s*)?[-*]\s+(?:\*\*\s*)?"
+    r"(?:\[`?([a-z0-9][a-z0-9._-]*)`?\]\([^)]*\)|`([a-z0-9][a-z0-9._-]*)`)"
+    r"(?:\s*:?\s*\*\*)?(?=\s|\(|:|$)",
+    re.IGNORECASE,
+)
+
+
+def _extract_profile_line_primary_repo(line: str) -> str | None:
+    """Return the primary repo named at the start of a Markdown table row or bullet item."""
+    match = _PROFILE_TABLE_PRIMARY_RE.match(line) or _PROFILE_BULLET_PRIMARY_RE.match(line)
+    if not match:
+        return None
+    repo = match.group(1) or match.group(2)
+    return repo.lower() if repo else None
+
+
+def _profile_tracked_repos(root: Path = ROOT) -> tuple[str, ...]:
+    repos = [pkg_name for _, pkg_name in get_pypi_packages(root)]
+    if "vice" not in repos:
+        repos.append("vice")
+    return tuple(repos)
+
+
+def check_profile_readme(
+    readme_text: str,
+    expected: dict[str, str],
+    *,
+    root: Path = ROOT,
+) -> list[str]:
     """Return human-readable drift messages for a vstiago/vstiago profile README."""
     drifts: list[str] = []
     lines = readme_text.splitlines()
-    tracked_repos = ("direitos-br", "mei-br", "estudante-br", "atlas-risco-br", "vice")
+    tracked_repos = set(_profile_tracked_repos(root))
 
     for line_no, line in enumerate(lines, start=1):
-        for repo in tracked_repos:
-            target = expected.get(repo)
-            if not target or not re.search(rf"\b{re.escape(repo)}\b", line):
-                continue
+        primary_repo = _extract_profile_line_primary_repo(line)
+        if primary_repo is None or primary_repo not in tracked_repos:
+            continue
+
+        target = expected.get(primary_repo)
+        if target:
             for m in _PROFILE_PYPI_RE.finditer(line):
                 if _normalize_version(m.group(2)) != target:
-                    drifts.append(f"L{line_no} ({repo}): PyPI {m.group(2)} != {target}")
+                    drifts.append(f"L{line_no} ({primary_repo}): PyPI {m.group(2)} != {target}")
             for m in _PROFILE_PAREN_VER_RE.finditer(line):
                 if _normalize_version(m.group(2)) != target:
-                    drifts.append(f"L{line_no} ({repo}): (v{m.group(2)}) != (v{target})")
+                    drifts.append(f"L{line_no} ({primary_repo}): (v{m.group(2)}) != (v{target})")
 
         snap_target = expected.get("atlas_data_snapshot")
-        if snap_target and re.search(r"\batlas-risco-br\b", line):
+        if snap_target and primary_repo == "atlas-risco-br":
             for m in _DATA_SNAPSHOT_RE.finditer(line):
                 if m.group(0) != snap_target:
-                    drifts.append(f"L{line_no} (atlas-risco-br snapshot): {m.group(0)} != {snap_target}")
+                    drifts.append(
+                        f"L{line_no} (atlas-risco-br snapshot): {m.group(0)} != {snap_target}"
+                    )
 
     return drifts
 
@@ -828,24 +898,26 @@ def check_profile_readme(readme_text: str, expected: dict[str, str]) -> list[str
 def apply_profile_readme_updates(
     readme_text: str,
     expected: dict[str, str],
+    *,
+    root: Path = ROOT,
 ) -> tuple[str, list[str]]:
     """Update outdated version/snapshot tokens in a vstiago/vstiago profile README."""
     updated_lines: list[str] = []
     changes: list[str] = []
-    tracked_repos = ("direitos-br", "mei-br", "estudante-br", "atlas-risco-br", "vice")
+    tracked_repos = set(_profile_tracked_repos(root))
 
     for line_no, line in enumerate(readme_text.splitlines(keepends=True), start=1):
         new_line = line
-        for repo in tracked_repos:
-            target = expected.get(repo)
-            if not target or not re.search(rf"\b{re.escape(repo)}\b", new_line):
-                continue
-            new_line = _PROFILE_PYPI_RE.sub(rf"\g<1>{target}\g<3>", new_line)
-            new_line = _PROFILE_PAREN_VER_RE.sub(rf"\g<1>{target}\g<3>", new_line)
+        primary_repo = _extract_profile_line_primary_repo(line)
+        if primary_repo is not None and primary_repo in tracked_repos:
+            target = expected.get(primary_repo)
+            if target:
+                new_line = _PROFILE_PYPI_RE.sub(rf"\g<1>{target}\g<3>", new_line)
+                new_line = _PROFILE_PAREN_VER_RE.sub(rf"\g<1>{target}\g<3>", new_line)
 
-        snap_target = expected.get("atlas_data_snapshot")
-        if snap_target and re.search(r"\batlas-risco-br\b", new_line):
-            new_line = _DATA_SNAPSHOT_RE.sub(snap_target, new_line)
+            snap_target = expected.get("atlas_data_snapshot")
+            if snap_target and primary_repo == "atlas-risco-br":
+                new_line = _DATA_SNAPSHOT_RE.sub(snap_target, new_line)
 
         if new_line != line:
             changes.append(f"L{line_no}")
@@ -922,7 +994,7 @@ def main(argv: list[str] | None = None) -> int:
     profile_updated_lines: list[str] = []
 
     if args.remote:
-        live = fetch_live_metadata(github_token=github_token)
+        live = fetch_live_metadata(github_token=github_token, root=root)
         drift_report = detect_upstream_drift(root, live)
         if args.apply and (
             not live.errors or live.pypi_versions or live.github_tags or live.atlas_data_snapshot
@@ -953,11 +1025,13 @@ def main(argv: list[str] | None = None) -> int:
         if readme_text is not None:
             expected_profile = _expected_profile_versions(root, live)
             if args.apply_profile_readme and args.profile_readme_file is not None:
-                updated_text, profile_updated_lines = apply_profile_readme_updates(readme_text, expected_profile)
+                updated_text, profile_updated_lines = apply_profile_readme_updates(
+                    readme_text, expected_profile, root=root
+                )
                 if profile_updated_lines:
                     args.profile_readme_file.write_text(updated_text, encoding="utf-8")
                     readme_text = updated_text
-            profile_drifts = check_profile_readme(readme_text, expected_profile)
+            profile_drifts = check_profile_readme(readme_text, expected_profile, root=root)
 
     report = {
         "local_parity_errors": local_errors,

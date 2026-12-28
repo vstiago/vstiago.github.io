@@ -330,11 +330,26 @@ console.log(JSON.stringify({ ok: true }));
                 eco_file = tmp_root / "vendor" / "ecobr" / "ecosystem.json"
                 orig_eco_bytes = eco_file.read_bytes()
 
+                expected_pkgs = {pkg for _, pkg in sync_mod.get_pypi_packages(tmp_root)}
+                if expected_pkgs != {
+                    "direitos-br",
+                    "mei-br",
+                    "estudante-br",
+                    "saude-br",
+                    "campo-br",
+                    "atlas-risco-br",
+                }:
+                    errors.append(
+                        f"Autoteste sync_metadata esperava 6 pacotes PyPI em ecosystem.json, obteve {sorted(expected_pkgs)}."
+                    )
+
                 live_bump = sync_mod.LiveMetadata(
                     pypi_versions={
                         "direitos-br": "9.1.0",
                         "mei-br": "8.2.0",
                         "estudante-br": "7.3.0",
+                        "saude-br": "4.5.0",
+                        "campo-br": "3.6.0",
                         "atlas-risco-br": "6.4.0",
                     },
                     github_tags={"ecobr-kit": "9.9.9", "vice": "5.5.0"},
@@ -345,8 +360,8 @@ console.log(JSON.stringify({ ok: true }));
                     errors.append("Autoteste sync_metadata modificou vendor/ecobr/ecosystem.json.")
                 if eco_file.read_bytes() != orig_eco_bytes:
                     errors.append("Autoteste sync_metadata alterou bytes de vendor/ecobr/ecosystem.json.")
-                if len(report_no_kit.get("ecosystem_json_lag") or {}) != 4:
-                    errors.append("Autoteste sync_metadata não registrou ecosystem_json_lag para os 4 pacotes.")
+                if len(report_no_kit.get("ecosystem_json_lag") or {}) != 6:
+                    errors.append("Autoteste sync_metadata não registrou ecosystem_json_lag para os 6 pacotes.")
                 if ".github/workflows/ci.yml" in report_no_kit.get("changed_files", []):
                     errors.append("Autoteste sync_metadata alterou ci.yml sem --bump-kit.")
                 if not report_no_kit.get("ecobr_kit_update_available"):
@@ -359,12 +374,30 @@ console.log(JSON.stringify({ ok: true }));
                     errors.append(f"Autoteste sync_metadata ainda detectou drift automático após apply: {drift_after}")
 
                 dev_after = (tmp_root / "dev" / "index.html").read_text(encoding="utf-8")
-                for expected_token in ("PyPI v9.1.0", "PyPI v8.2.0", "PyPI v7.3.0", "PyPI v6.4.0", "Tag v5.5.0", "data-v2099.12.31"):
+                for expected_token in (
+                    "PyPI v9.1.0",
+                    "PyPI v8.2.0",
+                    "PyPI v7.3.0",
+                    "PyPI v4.5.0",
+                    "PyPI v3.6.0",
+                    "PyPI v6.4.0",
+                    "Tag v5.5.0",
+                    "data-v2099.12.31",
+                ):
                     if expected_token not in dev_after:
                         errors.append(f"Autoteste sync_metadata não atualizou dev/index.html com {expected_token!r}.")
 
                 llms_after = (tmp_root / "llms.txt").read_text(encoding="utf-8")
-                for expected_llms in ("PyPI `9.1.0`", "PyPI `8.2.0`", "PyPI `7.3.0`", "PyPI `6.4.0`", "data-v2099.12.31", "v5.5.0"):
+                for expected_llms in (
+                    "PyPI `9.1.0`",
+                    "PyPI `8.2.0`",
+                    "PyPI `7.3.0`",
+                    "PyPI `4.5.0`",
+                    "PyPI `3.6.0`",
+                    "PyPI `6.4.0`",
+                    "data-v2099.12.31",
+                    "v5.5.0",
+                ):
                     if expected_llms not in llms_after:
                         errors.append(f"Autoteste sync_metadata não atualizou llms.txt com {expected_llms!r}.")
 
@@ -401,29 +434,70 @@ console.log(JSON.stringify({ ok: true }));
                     errors.append("Autoteste negativo: check_local_hub_parity não detectou regressão PyPI em dev/index.html.")
                 dev_path_tmp.write_text(orig_dev_tmp, encoding="utf-8")
 
+                ecobr_kit_row = (
+                    "| **[`ecobr-kit`](https://github.com/vstiago/ecobr-kit)** (`v0.2.11`) | "
+                    "Infra | Consumido por `direitos-br`, `mei-br`, `estudante-br`, `saude-br`, "
+                    "`campo-br` e `atlas-risco-br` (`data-v2020.01.01`, PyPI `0.0.1`, `v0.2.3`). |"
+                )
+                prose_summary_line = (
+                    "- **2026→2027 Transition:** `saude-br` (`v0.9.2`) e `campo-br` (`v0.7.0`) "
+                    "citados com `direitos-br` e `atlas-risco-br` (`data-v2020.01.01`)."
+                )
                 sample_readme = (
                     "| **[`direitos-br`](https://github.com/vstiago/direitos-br)** | cat | app | cmd | PyPI `0.25.0` · TOML |\n"
+                    "| **[`saude-br`](https://github.com/vstiago/saude-br)** | cat | app | cmd | PyPI `0.9.2` · TOML |\n"
+                    "| **[`campo-br`](https://github.com/vstiago/campo-br)** | cat | app | cmd | PyPI `0.7.0` · TOML |\n"
                     "| **[`atlas-risco-br`](https://github.com/vstiago/atlas-risco-br)** | cat | app | cmd | PyPI `0.2.1` · GeoParquet `data-v2026.12.06` |\n"
+                    f"{ecobr_kit_row}\n"
                     "| **[`vice`](https://github.com/vstiago/vice)** (`v0.3.0`) | cat | desc |\n"
                     "  - [`direitos-br`](https://github.com/vstiago/direitos-br) (`v0.25.0` · [Web App](https://vstiago.github.io/direitos-br/)) — desc\n"
+                    "  - [`saude-br`](https://github.com/vstiago/saude-br) (`v0.9.2` · [Web App](https://vstiago.github.io/saude-br/)) — desc\n"
+                    "  - [`campo-br`](https://github.com/vstiago/campo-br) (`v0.7.0` · [Web App](https://vstiago.github.io/campo-br/)) — desc\n"
                     "  - [`atlas-risco-br`](https://github.com/vstiago/atlas-risco-br) (`v0.2.1` · [Web Map](https://vstiago.github.io/atlas-risco-br/)) — desc\n"
                     "  - [`vice`](https://github.com/vstiago/vice) (`v0.3.0`) — desc\n"
+                    f"{prose_summary_line}\n"
                 )
                 expected_profile = {
                     "direitos-br": "9.1.0",
+                    "saude-br": "4.5.0",
+                    "campo-br": "3.6.0",
                     "atlas-risco-br": "6.4.0",
                     "vice": "5.5.0",
                     "atlas_data_snapshot": "data-v2099.12.31",
                 }
-                detected_profile_drifts = sync_mod.check_profile_readme(sample_readme, expected_profile)
-                if len(detected_profile_drifts) != 7:
+                detected_profile_drifts = sync_mod.check_profile_readme(
+                    sample_readme, expected_profile, root=tmp_root
+                )
+                if len(detected_profile_drifts) != 11:
                     errors.append(
-                        f"Autoteste check_profile_readme esperava 7 drifts (com crases e ·), obteve {len(detected_profile_drifts)}: {detected_profile_drifts}"
+                        f"Autoteste check_profile_readme esperava 11 drifts (sem falsos positivos em ecobr-kit/resumo), "
+                        f"obteve {len(detected_profile_drifts)}: {detected_profile_drifts}"
                     )
-                updated_readme, readme_lines = sync_mod.apply_profile_readme_updates(sample_readme, expected_profile)
-                if len(readme_lines) != 6 or sync_mod.check_profile_readme(updated_readme, expected_profile):
-                    errors.append("Autoteste apply_profile_readme_updates deixou drifts residuais ou falhou em preservar formato.")
-                for preserved in ("PyPI `9.1.0`", "GeoParquet `data-v2099.12.31`", "(`v5.5.0`)", "(`v9.1.0` · [Web App]"):
+                if any("L5 " in d or "L12 " in d for d in detected_profile_drifts):
+                    errors.append(
+                        f"Autoteste check_profile_readme gerou falso positivo cross-row: {detected_profile_drifts}"
+                    )
+                updated_readme, readme_lines = sync_mod.apply_profile_readme_updates(
+                    sample_readme, expected_profile, root=tmp_root
+                )
+                if len(readme_lines) != 10 or sync_mod.check_profile_readme(
+                    updated_readme, expected_profile, root=tmp_root
+                ):
+                    errors.append(
+                        "Autoteste apply_profile_readme_updates deixou drifts residuais ou falhou em preservar formato."
+                    )
+                for preserved in (
+                    "PyPI `9.1.0`",
+                    "PyPI `4.5.0`",
+                    "PyPI `3.6.0`",
+                    "GeoParquet `data-v2099.12.31`",
+                    "(`v5.5.0`)",
+                    "(`v9.1.0` · [Web App]",
+                    "(`v4.5.0` · [Web App]",
+                    "(`v3.6.0` · [Web App]",
+                    ecobr_kit_row,
+                    prose_summary_line,
+                ):
                     if preserved not in updated_readme:
                         errors.append(f"Autoteste apply_profile_readme_updates não preservou token {preserved!r}.")
 
