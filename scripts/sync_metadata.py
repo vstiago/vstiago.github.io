@@ -829,6 +829,29 @@ _PROFILE_PYPI_RE = re.compile(r"(\bPyPI\s+`?v?)(\d+\.\d+\.\d+)(`?)")
 _PROFILE_PAREN_VER_RE = re.compile(r"(\(`?v)(\d+\.\d+\.\d+)(`?(?=\s*·|\)))")
 
 
+_PROFILE_TABLE_PRIMARY_RE = re.compile(
+    r"^\s*\|\s*(?:\*\*\s*)?"
+    r"(?:\[`?([a-z0-9][a-z0-9._-]*)`?\]\([^)]*\)|`([a-z0-9][a-z0-9._-]*)`)"
+    r"(?:\s*:?\s*\*\*)?(?=\s*\||\s*\(|$)",
+    re.IGNORECASE,
+)
+_PROFILE_BULLET_PRIMARY_RE = re.compile(
+    r"^\s*(?:>\s*)?[-*]\s+(?:\*\*\s*)?"
+    r"(?:\[`?([a-z0-9][a-z0-9._-]*)`?\]\([^)]*\)|`([a-z0-9][a-z0-9._-]*)`)"
+    r"(?:\s*:?\s*\*\*)?(?=\s|\(|:|$)",
+    re.IGNORECASE,
+)
+
+
+def _extract_profile_line_primary_repo(line: str) -> str | None:
+    """Return the primary repo named at the start of a Markdown table row or bullet item."""
+    match = _PROFILE_TABLE_PRIMARY_RE.match(line) or _PROFILE_BULLET_PRIMARY_RE.match(line)
+    if not match:
+        return None
+    repo = match.group(1) or match.group(2)
+    return repo.lower() if repo else None
+
+
 def _profile_tracked_repos(root: Path = ROOT) -> tuple[str, ...]:
     repos = [pkg_name for _, pkg_name in get_pypi_packages(root)]
     if "vice" not in repos:
@@ -845,25 +868,29 @@ def check_profile_readme(
     """Return human-readable drift messages for a vstiago/vstiago profile README."""
     drifts: list[str] = []
     lines = readme_text.splitlines()
-    tracked_repos = _profile_tracked_repos(root)
+    tracked_repos = set(_profile_tracked_repos(root))
 
     for line_no, line in enumerate(lines, start=1):
-        for repo in tracked_repos:
-            target = expected.get(repo)
-            if not target or not re.search(rf"\b{re.escape(repo)}\b", line):
-                continue
+        primary_repo = _extract_profile_line_primary_repo(line)
+        if primary_repo is None or primary_repo not in tracked_repos:
+            continue
+
+        target = expected.get(primary_repo)
+        if target:
             for m in _PROFILE_PYPI_RE.finditer(line):
                 if _normalize_version(m.group(2)) != target:
-                    drifts.append(f"L{line_no} ({repo}): PyPI {m.group(2)} != {target}")
+                    drifts.append(f"L{line_no} ({primary_repo}): PyPI {m.group(2)} != {target}")
             for m in _PROFILE_PAREN_VER_RE.finditer(line):
                 if _normalize_version(m.group(2)) != target:
-                    drifts.append(f"L{line_no} ({repo}): (v{m.group(2)}) != (v{target})")
+                    drifts.append(f"L{line_no} ({primary_repo}): (v{m.group(2)}) != (v{target})")
 
         snap_target = expected.get("atlas_data_snapshot")
-        if snap_target and re.search(r"\batlas-risco-br\b", line):
+        if snap_target and primary_repo == "atlas-risco-br":
             for m in _DATA_SNAPSHOT_RE.finditer(line):
                 if m.group(0) != snap_target:
-                    drifts.append(f"L{line_no} (atlas-risco-br snapshot): {m.group(0)} != {snap_target}")
+                    drifts.append(
+                        f"L{line_no} (atlas-risco-br snapshot): {m.group(0)} != {snap_target}"
+                    )
 
     return drifts
 
@@ -877,20 +904,20 @@ def apply_profile_readme_updates(
     """Update outdated version/snapshot tokens in a vstiago/vstiago profile README."""
     updated_lines: list[str] = []
     changes: list[str] = []
-    tracked_repos = _profile_tracked_repos(root)
+    tracked_repos = set(_profile_tracked_repos(root))
 
     for line_no, line in enumerate(readme_text.splitlines(keepends=True), start=1):
         new_line = line
-        for repo in tracked_repos:
-            target = expected.get(repo)
-            if not target or not re.search(rf"\b{re.escape(repo)}\b", new_line):
-                continue
-            new_line = _PROFILE_PYPI_RE.sub(rf"\g<1>{target}\g<3>", new_line)
-            new_line = _PROFILE_PAREN_VER_RE.sub(rf"\g<1>{target}\g<3>", new_line)
+        primary_repo = _extract_profile_line_primary_repo(line)
+        if primary_repo is not None and primary_repo in tracked_repos:
+            target = expected.get(primary_repo)
+            if target:
+                new_line = _PROFILE_PYPI_RE.sub(rf"\g<1>{target}\g<3>", new_line)
+                new_line = _PROFILE_PAREN_VER_RE.sub(rf"\g<1>{target}\g<3>", new_line)
 
-        snap_target = expected.get("atlas_data_snapshot")
-        if snap_target and re.search(r"\batlas-risco-br\b", new_line):
-            new_line = _DATA_SNAPSHOT_RE.sub(snap_target, new_line)
+            snap_target = expected.get("atlas_data_snapshot")
+            if snap_target and primary_repo == "atlas-risco-br":
+                new_line = _DATA_SNAPSHOT_RE.sub(snap_target, new_line)
 
         if new_line != line:
             changes.append(f"L{line_no}")
