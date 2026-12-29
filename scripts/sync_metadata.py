@@ -16,12 +16,24 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def load_ecosystem_manifest(root: Path) -> dict[str, Any]:
+    eco_path = root / "vendor" / "ecobr" / "ecosystem.json"
+    return json.loads(eco_path.read_text(encoding="utf-8"))
+
+
+def _extract_github_repo_slug(repo_url: str) -> str | None:
+    cleaned = repo_url.strip().rstrip("/").removesuffix(".git")
+    match = re.fullmatch(r"https://github\.com/([^/\s]+/[^/\s]+)", cleaned)
+    return match.group(1) if match else None
+
+
 def get_pypi_packages(root: Path = ROOT) -> tuple[tuple[str, str], ...]:
     """Derive (site_id, pypi_package_name) pairs from vendored ecosystem.json."""
     eco_path = root / "vendor" / "ecobr" / "ecosystem.json"
     if not eco_path.is_file():
         return ()
-    manifest = json.loads(eco_path.read_text(encoding="utf-8"))
+    manifest = load_ecosystem_manifest(root)
     packages: list[tuple[str, str]] = []
     for site in manifest.get("sites", []):
         if not isinstance(site, dict):
@@ -36,7 +48,7 @@ def get_pypi_packages(root: Path = ROOT) -> tuple[tuple[str, str], ...]:
         if "/" in mcp_name:
             pkg_name = mcp_name.rsplit("/", 1)[-1].strip()
         if not pkg_name:
-            repo_url = str(site.get("repoUrl") or "").rstrip("/")
+            repo_url = str(site.get("repoUrl") or "").strip().rstrip("/").removesuffix(".git")
             if repo_url:
                 pkg_name = repo_url.rsplit("/", 1)[-1].strip()
         if not pkg_name:
@@ -121,6 +133,40 @@ def _github_headers(token: str | None) -> dict[str, str]:
     return headers
 
 
+def _fetch_github_latest_tag(
+    repo: str,
+    *,
+    gh_headers: dict[str, str],
+    timeout: float,
+) -> tuple[str | None, str | None]:
+    latest_url = f"https://api.github.com/repos/{repo}/releases/latest"
+    try:
+        payload = _read_json(latest_url, headers=gh_headers, timeout=timeout)
+        tag = str(payload.get("tag_name", "")).strip()
+        if tag:
+            return _normalize_version(tag), None
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            return None, f"HTTP {exc.code}: {exc.reason}"
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        return None, str(exc)
+
+    tags_url = f"https://api.github.com/repos/{repo}/tags?per_page=30"
+    try:
+        tags_payload = _read_json(tags_url, headers=gh_headers, timeout=timeout)
+        tags = [
+            str(item.get("name", "")).strip()
+            for item in tags_payload
+            if re.fullmatch(r"v?\d+\.\d+\.\d+", str(item.get("name", "")).strip())
+        ]
+        if tags:
+            best = max(tags, key=semver_key)
+            return _normalize_version(best), None
+        return None, "Nenhuma release ou tag encontrada."
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        return None, str(exc)
+
+
 def fetch_live_metadata(
     *,
     github_token: str | None = None,
@@ -130,8 +176,18 @@ def fetch_live_metadata(
     """Fetch latest package versions from PyPI and release/snapshot tags from GitHub."""
     token = github_token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     meta = LiveMetadata()
+    gh_headers = _github_headers(token)
+    repo_by_site_id: dict[str, str] = {}
+    eco_path = root / "vendor" / "ecobr" / "ecosystem.json"
+    if eco_path.is_file():
+        manifest = load_ecosystem_manifest(root)
+        for site in manifest.get("sites", []):
+            if isinstance(site, dict) and site.get("id") and site.get("repoUrl"):
+                slug = _extract_github_repo_slug(str(site["repoUrl"]))
+                if slug:
+                    repo_by_site_id[str(site["id"]).strip()] = slug
 
-    for _, pkg_name in get_pypi_packages(root):
+    for site_id, pkg_name in get_pypi_packages(root):
         url = f"https://pypi.org/pypi/{pkg_name}/json"
         try:
             payload = _read_json(
@@ -144,41 +200,28 @@ def fetch_live_metadata(
                 meta.errors[f"pypi:{pkg_name}"] = "Versão ausente na resposta do PyPI."
             else:
                 meta.pypi_versions[pkg_name] = _normalize_version(version)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404 and site_id in repo_by_site_id:
+                tag_ver, tag_err = _fetch_github_latest_tag(
+                    repo_by_site_id[site_id],
+                    gh_headers=gh_headers,
+                    timeout=timeout,
+                )
+                if tag_ver:
+                    meta.github_tags[pkg_name] = tag_ver
+                    continue
+                meta.errors[f"pypi:{pkg_name}"] = f"HTTP 404 (fallback GitHub falhou: {tag_err})"
+                continue
+            meta.errors[f"pypi:{pkg_name}"] = str(exc)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
             meta.errors[f"pypi:{pkg_name}"] = str(exc)
 
-    gh_headers = _github_headers(token)
     for key, repo in GITHUB_TOOL_REPOS:
-        latest_url = f"https://api.github.com/repos/{repo}/releases/latest"
-        try:
-            payload = _read_json(latest_url, headers=gh_headers, timeout=timeout)
-            tag = str(payload.get("tag_name", "")).strip()
-            if tag:
-                meta.github_tags[key] = _normalize_version(tag)
-                continue
-        except urllib.error.HTTPError as exc:
-            if exc.code != 404:
-                meta.errors[f"github:{repo}"] = f"HTTP {exc.code}: {exc.reason}"
-                continue
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
-            meta.errors[f"github:{repo}"] = str(exc)
-            continue
-
-        tags_url = f"https://api.github.com/repos/{repo}/tags?per_page=30"
-        try:
-            tags_payload = _read_json(tags_url, headers=gh_headers, timeout=timeout)
-            tags = [
-                str(item.get("name", "")).strip()
-                for item in tags_payload
-                if re.fullmatch(r"v?\d+\.\d+\.\d+", str(item.get("name", "")).strip())
-            ]
-            if tags:
-                best = max(tags, key=semver_key)
-                meta.github_tags[key] = _normalize_version(best)
-            else:
-                meta.errors[f"github:{repo}"] = "Nenhuma release ou tag encontrada."
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
-            meta.errors[f"github:{repo}"] = str(exc)
+        tag_ver, tag_err = _fetch_github_latest_tag(repo, gh_headers=gh_headers, timeout=timeout)
+        if tag_ver:
+            meta.github_tags[key] = tag_ver
+        elif tag_err:
+            meta.errors[f"github:{repo}"] = tag_err
 
     atlas_url = f"https://api.github.com/repos/{ATLAS_REPO}/releases?per_page=20"
     try:
@@ -196,11 +239,6 @@ def fetch_live_metadata(
         meta.errors[f"github:{ATLAS_REPO}:releases"] = str(exc)
 
     return meta
-
-
-def load_ecosystem_manifest(root: Path) -> dict[str, Any]:
-    eco_path = root / "vendor" / "ecobr" / "ecosystem.json"
-    return json.loads(eco_path.read_text(encoding="utf-8"))
 
 
 def get_ci_kit_tag(root: Path) -> str | None:
@@ -483,7 +521,10 @@ def check_local_hub_parity(root: Path) -> list[str]:
                 errors.append(
                     f"llms.txt PyPI divergente para {pkg_name}: esperado {llms_target}, encontrado {found_v}."
                 )
-            if site_id in ("direitos", "mei", "estudante", "saude", "campo") and not any(
+            tool_site_ids = {
+                sid for sid, entry in sites.items() if entry.get("modulesUnit") == "ferramentas"
+            }
+            if site_id in tool_site_ids and not any(
                 re.search(rf"\b{expected_mods}\b", chunk) for chunk in llms_chunks
             ):
                 errors.append(
@@ -826,7 +867,7 @@ def _expected_profile_versions(
 
 
 _PROFILE_PYPI_RE = re.compile(r"(\bPyPI\s+`?v?)(\d+\.\d+\.\d+)(`?)")
-_PROFILE_PAREN_VER_RE = re.compile(r"(\(`?v)(\d+\.\d+\.\d+)(`?(?=\s*·|\)))")
+_PROFILE_PAREN_VER_RE = re.compile(r"(\(`?v?)(\d+\.\d+\.\d+)(`?(?=\s*[·,)]))")
 
 
 _PROFILE_TABLE_PRIMARY_RE = re.compile(
