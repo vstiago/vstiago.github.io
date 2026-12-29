@@ -121,8 +121,9 @@ const UNIFIED_TOPICS = [
   { portal: "mei", title: "Capital de Giro e Impacto do Split Payment", url: "https://vstiago.github.io/mei-br/capital-de-giro-split/", kw: "caixa split payment fluxo pagamento reforma tributaria" },
   { portal: "mei", title: "Conferência de Nota Fiscal", url: "https://vstiago.github.io/mei-br/validador-xml/", kw: "xml nfe nfse validar nota fiscal ibs cbs" },
   { portal: "mei", title: "Raio-X do MEI e ME (Diagnóstico 60s)", url: "https://vstiago.github.io/mei-br/raio-x/", kw: "faturamento limite mei 81 mil abrir fechar cnpj diagnostico" },
-  // estudante-br (27)
+  // estudante-br (28)
   { portal: "estudante", title: "Simulador SISU (Notas e Chances)", url: "https://vstiago.github.io/estudante-br/sisu/", kw: "enem nota de corte universidade emec pesos acessounico datas sisu 2027 edital 98" },
+  { portal: "estudante", title: "ENEM fora do SISU (USP, Unicamp, Unesp)", url: "https://vstiago.github.io/estudante-br/enem-proprio/", kw: "enem usp fuvest unicamp comvest unesp vunesp vestibular proprio fora do sisu 2027" },
   { portal: "estudante", title: "Lei de Cotas Universitárias", url: "https://vstiago.github.io/estudante-br/cotas/", kw: "escola publica renda ppi quilombola pcd enquadramento" },
   { portal: "estudante", title: "FIES e FIES Social", url: "https://vstiago.github.io/estudante-br/fies/", kw: "financiamento estudantil faculdade parcela renda 2 via boleto fies caixa sifesweb desenrola" },
   { portal: "estudante", title: "ProUni (Bolsas 100% e 50%)", url: "https://vstiago.github.io/estudante-br/prouni/", kw: "prouni bolsa integral parcial renda per capita faculdade privada documentacao prouni 2027 inscricoes" },
