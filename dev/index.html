@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="Conecte servidores MCP (direitos-br, mei-br, estudante-br, atlas-risco-br e vice) no Claude Desktop, VS Code e Cursor com execução local via uvx."
+      content="Conecte servidores MCP (direitos-br, mei-br, estudante-br, saude-br, campo-br, atlas-risco-br e vice) no Claude Desktop, VS Code e Cursor com execução local via uvx."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vstiago.github.io/dev/" />
@@ -34,7 +34,7 @@
     />
     <meta
       name="twitter:description"
-      content="Conecte servidores MCP (direitos-br, mei-br, estudante-br, atlas-risco-br e vice) no Claude Desktop, VS Code e Cursor com execução local via uvx."
+      content="Conecte servidores MCP (direitos-br, mei-br, estudante-br, saude-br, campo-br, atlas-risco-br e vice) no Claude Desktop, VS Code e Cursor com execução local via uvx."
     />
     <meta name="twitter:image" content="https://vstiago.github.io/dev/og-image.png" />
     <meta
@@ -208,8 +208,8 @@
 
         <div class="spec-strip">
           <ul class="spec-list">
-            <li><strong>5</strong> web apps Civic Tech ativos</li>
-            <li><strong>5</strong> servidores MCP cívicos</li>
+            <li><strong>6</strong> web apps Civic Tech ativos</li>
+            <li><strong>6</strong> servidores MCP cívicos</li>
             <li><strong>4</strong> projetos Dev &amp; Arquivo</li>
             <li><strong>0</strong> cookies ou trackers</li>
           </ul>
@@ -255,7 +255,7 @@
               MEI &amp; Negócios <span class="filter-count" data-count-for="mei">1</span>
             </button>
             <button type="button" class="filter-chip" data-filter="dados" aria-pressed="false">
-              Dados &amp; Clima <span class="filter-count" data-count-for="dados">1</span>
+              Dados &amp; Clima <span class="filter-count" data-count-for="dados">2</span>
             </button>
             <button type="button" class="filter-chip" data-filter="mcp" aria-pressed="false">
               IA / MCP <span class="filter-count" data-count-for="mcp">6</span>
@@ -528,8 +528,7 @@
               >
               <button
                 type="button"
-                class="btn btn-sm"
-                data-copy-mcp
+                class="btn btn-sm copy-mcp-btn"
                 data-project="campo-br"
                 data-mcp='{"mcpServers":{"campo-br":{"command":"uvx","args":["campo-br","serve"]}}}'
               >
@@ -611,7 +610,7 @@
                   <span class="card-cat">Infraestrutura Web &amp; Auditoria</span>
                   <h3 class="card-title">ecobr-kit</h3>
                 </div>
-                <span class="badge badge-green badge-mono">Tag v0.3.0</span>
+                <span class="badge badge-green badge-mono">Tag v0.3.1</span>
               </div>
               <p class="card-summary">
                 Biblioteca compartilhada do Ecossistema Aberto BR com UI tokens, PWA Service Worker,
@@ -932,7 +931,7 @@
           <article class="pillar">
             <h3>Kit Compartilhado (<code>ecobr-kit</code>)</h3>
             <p>
-              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.3.0</code>)
+              Repositório único <code>vstiago/ecobr-kit</code> (SemVer <code>@v0.3.1</code>)
               sincroniza ativos estáticos sem CDN (<code>tokens.css</code>,
               <code>components.css</code>, <code>theme-init.js</code> com chaves unificadas
               <code>ecobr:theme</code>/<code>ecobr:font</code>, <code>prefs.js</code>,

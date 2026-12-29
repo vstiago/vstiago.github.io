@@ -247,6 +247,93 @@ console.log(JSON.stringify({ ok: true }));
     if smoke_proc.returncode != 0:
         errors.append(f"Smoke test Node ESM falhou: {smoke_proc.stderr or smoke_proc.stdout}")
 
+    # Verify MCP snippets parity across dev/dev.js, dev/index.html, and vendor/ecobr/ecosystem.json
+    eco_manifest = json.loads((ROOT / "vendor" / "ecobr" / "ecosystem.json").read_text(encoding="utf-8"))
+    expected_mcp_cmds: dict[str, str] = {
+        str(site["name"]): str(site["mcpCommand"]).strip()
+        for site in eco_manifest.get("sites", [])
+        if isinstance(site, dict) and site.get("id") != "portal" and site.get("mcpCommand")
+    }
+    dev_html = (ROOT / "dev" / "index.html").read_text(encoding="utf-8")
+    dev_js_text = (ROOT / "dev" / "dev.js").read_text(encoding="utf-8")
+    snippets_match = re.search(r"const\s+MCP_SNIPPETS\s*=\s*(\{.*?\n\});", dev_js_text, re.DOTALL)
+    if not snippets_match:
+        errors.append("dev/dev.js não contém bloco MCP_SNIPPETS reconhecível.")
+    else:
+        extract_proc = subprocess.run(
+            [
+                "node",
+                "-e",
+                f"const s = ({snippets_match.group(1)}); console.log(JSON.stringify(s));",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if extract_proc.returncode != 0:
+            errors.append(f"Falha ao avaliar MCP_SNIPPETS de dev/dev.js: {extract_proc.stderr}")
+        else:
+            snippets = json.loads(extract_proc.stdout)
+            claude_servers = json.loads(snippets["claude"]["code"]).get("mcpServers", {})
+            vscode_servers = json.loads(snippets["vscode"]["code"]).get("servers", {})
+            cursor_servers = json.loads(snippets["cursor"]["code"]).get("mcpServers", {})
+            claudecode_lines = set(snippets["claudecode"]["code"].splitlines())
+
+            for proj, raw_cmd in expected_mcp_cmds.items():
+                parts = raw_cmd.split()
+                want_spec = {"command": parts[0], "args": parts[1:]}
+                want_vscode = {"type": "stdio", "command": parts[0], "args": parts[1:]}
+                if claude_servers.get(proj) != want_spec:
+                    errors.append(
+                        f"dev/dev.js claude snippet divergente para {proj}: {claude_servers.get(proj)} != {want_spec}"
+                    )
+                if vscode_servers.get(proj) != want_vscode:
+                    errors.append(
+                        f"dev/dev.js vscode snippet divergente para {proj}: {vscode_servers.get(proj)} != {want_vscode}"
+                    )
+                if cursor_servers.get(proj) != want_spec:
+                    errors.append(
+                        f"dev/dev.js cursor snippet divergente para {proj}: {cursor_servers.get(proj)} != {want_spec}"
+                    )
+                want_cli_line = f"claude mcp add {proj} -- {raw_cmd}"
+                if want_cli_line not in claudecode_lines:
+                    errors.append(f"dev/dev.js claudecode snippet ausente: {want_cli_line!r}")
+
+    class _McpButtonParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.buttons: dict[str, tuple[set[str], str]] = {}
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            if tag.lower() != "button":
+                return
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            if "data-mcp" in attr_map and "data-project" in attr_map:
+                classes = set(attr_map.get("class", "").split())
+                self.buttons[attr_map["data-project"]] = (classes, attr_map["data-mcp"])
+
+    btn_parser = _McpButtonParser()
+    btn_parser.feed(dev_html)
+    btn_parser.close()
+    for proj, raw_cmd in expected_mcp_cmds.items():
+        if proj not in btn_parser.buttons:
+            errors.append(f"dev/index.html botão data-mcp ausente para {proj}.")
+            continue
+        classes, raw_json = btn_parser.buttons[proj]
+        if "copy-mcp-btn" not in classes:
+            errors.append(f"dev/index.html botão MCP de {proj} deve ter classe 'copy-mcp-btn'.")
+        parts = raw_cmd.split()
+        want_spec = {"command": parts[0], "args": parts[1:]}
+        try:
+            parsed_btn = json.loads(raw_json).get("mcpServers", {}).get(proj)
+        except json.JSONDecodeError as exc:
+            errors.append(f"dev/index.html data-mcp JSON inválido para {proj}: {exc}")
+        else:
+            if parsed_btn != want_spec:
+                errors.append(
+                    f"dev/index.html data-mcp divergente para {proj}: {parsed_btn} != {want_spec}"
+                )
+
     import importlib.util as _importlib_util
     import shutil as _shutil
     import tempfile as _tempfile
@@ -429,9 +516,19 @@ console.log(JSON.stringify({ ok: true }));
 
                 dev_path_tmp = tmp_root / "dev" / "index.html"
                 orig_dev_tmp = dev_path_tmp.read_text(encoding="utf-8")
-                dev_path_tmp.write_text(orig_dev_tmp.replace("PyPI v9.1.0", "PyPI v0.0.1"), encoding="utf-8")
-                if not sync_mod.check_local_hub_parity(tmp_root):
-                    errors.append("Autoteste negativo: check_local_hub_parity não detectou regressão PyPI em dev/index.html.")
+                for bad_from, bad_to, desc in (
+                    ("PyPI v9.1.0", "PyPI v0.0.1", "regressão PyPI direitos-br"),
+                    ("PyPI v4.5.0", "PyPI v0.0.1", "regressão PyPI saude-br"),
+                    ("PyPI v3.6.0", "PyPI v0.0.1", "regressão PyPI campo-br"),
+                    ("32 módulos PWA offline", "99 módulos PWA offline", "contagem módulos saude-br"),
+                    ("26 tools MCP", "99 tools MCP", "contagem tools MCP campo-br"),
+                ):
+                    if bad_from not in orig_dev_tmp:
+                        errors.append(f"Autoteste negativo: token {bad_from!r} ausente em dev/index.html temporário.")
+                        continue
+                    dev_path_tmp.write_text(orig_dev_tmp.replace(bad_from, bad_to, 1), encoding="utf-8")
+                    if not sync_mod.check_local_hub_parity(tmp_root):
+                        errors.append(f"Autoteste negativo: check_local_hub_parity não detectou {desc}.")
                 dev_path_tmp.write_text(orig_dev_tmp, encoding="utf-8")
 
                 ecobr_kit_row = (
@@ -500,6 +597,25 @@ console.log(JSON.stringify({ ok: true }));
                 ):
                     if preserved not in updated_readme:
                         errors.append(f"Autoteste apply_profile_readme_updates não preservou token {preserved!r}.")
+
+                # Extended profile regex formats: (`0.13.0`) and (`v0.7.0`, ...)
+                ext_readme = (
+                    "> - **`mei-br`:** **28 ferramentas (`0.13.0`)**\n"
+                    "> - **`campo-br`:** **26 módulos (`v0.7.0`, 7 prompts)**\n"
+                )
+                ext_expected = {"mei-br": "8.2.0", "campo-br": "3.6.0"}
+                ext_drifts = sync_mod.check_profile_readme(ext_readme, ext_expected, root=tmp_root)
+                if len(ext_drifts) != 2:
+                    errors.append(
+                        f"Autoteste regex estendida esperava 2 drifts (mei-br/campo-br), obteve {ext_drifts}"
+                    )
+                ext_updated, _ = sync_mod.apply_profile_readme_updates(
+                    ext_readme, ext_expected, root=tmp_root
+                )
+                if "(`8.2.0`)" not in ext_updated or "(`v3.6.0`, 7 prompts)" not in ext_updated:
+                    errors.append(
+                        f"Autoteste regex estendida falhou ao preservar formato: {ext_updated!r}"
+                    )
 
     if errors:
         for err in errors:
